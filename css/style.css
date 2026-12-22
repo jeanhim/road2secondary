@@ -1,0 +1,13 @@
+/* ==========================================================================
+   go2secondary — Stylesheet Entry Manifest (Strict Cascade Order)
+   ========================================================================== */
+@import url('./core/base.css');
+@import url('./tabs/dashboard.css');
+@import url('./tabs/skills.css');
+@import url('./tabs/profile.css');
+@import url('./tabs/schools.css');
+@import url('./tabs/prep.css');
+@import url('./tabs/practice.css');
+@import url('./tabs/relax.css');
+@import url('./core/modals-footer.css');
+@import url('./core/responsive.css');

@@ -1,0 +1,1159 @@
+{
+  "categories": [
+    "個人成長",
+    "家庭生活",
+    "校園點滴",
+    "朋友與社交",
+    "寵物與動物",
+    "處境解難",
+    "時事創意",
+    "小組討論"
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "lang": "zh",
+      "category": "個人成長",
+      "subtopic": "自我認識",
+      "question": "請說出自己的一個優點和一個需要改進的地方，並分享你正如何改善這個弱點。",
+      "suggestedAnswer": "我覺得自己最大的優點是有耐性。例如在學校當小幫手時，當低年級同學遇到功課難題，我會一步一步慢慢解釋，直到他們明白為止。至於需要改進的地方，是有時我太追求完美，做功課會花比較多時間。為了改善這一點，我現在每天放學都會先列出功課清單，並用計時器提醒自己專心完成，最近效率已經明顯提升了很多。",
+      "framework": [
+        "優點結合具體生活例子（例如：有耐性、樂於助人，曾耐心教同學做數或照顧年幼同學）",
+        "真誠說出一個無傷大雅的小缺點（例如：有時做事追求完美導致太慢、偶爾緊張）",
+        "重點展現行動力：分享你正在用的改善方法（例如：用時間表、深呼吸練習、請教老師或爸媽）"
+      ],
+      "tip": "考官最想見到你夠坦誠又懂得自我反思，記得將「缺點」轉化為「正在進步中的故事」！"
+    },
+    {
+      "id": "q02",
+      "lang": "zh",
+      "category": "個人成長",
+      "subtopic": "逆境成長",
+      "question": "小學六年裡，你遇過最難忘的挫折或挑戰是什麼？你從中學到了什麼？",
+      "suggestedAnswer": "最難忘的挑戰是五年級第一次參加校際朗誦比賽。當時我在台上太緊張，中途差點忘記台詞，結果未能獲獎，心情很失落。後來爸爸媽媽和老師鼓勵我，失敗其實是最好的練習機會。於是我在六年級重新報名，每天對著鏡子練習二十分鐘並請家人做評判。雖然過程中很辛苦，但最後我能自信流暢地完成朗誦，亦學懂了只要不放棄、肯檢討方法，就能跨過難關。",
+      "framework": [
+        "簡短交代背景與遇到的困難（如：朗誦／運動比賽失利、英語演講緊張忘詞、分組功課出錯）",
+        "描述當時的心情以及誰鼓勵了你（家人、老師或朋友的支持）",
+        "總結具體收穫：例如學會檢討方法、明白失敗是成長的起點，並分享之後再嘗試的進步"
+      ],
+      "tip": "不要只講自己不開心，要把焦點放在「怎樣跨過難關」和「心態上的成長」。"
+    },
+    {
+      "id": "q03",
+      "lang": "zh",
+      "category": "家庭生活",
+      "subtopic": "親子日常",
+      "question": "平日放學或週末，你最喜歡和家人一起做什麼？為什麼這件事令你覺得珍貴？",
+      "suggestedAnswer": "週末我最喜歡和爸爸媽媽一起去行山和野餐。平日大家都要上班上學，生活很忙碌，但行山的時候我們會放下手機，一邊欣賞大自然風景，一邊分享學校發生的趣事。有時行到很累，大家會互相打氣和分享水壺。我覺得這段時光非常珍貴，因為它不但讓我放鬆心情，更令我感受到家人之間的關心和支持。",
+      "framework": [
+        "描述一個真實、溫暖的親子日常（例如：一起行山、下廚煮飯、去圖書館、晚飯後傾偈）",
+        "分享當中的小細節或對話，讓考官感受到家庭融洽氣氛",
+        "點出這段時光帶給你的價值（如：學懂珍惜陪伴、放鬆心情、建立良好溝通）"
+      ],
+      "tip": "真實的小故事最動人！不需要寫很大件事，細膩的日常往往最有溫度。"
+    },
+    {
+      "id": "q04",
+      "lang": "zh",
+      "category": "家庭生活",
+      "subtopic": "同理與獨立",
+      "question": "如果父母因為工作太忙而沒時間陪你溫習或出外遊玩，你會有什麼感受？又會怎樣做？",
+      "suggestedAnswer": "老實說，我心裡難免會有一點點失落，因為我真的很喜歡和父母一起相處。不過我明白爸爸媽媽努力工作是為了照顧家庭，所以我不會發脾氣。相反，我會主動安排好自己的溫習時間表，完成功課後順便幫忙收拾書桌或摺衣服，減輕他們的負擔。我也會溫柔地問他們週末有沒有半小時，一起吃頓晚飯或到樓下散散步傾偈。",
+      "framework": [
+        "先誠實表達體諒與感受（有一點點失落是正常的，但明白父母為家庭辛勞）",
+        "提出具體體貼行動（例如：主動安排自己溫習時間表、幫手做簡單家務分擔辛勞）",
+        "建議溫馨補救方法（約定週末哪怕只有半小時一起食飯傾偈或散步）"
+      ],
+      "tip": "這題考驗同理心與獨立性，答出「體諒＋主動自立」一定加分。"
+    },
+    {
+      "id": "q05",
+      "lang": "zh",
+      "category": "校園點滴",
+      "subtopic": "服務與領袖",
+      "question": "在小學擔任服務團隊（如風紀、圖書館理員或班長）或參加課外活動時，有什麼令你印象最深刻的事？",
+      "suggestedAnswer": "我在小學擔任風紀和圖書館小幫手，最深刻的一次是開學初，有一位一年級的小弟弟在走廊迷路而急得快要哭了。我立刻蹲下來溫柔地安慰他，問清楚他的班別，然後親手牽著他回到課室交給老師。見到他破涕為笑向我說多謝的那一刻，我感到非常滿足，亦深深體會到服務別人能帶給自己很大的責任感和喜悅。",
+      "framework": [
+        "說明你的職責或活動角色（如果是課外活動，可講團隊練習或校外服務）",
+        "舉一個具體事件：如何幫助低年級同學、調解小紛爭或完成一項任務",
+        "反思這個角色如何培養你的責任感、團隊精神或溝通技巧"
+      ],
+      "tip": "即使沒有做過大隊長，做組長、小幫手或興趣班成員一樣可以分享你的付出與成長。"
+    },
+    {
+      "id": "q06",
+      "lang": "zh",
+      "category": "處境解難",
+      "subtopic": "團隊協作",
+      "question": "在分組做專題研習時，有組員不肯參與討論，甚至意見不合吵起來，身為組員你會怎樣處理？",
+      "suggestedAnswer": "首先，我會保持冷靜，請大家先深呼吸停一停，讓每位組員輪流講出自己的想法，確保沒有人被忽略。對於不肯說話的同學，我會私下關心他是否遇到困難，並了解他的強項，例如邀請他負責畫海報或整理圖片，增加他的參與感。至於意見不合的地方，我會提議寫下各方案的優點，嘗試把好點子融合起來；如果真的無法達成共識，再一起有禮貌地請教老師給意見。",
+      "framework": [
+        "先冷靜氣氛：請大家停下來輪流講出想法，確保每個人都被聆聽",
+        "了解原因並分配合適任務：發掘沉默同學的強項（如畫畫、整理資料），讓他有參與感",
+        "尋求共識：比較各方案優點或融合雙方想法；若仍未能解決，禮貌請教老師指引"
+      ],
+      "tip": "避免說「我會告老師」作為第一步！先展現聆聽、協調與包容的領袖素質。"
+    },
+    {
+      "id": "q07",
+      "lang": "zh",
+      "category": "處境解難",
+      "subtopic": "誠信與友誼",
+      "question": "如果你的好朋友在測驗前忘記做功課或想抄你的答案，你會怎樣做？為什麼？",
+      "suggestedAnswer": "我會溫柔但堅定地拒絕借功課給他抄，因為抄襲既不誠實，也不能真正幫助他學會知識，將來考試時他還是會不懂。為了不傷害我們的友誼，我會私下向他解釋原因，並主動提出在小息或放學後陪他一起溫習，把不懂的題目講解給他聽。如果時間趕不及，我也會鼓勵他誠實向老師說明情況並補交功課。",
+      "framework": [
+        "立場清晰：堅決拒絕借抄，因為這違反誠實原則，也不是真正幫到朋友",
+        "語氣溫柔不傷和氣：私下向朋友解釋原因，顧及對方感受",
+        "提供真正幫助：陪他一起溫習不懂的題目，或者一起整理時間表改善拖延習慣"
+      ],
+      "tip": "核心價值是「誠信＋同理心」，既要守住原則，也要展現關心朋友的智慧。"
+    },
+    {
+      "id": "q08",
+      "lang": "zh",
+      "category": "時事創意",
+      "subtopic": "校園創意",
+      "question": "如果中學校長給你十萬元港幣，讓你改善校園的一個設施或舉辦一項活動，你會怎樣運用？",
+      "suggestedAnswer": "如果校長給我十萬元，我會建立一個「星光減壓閱讀與創科角」。我會用大約五萬元添置舒適的豆袋椅、書架和受同學歡迎的中英文故事書與科普雜誌；另外三萬元添置環保盆栽和簡易的 STEAM 拼砌材料，讓同學小息時既能靜心閱讀，也能動手探索創意；餘下兩萬元用來舉辦「跨年級好書交換日」，鼓勵高低年級互相交流，令整個校園更有歸屬感。",
+      "framework": [
+        "提出一個明確又有心思的計劃（如：建立「減壓靜心閱讀角」、添置環保分類及STEM實驗設備、舉辦跨年級關愛共融日）",
+        "簡單分配預算概念（不需要太複雜，例如設施添置、書本材料、師生工作坊）",
+        "解釋受惠對象及長遠好處，連結本校重視全人發展或關愛校園的理念"
+      ],
+      "tip": "創意題沒有標準答案，最重要的是「以人為本」——想到同學和老師的實際需要！"
+    },
+    {
+      "id": "q09",
+      "lang": "zh",
+      "category": "時事創意",
+      "subtopic": "科技與學習",
+      "question": "現在很多小學生都使用人工智能（AI）幫手查資料或做功課，你認為這對學習是好事還是壞事？",
+      "suggestedAnswer": "我覺得人工智能是一把雙面刃，關鍵在於我們怎樣使用它。好處方面，AI 就像一位二十四小時的學習小助手，可以幫我們解釋艱深詞語、提供寫作靈感或練習英語對話。但如果直接叫 AI 代做功課和抄答案，不但會令我們失去獨立思考能力，而且 AI 有時也會提供錯誤資料。因此我認為應該先自己動腦思考，再用 AI 作參考和核對，保持誠信和求證精神。",
+      "framework": [
+        "正面分析：AI 可以即時解答疑問、啟發寫作或練習英語對話，就像一位 24 小時的圖書助手",
+        "負面風險：如果直接抄襲答案會失去獨立思考能力，而且 AI 有時會提供錯誤資訊",
+        "總結個人原則：善用 AI 作「學習輔助工具」而非「代做工具」，保持查證與誠信"
+      ],
+      "tip": "能講出「雙面分析＋個人自律原則」，會讓考官覺得你思維十分成熟。"
+    },
+    {
+      "id": "q10",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "What are your hobbies? What valuable lesson have you learned from your favourite hobby?",
+      "suggestedAnswer": "I have several hobbies, and my favourite ones are playing the piano and swimming. I practise the piano every day, and this year I passed my Grade 5 piano exam. At first, some fast pieces were really challenging for me, but practising steadily every day taught me patience, discipline, and how to stay calm under pressure. Swimming also keeps me healthy and energetic.",
+      "framework": [
+        "State 1 to 2 hobbies clearly (e.g., playing the piano, swimming, drawing, reading)",
+        "Mention an achievement, routine, or challenge you faced while practising",
+        "Connect it to a positive trait you gained (patience, discipline, perseverance)"
+      ],
+      "tip": "同時涵蓋講義 Myself #21「What are your hobbies?」；記得把興趣換成你真正喜歡並能分享小故事的活動！"
+    },
+    {
+      "id": "q11",
+      "lang": "en",
+      "category": "家庭生活",
+      "subtopic": "Family",
+      "question": "Who in your family do you admire the most, and why?",
+      "suggestedAnswer": "The person I admire most in my family is my mother. Although she has a busy job as an accountant, she still wakes up early every morning to prepare breakfast for me and checks how my day went every evening. Whenever I feel stressed before exams, she listens patiently and encourages me to try my best. Her kindness and hard work inspire me to become a responsible person.",
+      "framework": [
+        "Name the family member (e.g., Mum, Dad, Grandma, elder sibling) and describe them with 1–2 adjectives",
+        "Share one specific real-life example of what they do for you or the family",
+        "Explain how they inspire you to become a better student and person"
+      ],
+      "tip": "Using a warm real example (like Mum waking up early or Dad staying patient) sounds much more genuine than memorized big words."
+    },
+    {
+      "id": "q12",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "Which school subject do you enjoy most, and how do you plan to explore it further in secondary school?",
+      "suggestedAnswer": "My favourite subject is English because it helps me communicate with people from different cultures and enjoy exciting storybooks. In primary school, I loved joining English storytelling activities and reading adventure novels. In secondary school, I hope to join the English Club or Drama Club so I can practise speaking confidently and learn new vocabulary every week.",
+      "framework": [
+        "Name your favourite subject (e.g., English, Science, Maths, PE) and explain why it excites you",
+        "Mention a fun project, lesson, or reading experience from primary school",
+        "Show curiosity about secondary school life (joining a club, EMI learning, competitions)"
+      ],
+      "tip": "Great chance to link your interest to the target secondary school's clubs or EMI curriculum!"
+    },
+    {
+      "id": "q13",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "Why do you want to study in an English Medium of Instruction (EMI) secondary school? Are you worried about learning subjects in English?",
+      "suggestedAnswer": "I would love to study in an EMI secondary school because learning in an English-rich environment will help me broaden my horizons and prepare for future studies. To be honest, I know that learning new vocabulary in Science or Geography might feel challenging at first. However, I am already preparing by reading English books every day, keeping a vocabulary notebook, and asking teachers bravely whenever I have questions.",
+      "framework": [
+        "State positive motivation: learning new knowledge in English, broadening global horizons, rich campus life",
+        "Acknowledge the challenge honestly (new subject vocabulary takes time to adapt)",
+        "Share your preparation strategy: reading English storybooks, vocabulary notes, asking teachers"
+      ],
+      "tip": "Honesty + readiness beats saying 'I am not worried at all'. Show you know how to adapt!"
+    },
+    {
+      "id": "q14",
+      "lang": "en",
+      "category": "處境解難",
+      "subtopic": "Problem Solving",
+      "question": "Suppose a new classmate looks shy and sits alone during recess on the first week of Form 1. What would you do?",
+      "suggestedAnswer": "If I saw a new classmate sitting alone, I would walk over with a warm smile and introduce myself first. I would ask how they are finding secondary school and invite them to walk around the campus or visit the library together. I would also introduce them to my other friends so they feel welcomed and know they are not alone.",
+      "framework": [
+        "Take the first friendly step: walk over, smile, and introduce yourself",
+        "Invite them gently to join a simple activity (e.g., touring the library, eating snacks together)",
+        "Help them connect with other classmates so they feel welcomed and included"
+      ],
+      "tip": "Interviewers love caring, welcoming future students who help build a warm school community."
+    },
+    {
+      "id": "q15",
+      "lang": "en",
+      "category": "時事創意",
+      "subtopic": "Current Affairs",
+      "question": "Many students spend hours on smartphones and tablets every day. How should teenagers balance screen time and healthy living?",
+      "suggestedAnswer": "First, smartphones and tablets are very useful for checking information and staying in touch with family. However, spending too many hours on screens can hurt our eyes, affect our sleep, and reduce face-to-face communication. In my opinion, teenagers should set a daily time limit, put devices away one hour before bedtime, and spend more time playing sports, reading books, or chatting with family.",
+      "framework": [
+        "Acknowledge why devices are useful (online learning, staying in touch with friends)",
+        "Point out the downsides of overuse (tired eyes, poor sleep, less face-to-face family time)",
+        "Suggest practical habits: setting a timer, no phones before bedtime, sports or reading"
+      ],
+      "tip": "Use simple linking words like 'First', 'However', and 'In my opinion' to keep your answer well-structured."
+    },
+    {
+      "id": "q16",
+      "lang": "en",
+      "category": "時事創意",
+      "subtopic": "Creativity",
+      "question": "If you could invent one helpful gadget for primary or secondary students, what would it be and how would it help?",
+      "suggestedAnswer": "If I could invent a helpful gadget, I would create a Smart Eco-Backpack. Many students carry very heavy schoolbags every day, which is bad for their backs. My backpack would have lightweight air cushions to reduce shoulder pressure and a small screen that checks your timetable to remind you which books to pack. It would also be solar-powered and made from recycled materials so it is friendly to the environment.",
+      "framework": [
+        "Give your invention a catchy name and describe its main function in one sentence",
+        "Explain what real student problem it solves (e.g., heavy schoolbags, forgetting homework, language practice)",
+        "Mention one thoughtful safety or eco-friendly feature"
+      ],
+      "tip": "Have fun with this question! Clear imagination + caring for others makes your answer memorable."
+    },
+    {
+      "id": "q17",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Self-introduction",
+      "question": "Please introduce yourself in 1 to 2 minutes.",
+      "suggestedAnswer": "Good morning, teachers. My name is Chloe Chan, and I live in Kowloon Tong. I am a cheerful, kind, and helpful Primary 6 student. There are four people in my family: my parents, my elder sister, and me. My parents are busy with work, but they always take great care of us, and my sister is very supportive. I am currently studying at my primary school, where my favourite subject is English because it is an international language that lets me communicate with people around the world. I also enjoy PE and swimming. At school, I serve as a prefect and a subject ambassador. I love these roles because they teach me responsibility and let me help younger students. Outside school, my favourite hobbies are playing the piano and swimming, and I recently completed my Grade 5 piano exam after practising every day. When I grow up, I want to be a doctor so I can help people when they are in need. I am applying to your school because I admire your supportive learning environment and rich activities that help students achieve their goals. Thank you very much for your time!",
+      "framework": [
+        "Greeting: Give your name, where you live, and 2–3 adjectives describing your personality",
+        "Family & Primary School: Mention family members, your favourite subject and why, plus other subjects you enjoy",
+        "Roles, Hobbies & Future: Share your prefect/ambassador/ECA roles, hobbies or awards, dream job, why you apply to this school, and end with 'Thank you for your time!'"
+      ],
+      "tip": "改編自講義第 2–3 頁結構！請把名字、居住地區、學校、職務與夢想職業換成自己的真實資料，講起來最自然。"
+    },
+    {
+      "id": "q18",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "What's your name?",
+      "suggestedAnswer": "Good morning, teacher. My name is Chloe Chan, and my Chinese name is Chan Sum Yee. My friends usually call me Chloe. It is very nice to meet you today.",
+      "framework": [
+        "Greet the interviewer politely with a warm smile",
+        "State your full English and Chinese name clearly at a steady pace",
+        "Optionally add a polite closing phrase like 'Nice to meet you'"
+      ],
+      "tip": "講義 Myself #1！熱身題切忌只答一個單詞，用完整句子加上微笑，第一秒就留下好印象。"
+    },
+    {
+      "id": "q19",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Where do you live?",
+      "suggestedAnswer": "I live in Kowloon Tong with my family. I really like my neighbourhood because it is peaceful, green, and very convenient. There is a public library and a park near my home where I often read and take walks with my parents.",
+      "framework": [
+        "State your district clearly in a complete sentence (e.g., Kowloon Tong, Kwun Tong, Sha Tin)",
+        "Add 1–2 positive things you like about your neighbourhood (quiet, convenient, near a park or library)",
+        "Keep it friendly and natural without giving out your exact flat number"
+      ],
+      "tip": "講義 Myself #2！只需講出所屬區域（毋須講詳細門牌），順帶補一句喜歡該區的原因會更有交流感。"
+    },
+    {
+      "id": "q20",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "Myself",
+      "question": "What school are you studying in?",
+      "suggestedAnswer": "I am currently a Primary 6 student studying at Kei Wa Primary School in Kowloon Tong. I have studied there for six years and I love my school very much because the teachers are caring and we have many fun activities.",
+      "framework": [
+        "State your grade (Primary 6) and the full English name of your primary school",
+        "Briefly mention one thing you appreciate about your school (caring teachers, friendly classmates, activities)"
+      ],
+      "tip": "講義 Myself #3！務必熟記自己小學的正確英文全名，並把範例校名替換成你的學校。"
+    },
+    {
+      "id": "q21",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "What do you want to be when you grow up?",
+      "suggestedAnswer": "When I grow up, I want to be a veterinarian because I love animals very much and want to keep them healthy. Ever since I watched a documentary about animal rescue when I was younger, I have been inspired to help sick and injured pets. To achieve this dream, I will study Science and English hard in secondary school.",
+      "framework": [
+        "State your dream job clearly (e.g., doctor, firefighter, veterinarian, teacher, engineer)",
+        "Explain what inspired you and why this job is meaningful to you",
+        "Mention one step you can take now to work towards your dream"
+      ],
+      "tip": "講義 Myself #5！考官看重你對未來的熱誠與助人之心，也可改用講義範例中的 firefighter 或自己真實夢想職業。"
+    },
+    {
+      "id": "q22",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Would you like to be someone else? Who and why?",
+      "suggestedAnswer": "Actually, I am very happy being myself because I have a loving family and wonderful friends. However, if I could experience being someone else for just one day, I would like to be an astronaut. I would love to float in space, look at our beautiful blue Earth from above, and learn more about how astronauts work together on the space station.",
+      "framework": [
+        "Show healthy self-confidence first ('I am happy being myself')",
+        "Then answer imaginatively ('If I could try for a day, I would like to be...')",
+        "Explain what you would love to experience or learn from that person"
+      ],
+      "tip": "講義 Myself #7！先肯定自己，再用「如果可以體驗一天」展開想像，既展現自信又顯得有創意！"
+    },
+    {
+      "id": "q23",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Who would you like to look like and why?",
+      "suggestedAnswer": "I would like to look like my father when I grow up. He is tall, healthy, and always wears a warm, confident smile that makes everyone around him feel comfortable. More importantly, I hope to share his calm and kind expression because I believe a friendly smile is the best part of anyone's appearance.",
+      "framework": [
+        "Choose a positive role model (e.g., a parent, athlete, or admired figure)",
+        "Describe one cheerful or healthy feature (such as a warm smile or energetic look)",
+        "Connect appearance gently to inner qualities like confidence and kindness"
+      ],
+      "tip": "講義 Myself #8！把焦點由外貌自然延伸到「親切的笑容、健康有朝氣」，答案會顯得特別成熟大方。"
+    },
+    {
+      "id": "q24",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Which seasons do you like? Why?",
+      "suggestedAnswer": "My favourite season is autumn. In Hong Kong, autumn is cool, dry, and very comfortable after the hot summer. I love going hiking and flying kites in country parks with my family during autumn, and we also celebrate the Mid-Autumn Festival by eating mooncakes and admiring the bright full moon together.",
+      "framework": [
+        "Name your favourite season (autumn, winter, spring, or summer)",
+        "Describe the weather in Hong Kong during that season",
+        "Mention favourite activities or festivals you enjoy in that season"
+      ],
+      "tip": "講義 Myself #9！結合香港真實天氣（如秋天涼爽乾燥適合行山、中秋賞月）會非常自然流暢。"
+    },
+    {
+      "id": "q25",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Which is your favourite cartoon character and why?",
+      "suggestedAnswer": "My favourite cartoon character is Doraemon. He is friendly, loyal, and always ready to help his best friend Nobita solve problems with his creative gadgets. What I like most about Doraemon is not only his magic pocket, but also his warm heart and the way he teaches Nobita to be brave and learn from mistakes.",
+      "framework": [
+        "Name the cartoon character clearly (e.g., Doraemon, Pikachu, Totoro, Judy Hopps)",
+        "Mention 2 positive qualities (loyal, brave, clever, kind)",
+        "Explain what lesson or joy this character brings you"
+      ],
+      "tip": "講義 Myself #10！任何你喜歡的正能量卡通角色都可以，重點是說出你欣賞他的什麼品格！"
+    },
+    {
+      "id": "q26",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "What do you want for your birthday present? Why?",
+      "suggestedAnswer": "For my next birthday, I would love to receive a set of English adventure novels or a new badminton racket. I really enjoy reading exciting stories in my free time because they improve my English and spark my imagination. Even better, I hope my family can have a happy dinner together because spending quality time with them is the best gift of all.",
+      "framework": [
+        "Name a thoughtful, healthy gift (e.g., books, sports gear, a watch, art supplies)",
+        "Explain how you will use it to learn or stay active",
+        "Add a warm note about appreciating time with family"
+      ],
+      "tip": "講義 Myself #11！比起名貴電子遊戲機，選擇書本、運動或文藝禮物加上陪伴家人，更受老師喜愛。"
+    },
+    {
+      "id": "q27",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "What weather do you like?",
+      "suggestedAnswer": "I like sunny and breezy weather the most. When the sky is clear and there is a cool gentle wind, I feel cheerful and full of energy. It is the best weather for playing badminton, riding a bicycle, or having a picnic outdoors with my family and friends.",
+      "framework": [
+        "State your preferred weather clearly (e.g., sunny and breezy, cool and dry)",
+        "Describe how that weather makes you feel",
+        "Give 1–2 activities you enjoy doing on those days"
+      ],
+      "tip": "講義 Myself #12！多用生動的形容詞如 sunny、breezy、refreshing、comfortable，令句子更豐富。"
+    },
+    {
+      "id": "q28",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Who is the person that you respect the most? Why?",
+      "suggestedAnswer": "The person I respect the most is my grandmother. Even though she is over seventy years old, she is always optimistic, hardworking, and eager to learn new things, such as using a smartphone to chat with us. She also volunteers to help elderly neighbours in her estate. Her kindness and positive attitude remind me never to give up and always to care for others.",
+      "framework": [
+        "Name the person you respect most (e.g., a parent, grandparent, teacher, or inspiring figure)",
+        "Give a real example of their dedication, kindness, or perseverance",
+        "Share how they influence your values and behaviour"
+      ],
+      "tip": "講義 Myself #13！寫身邊真實的親人或老師，細節真摯動人，比背誦名人傳記更有說服力。"
+    },
+    {
+      "id": "q29",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Which singer do you like most? Why?",
+      "suggestedAnswer": "My favourite singer is Hins Cheung. I really enjoy listening to his songs because his voice is warm, clear, and full of emotion. Many of his songs encourage people to stay hopeful and cherish the people around them. Listening to his music helps me relax after finishing my homework.",
+      "framework": [
+        "Name a singer or band you genuinely enjoy",
+        "Describe what you like about their voice or style of music",
+        "Explain how their songs inspire or relax you"
+      ],
+      "tip": "講義 Myself #14！可以換成你最喜愛的本地或外國歌手（例如 Taylor Swift、Ed Sheeran、林家謙等），並準備說出一首代表作。"
+    },
+    {
+      "id": "q30",
+      "lang": "en",
+      "category": "處境解難",
+      "subtopic": "Myself",
+      "question": "When you have difficulties with your homework, what would you do?",
+      "suggestedAnswer": "When I have difficulties with my homework, I first take a deep breath and read the instructions carefully again, or look back at my textbook and class notes. If I still cannot solve the problem, I mark it down and ask my parents for guidance, or politely ask my teacher at school the next day. I believe trying by myself first and then asking for help is the best way to truly understand a topic.",
+      "framework": [
+        "Step 1 (Independent effort): Re-read the question, check textbook examples and class notes",
+        "Step 2 (Seek proper help): Ask parents, classmates, or teachers politely for an explanation",
+        "Show learning mindset: Aim to understand the method rather than just copying the answer"
+      ],
+      "tip": "講義 Myself #15！展現「先自己查書嘗試 → 再禮貌請教」的自學態度，這正是中學老師最看重的習慣。"
+    },
+    {
+      "id": "q31",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Where do you like to go? Why?",
+      "suggestedAnswer": "I really like going to the Hong Kong Central Library and the Hong Kong Science Museum. At the library, I can read interesting storybooks and learn about history and science in a quiet environment. At the Science Museum, I love trying the interactive experiments because they make learning super fun and memorable.",
+      "framework": [
+        "Name 1–2 meaningful or fun places (library, museum, country park, beach, sports centre)",
+        "Explain what you enjoy doing there",
+        "Share how visiting that place helps you relax or learn"
+      ],
+      "tip": "講義 Myself #16！選擇圖書館、科學館、公園或海濱長廊，既健康又有豐富內容可延伸。"
+    },
+    {
+      "id": "q32",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Which countries have you visited? Which is your favourite? Why?",
+      "suggestedAnswer": "I have visited Japan, Singapore, and Taiwan with my family. My favourite country is Japan because the streets are very clean, the people are polite, and the scenery is breathtaking. I especially enjoyed visiting Kyoto, trying delicious ramen, and learning about traditional Japanese culture. Travelling there opened my eyes to how people live in different parts of the world.",
+      "framework": [
+        "List 2–3 places you have visited (if you have not travelled abroad, mention places in Hong Kong or Mainland China and a country you dream of visiting)",
+        "Pick your favourite and give 2 specific reasons (culture, scenery, food, politeness)",
+        "Mention one thing you learned or remembered most from the trip"
+      ],
+      "tip": "講義 Myself #17！若未曾出國，也可大方說「I haven't been abroad yet, but I really enjoyed visiting Shenzhen / Macau, and I hope to visit Japan one day because...」。"
+    },
+    {
+      "id": "q33",
+      "lang": "en",
+      "category": "家庭生活",
+      "subtopic": "Myself",
+      "question": "Where do you go on Saturdays and Sundays?",
+      "suggestedAnswer": "On Saturdays, I usually go to my piano lesson and swimming class in the morning, and then I visit the public library to borrow books. On Sundays, I love going for dim sum with my grandparents and then going to a park or country trail with my parents. Having both learning activities and family time makes my weekends balanced and joyful.",
+      "framework": [
+        "Describe your typical Saturday routine (interest classes, homework, library)",
+        "Describe your typical Sunday routine (family dim sum, visiting grandparents, outdoor fun)",
+        "End with a brief positive comment about keeping a balanced weekend"
+      ],
+      "tip": "講義 Myself #18！展現「動靜皆宜、兼顧學習與家庭陪伴」的健康週末作息。"
+    },
+    {
+      "id": "q34",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "What do you do after school?",
+      "suggestedAnswer": "After school, I first wash my hands, have a light snack, and take a short break. Then I finish my homework and revise what I learned in class. Once my schoolwork is done, I practise the piano for thirty minutes and read an English storybook before dinner. Following a daily routine helps me stay organised and relaxed.",
+      "framework": [
+        "Use sequence words ('First', 'Then', 'After that', 'Before dinner')",
+        "Show good time management: finish homework first, then hobbies and reading",
+        "Conclude with why a routine helps you"
+      ],
+      "tip": "講義 Myself #19！善用連接詞（First, Then, Once...）可以令日常作息的敘述條理分明。"
+    },
+    {
+      "id": "q35",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "Do you like to watch English and Chinese TV programs? Why?",
+      "suggestedAnswer": "Yes, I enjoy watching both English and Chinese TV programmes. Watching English nature documentaries and cartoons helps me improve my listening skills and learn natural pronunciation. Watching Chinese news and quiz shows keeps me updated about what is happening in Hong Kong and teaches me interesting idioms. However, I always limit my viewing time so it does not affect my studies.",
+      "framework": [
+        "Answer clearly ('Yes, I enjoy watching both...' or state your preference)",
+        "Give one benefit of English programmes (listening, pronunciation, vocabulary)",
+        "Give one benefit of Chinese programmes (local news, culture) and mention healthy time limits"
+      ],
+      "tip": "講義 Myself #20！順帶提一句自己會控制看電視時間，展現自律好習慣。"
+    },
+    {
+      "id": "q36",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "What is your favourite festival? Why?",
+      "suggestedAnswer": "My favourite festival is the Mid-Autumn Festival. I love it because it is a warm time for family reunions. Every year, my whole family has a big dinner together, shares delicious mooncakes, and walks to the park to play with colourful lanterns under the bright full moon. It always fills me with happiness and gratitude.",
+      "framework": [
+        "Name your favourite festival (Mid-Autumn Festival, Chinese New Year, Christmas, Dragon Boat Festival)",
+        "Describe 2–3 festive traditions or foods you enjoy",
+        "Explain the meaningful feeling behind it (family reunion, sharing love, gratitude)"
+      ],
+      "tip": "講義 Myself #22！中國傳統節日或西方節日都可以，重點講出節日背後的溫馨意義。"
+    },
+    {
+      "id": "q37",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Myself",
+      "question": "What kind of volunteer work have you done before?",
+      "suggestedAnswer": "Last year, I joined a flag-selling day with my parents to raise funds for an elderly charity. At first, I felt a little shy asking strangers to donate, but after I smiled and spoke politely, many kind people supported us. I also helped collect old books at school for children in need. Doing volunteer work taught me empathy and showed me that even small actions can brighten someone's day.",
+      "framework": [
+        "Share a real volunteer experience (flag-selling, visiting the elderly, beach clean-up, book donation, or helping younger students)",
+        "Describe what you actually did and how you felt",
+        "Reflect on what you learned (empathy, courage, serving the community)"
+      ],
+      "tip": "講義 Myself #23！如果未做過校外賣旗，也可以分享學校捐書、幫低年級同學或環保回收義工經驗。"
+    },
+    {
+      "id": "q38",
+      "lang": "en",
+      "category": "寵物與動物",
+      "subtopic": "Pets",
+      "question": "If you could have a pet, what animal would you choose? Why?",
+      "suggestedAnswer": "If I could have a pet, I would choose a cat because cats are gentle, playful, and adorable. They are also quite clean and independent, which suits living in an apartment in Hong Kong. I think having a friendly cat curling up beside me while I read would make our home feel even warmer.",
+      "framework": [
+        "Use the conditional sentence pattern: 'If I could have a pet, I would choose a...'",
+        "Give 2–3 clear reasons using accurate adjectives (e.g., playful, gentle, adorable, loyal)",
+        "Connect briefly to daily life in Hong Kong (e.g., clean, suits flat living)"
+      ],
+      "tip": "講義 Pets #1！把筆記中的「fun and playable」改為「fun and playful（愛玩活潑）」會更道地準確喔！"
+    },
+    {
+      "id": "q39",
+      "lang": "en",
+      "category": "寵物與動物",
+      "subtopic": "Pets",
+      "question": "Will it be a male or female? Why?",
+      "suggestedAnswer": "I would prefer a female cat because I think female cats are often calm, gentle, and a little bit lazy, which makes them extra adorable. I would love to watch her nap peacefully in the afternoon sun and gently stroke her soft fur after finishing my homework.",
+      "framework": [
+        "State your choice clearly ('I would prefer a female / male...')",
+        "Give a cute, personal reason (calm, gentle, playful, adorable)",
+        "Use natural grammar ('makes them even more adorable' / 'extra adorable')"
+      ],
+      "tip": "講義 Pets #2！注意英文形容詞比較級用法：「much more adorable」或「extra adorable」，不要直接說「much adorable」。"
+    },
+    {
+      "id": "q40",
+      "lang": "en",
+      "category": "寵物與動物",
+      "subtopic": "Pets",
+      "question": "What would you feed it with?",
+      "suggestedAnswer": "I would feed my cat healthy cat food and fresh water every day, and sometimes give her a little tuna as a special treat. Not only is tuna tasty for cats, it also contains good protein. Of course, I would also ask a vet for advice so my pet always eats a balanced and safe diet.",
+      "framework": [
+        "Mention the main nutritious food and fresh water ('healthy cat food and fresh water')",
+        "Add a favourite treat (e.g., tuna) and explain why ('Not only is it tasty, it is also...')",
+        "Show responsibility by mentioning balanced nutrition or asking a vet"
+      ],
+      "tip": "講義 Pets #3！倒裝句「Not only is it..., it is also...」非常加分！記得注意主詞單複數一致喔。"
+    },
+    {
+      "id": "q41",
+      "lang": "en",
+      "category": "寵物與動物",
+      "subtopic": "Pets",
+      "question": "Do you like animals? Why?",
+      "suggestedAnswer": "Yes, I love animals very much because they bring so much joy and warmth to people's lives. We can play with them, feed them, care for them, and grow alongside them as loyal companions. Looking after animals also teaches us patience, kindness, and how to respect all living things.",
+      "framework": [
+        "Answer enthusiastically ('Yes, I love animals very much because...')",
+        "Highlight the joy and companionship animals bring (play with, care for, grow alongside them)",
+        "Link to positive values: learning responsibility, kindness, and respect for life"
+      ],
+      "tip": "講義 Pets #4！這句「grow alongside them（與牠們一起成長）」非常有溫度，讀出來自然又動人！"
+    },
+    {
+      "id": "q42",
+      "lang": "en",
+      "category": "家庭生活",
+      "subtopic": "Family",
+      "question": "Can you talk about your family?",
+      "suggestedAnswer": "I have a warm and loving family of four: my father, my mother, my elder sister, and me. My parents work very hard, yet they always make time to listen to me and support my studies. My sister is very helpful and often practises English with me. On weekends, we love eating dinner together and going for walks. I feel very lucky to have such a caring family.",
+      "framework": [
+        "State how many people are in your family and who they are",
+        "Briefly describe your parents and siblings with warm adjectives",
+        "Share one favourite family activity and how you feel about your family"
+      ],
+      "tip": "講義 Family #1！這是最常出現的家庭大題，建議講 3–5 句，涵蓋「成員＋性格＋相處點滴」。"
+    },
+    {
+      "id": "q43",
+      "lang": "en",
+      "category": "家庭生活",
+      "subtopic": "Family",
+      "question": "How many people are there in your family?",
+      "suggestedAnswer": "There are four people in my family. They are my father, my mother, my elder sister, and me. We live happily together and always look out for one another.",
+      "framework": [
+        "Use the clear sentence pattern: 'There are [number] people in my family.'",
+        "List each family member clearly (and remember to put 'and me' at the end)",
+        "Add one warm closing sentence about your family atmosphere"
+      ],
+      "tip": "講義 Family #2！記得把「and me」放在最後一位，既符合英語習慣亦顯得有禮貌。"
+    },
+    {
+      "id": "q44",
+      "lang": "en",
+      "category": "家庭生活",
+      "subtopic": "Family",
+      "question": "What is your mother and father's job?",
+      "suggestedAnswer": "My mother is an accountant and my father is a banker. Although their jobs keep them quite busy during the week, they always care deeply about me and remind me to work hard and stay honest. I respect them very much for working so hard for our family.",
+      "framework": [
+        "State your mother's and father's jobs accurately (e.g., teacher, accountant, engineer, homemaker, office worker)",
+        "Appreciate their hard work and how they care for the family"
+      ],
+      "tip": "講義 Family #3！請事先與父母確認職業的正確英文說法（若媽媽是全職照顧家庭，可說「My mother is a homemaker who takes wonderful care of our family」）。"
+    },
+    {
+      "id": "q45",
+      "lang": "en",
+      "category": "家庭生活",
+      "subtopic": "Family",
+      "question": "Mother's Day is coming, what will you give to your mother? Why?",
+      "suggestedAnswer": "For Mother's Day, I will make a handmade thank-you card and help prepare a simple breakfast for my mother. I want to give her something made with my own hands because it shows my genuine love and appreciation. She works so hard taking care of our family every day, so I want her to relax and feel truly special.",
+      "framework": [
+        "State a heartfelt gift idea (handmade card, flowers, cooking a meal, giving her a massage)",
+        "Explain why this gift is meaningful (shows effort, love, and gratitude)",
+        "Thank her for what she does for the family every day"
+      ],
+      "tip": "講義 Family #4！手作心意卡、幫忙做家務或準備早餐，永遠比單純說買禮物更能打動考官！"
+    },
+    {
+      "id": "q46",
+      "lang": "en",
+      "category": "家庭生活",
+      "subtopic": "Family",
+      "question": "Father's Day is coming, what will you give to your father? Why?",
+      "suggestedAnswer": "For Father's Day, I will draw a picture of our family and write a thank-you letter to my father, and I will also invite him for a relaxing walk or a game of badminton. My father works very hard to support us and always encourages me when I face challenges, so I want to show him how grateful I am for his love.",
+      "framework": [
+        "Share a thoughtful gift or activity tailored to your dad (card, drawing, playing his favourite sport, making a cup of tea)",
+        "Explain what you appreciate about your father",
+        "Express your love and gratitude warmly"
+      ],
+      "tip": "講義 Family #5！可以結合爸爸真實的興趣（例如飲茶、打波、行山），令答案獨一無二。"
+    },
+    {
+      "id": "q47",
+      "lang": "en",
+      "category": "家庭生活",
+      "subtopic": "Family",
+      "question": "Do you have any brothers or sisters? If yes, what do you like to do with them?",
+      "suggestedAnswer": "Yes, I have an elder sister. We get along very well. In our free time, we like playing board games, cycling in the park, and reading storybooks together. Whenever I have questions about my English homework, she is always happy to help me.",
+      "framework": [
+        "Answer clearly whether you have siblings or are an only child",
+        "If yes: share 2–3 fun things you do together and how you support each other",
+        "If only child: say 'No, I am an only child, so I spend lots of happy time with my parents and close cousins/friends'"
+      ],
+      "tip": "講義 Family #6！如果是獨生子女，記得順勢分享你如何和父母、表親或好友相處，同樣展現合群性格。"
+    },
+    {
+      "id": "q48",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "Who is your favourite teacher?",
+      "suggestedAnswer": "My favourite teacher is Miss Wong, my English teacher. She is patient, cheerful, and makes every lesson lively by using fun games and interesting stories. Whenever I feel shy about speaking English in front of the class, she always smiles and encourages me to try bravely. Thanks to her, I have become much more confident in English.",
+      "framework": [
+        "Name the teacher and the subject they teach",
+        "Describe 2–3 qualities you admire (patient, creative, kind, encouraging)",
+        "Share one specific way they helped you grow or enjoy learning"
+      ],
+      "tip": "講義 School #1！講出老師如何具體鼓勵或啟發你，最能展現你懂得感恩與反思。"
+    },
+    {
+      "id": "q49",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "Can you describe your school? / Tell me something about your school.",
+      "suggestedAnswer": "My primary school is a warm and lively place to learn. We have a bright library, a spacious playground, and a modern computer room. What I love most about my school is the caring atmosphere—the teachers are dedicated and the students help one another. Every year, we have exciting events like Sports Day and English Fun Day that create wonderful memories.",
+      "framework": [
+        "Give an overall impression in one sentence (warm, lively, supportive)",
+        "Mention 2–3 facilities (library, playground, music room, STEM room)",
+        "Highlight the people (teachers & classmates) and one memorable annual school event"
+      ],
+      "tip": "講義 School #2 & #6！由「設施 → 師生氣氛 → 難忘活動」三個層次介紹，結構最清晰。"
+    },
+    {
+      "id": "q50",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "How can you improve your English?",
+      "suggestedAnswer": "There are several practical ways to improve my English. First, I read English storybooks for fifteen minutes every day and write useful new words in a notebook. Second, I listen to English audiobooks and watch educational videos to practise my pronunciation. Finally, I try to speak English bravely with my teachers, classmates, and parents without being afraid of making mistakes.",
+      "framework": [
+        "Cover multiple skills: Reading (storybooks, vocabulary notebook)",
+        "Listening (audiobooks, English cartoons/documentaries)",
+        "Speaking (practising bravely with teachers, friends, and family)"
+      ],
+      "tip": "講義 School #3！用 First / Second / Finally 分點回答，聽起來特別有條理，非常適合英中面試！"
+    },
+    {
+      "id": "q51",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "Which subject(s) do you like? Why?",
+      "suggestedAnswer": "I like English and Mathematics the most. I enjoy English because reading stories lets me explore new worlds and express my ideas clearly. I also love Mathematics because solving tricky puzzles makes me think logically and gives me a great sense of achievement when I find the right answer.",
+      "framework": [
+        "Name 1–2 subjects you genuinely like",
+        "Give a clear, specific reason for each subject (communication, logical thinking, creativity, teamwork)",
+        "Optionally mention a class activity you enjoyed"
+      ],
+      "tip": "講義 School #4！除了講「because it is interesting」，多說一個具體原因（如 solving puzzles、expressing ideas）會高分得多！"
+    },
+    {
+      "id": "q52",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "Why do you think English is important?",
+      "suggestedAnswer": "I think English is very important because it is an international language spoken all around the world. Knowing English well helps us communicate with people from different countries, read a wide range of books and online knowledge, and travel more easily. It will also open up more opportunities for our secondary school studies and future careers.",
+      "framework": [
+        "Point 1: International language for communicating with people worldwide",
+        "Point 2: Access to global knowledge, books, science, and culture",
+        "Point 3: Helpful for future studies, travel, and careers"
+      ],
+      "tip": "講義 School #5！這題是 Band 1 英中面試必考題之一，熟練背出「溝通＋知識＋未來發展」三大重點即可靈活發揮。"
+    },
+    {
+      "id": "q53",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "What is your extracurricular activity in school? Why did you choose this activity?",
+      "suggestedAnswer": "My main extracurricular activity at school is the Swimming Team, and I am also a member of the School Choir. I chose swimming because I love being active in the water and representing my school in competitions. Joining these teams taught me teamwork, perseverance, and how to manage my time well between practice and studies.",
+      "framework": [
+        "Name your ECA or school team (e.g., Choir, Swimming Team, Scouts, Robotics Club, Visual Arts)",
+        "Explain why you chose it (interest, challenge, making friends)",
+        "Share one key skill or value you learned from participating"
+      ],
+      "tip": "講義 School #7！若曾代表學校參賽或演出（如講義範例 Inter-Schools Swimming Gala），記得自然提一句！"
+    },
+    {
+      "id": "q54",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School",
+      "question": "Why do you want to come to our school? / Why did you apply to our school?",
+      "suggestedAnswer": "I applied to your school because I deeply admire your supportive English-learning environment and strong focus on whole-person development. When I visited your school website and open day, I was impressed by the friendly students and the wide variety of clubs, such as the Science Club and Music Teams. I believe studying here will help me grow into a confident and caring learner.",
+      "framework": [
+        "Mention 1–2 genuine strengths of the target school (EMI environment, whole-person education, school motto, caring culture)",
+        "Refer to something specific you saw (open day, website, specific clubs or STEM/music programmes)",
+        "Explain how you hope to grow and contribute as a student there"
+      ],
+      "tip": "講義 Myself #6 & School #8 必考王牌題！面試前請對照「目標中學資訊區」的筆記，換成該校真實的特色與學會名稱。"
+    },
+    {
+      "id": "q55",
+      "lang": "en",
+      "category": "朋友與社交",
+      "subtopic": "Friends",
+      "question": "What is the name of your best friend? / Who is your best friend?",
+      "suggestedAnswer": "My best friend is Emily. She has been my classmate since Primary 3, and we have shared many happy memories together at school. She is cheerful, honest, and always ready to lend a helping hand.",
+      "framework": [
+        "Give your best friend's name clearly",
+        "Mention how you met or how long you have known each other",
+        "Describe their personality with 2–3 positive adjectives"
+      ],
+      "tip": "講義 Myself #4 & Friends #1！答完名字後主動補一兩句介紹你們相識經過與性格，顯得健談大方。"
+    },
+    {
+      "id": "q56",
+      "lang": "en",
+      "category": "朋友與社交",
+      "subtopic": "Friends",
+      "question": "What is his/her hobby?",
+      "suggestedAnswer": "Her favourite hobbies are drawing comics and playing badminton. She is very creative and often sketches cute animals in her notebook during recess. She is also a fast badminton player, and she has taught me many helpful tips to improve my skills.",
+      "framework": [
+        "State 1–2 hobbies of your best friend clearly (use 'His' or 'Her' consistently)",
+        "Add a small detail showing why you admire their hobby or how you share it together"
+      ],
+      "tip": "講義 Friends #2！說話時記得留意代名詞一致（he/his 或 she/her），不要混用喔。"
+    },
+    {
+      "id": "q57",
+      "lang": "en",
+      "category": "朋友與社交",
+      "subtopic": "Friends",
+      "question": "What do you usually do with him/her?",
+      "suggestedAnswer": "At school, we usually eat lunch together, chat during recess, and revise for dictations side by side. On weekends, we sometimes meet at the library to read storybooks or play badminton at the sports centre. Spending time together always makes learning and playing much more enjoyable.",
+      "framework": [
+        "Mention what you do together at school (lunch, recess, studying)",
+        "Mention what you do outside school (reading, sports, cycling)",
+        "End with a warm sentence about how your friendship encourages both of you"
+      ],
+      "tip": "講義 Friends #3！分享「互相溫習＋健康運動」的相處日常，最能展現正向的朋輩影響。"
+    },
+    {
+      "id": "q58",
+      "lang": "en",
+      "category": "朋友與社交",
+      "subtopic": "Friends",
+      "question": "What present will you give your friend for his or her birthday?",
+      "suggestedAnswer": "For her birthday, I will give her a set of coloured drawing markers and a handmade birthday card. I chose the markers because she loves sketching comics, and I will write a warm message inside the card to thank her for being such a loyal friend. I think a thoughtful gift that matches her hobby will make her very happy.",
+      "framework": [
+        "Choose a gift connected to your friend's hobby (shows you truly care about them)",
+        "Include a personal touch like a handmade card or thoughtful note",
+        "Explain why your friend will appreciate it"
+      ],
+      "tip": "講義 Friends #4！把生日禮物和上一題提到「朋友的興趣」連結起來，考官會覺得你思維連貫又細心！"
+    },
+    {
+      "id": "q59",
+      "lang": "en",
+      "category": "朋友與社交",
+      "subtopic": "Friends",
+      "question": "What's so special about your friend?",
+      "suggestedAnswer": "What makes my best friend so special is her kindness and strong sense of humour. Whenever I feel nervous before a test or upset about a mistake, she listens patiently and tells a funny joke to cheer me up. She is also honest and encourages me to do the right thing. I truly treasure our friendship.",
+      "framework": [
+        "Start cleanly with 'What makes my best friend so special is...'",
+        "Share 1–2 special qualities (kindness, loyalty, sense of humour, honesty)",
+        "Give a brief example of how they supported you during a tough or memorable moment"
+      ],
+      "tip": "講義 Friends #5！用「What makes ... so special is ...」開頭非常道地自然，能展現小六生的英語句式掌握力！"
+    },
+    {
+      "id": "q60",
+      "lang": "zh",
+      "category": "個人成長",
+      "subtopic": "自我介紹",
+      "question": "請用一分鐘介紹你自己（包括性格特點、興趣、在小學曾擔任的職務或難忘經歷）。",
+      "suggestedAnswer": "校長、各位老師早晨！我叫陳一心，今年就讀小六。我性格開朗而且有耐性，平日最喜歡閱讀科普書和打羽毛球。在學校裡，我曾擔任圖書館管理員，協助低年級同學借還圖書，這令我學會了責任感與耐心溝通。雖然我在面對新挑戰時偶爾會緊張，但我會透過充足準備和深呼吸來克服。我希望升上中學後能繼續培養多方面興趣，為校園作出貢獻，多謝老師！",
+      "framework": [
+        "甲・基本資料：禮貌問候＋姓名與就讀小學",
+        "乙・學習與課外：喜愛科目或興趣＋小學服務職務／難忘經歷",
+        "丙與丁・特質與抱負：性格優點與改善方法＋升中期待"
+      ],
+      "tip": "目標約 180–200 字，切忌像背書般生硬背誦，自然微笑望向考官即可。"
+    },
+    {
+      "id": "q61",
+      "lang": "zh",
+      "category": "家庭生活",
+      "subtopic": "社區認識",
+      "question": "你住在哪一區？該區有甚麼社區設施？交通是否方便？",
+      "suggestedAnswer": "我住在觀塘區（可按自己實際地區作答）。這一區社區設施很齊全，附近有圖書館、游泳池和海濱長廊，週末我經常跟家人到海濱散步和去圖書館借書。交通方面也非常方便，有港鐵站和多條巴士路線直達港九各區，而且社區充滿生活氣息，讓我感到很親切。",
+      "framework": [
+        "清楚說出自己居住的地區名稱",
+        "舉出 2 至 3 項常見社區設施及自己的使用經驗（圖書館、公園、體育館等）",
+        "簡述交通便利程度，並加上一句對自己社區的正面感受"
+      ],
+      "tip": "考官亦可能順帶問你從家中搭車到這間中學需時多久，建議事前查好路線！"
+    },
+    {
+      "id": "q62",
+      "lang": "zh",
+      "category": "個人成長",
+      "subtopic": "興趣體藝",
+      "question": "你有沒有學習任何樂器或運動？在練習過程中遇過甚麼困難？",
+      "suggestedAnswer": "我學習鋼琴已經四年了。練習過程中最困難的是有些樂曲需要雙手同時彈奏不同節奏，起初我常常彈錯而感到氣餒。後來老師教我把樂曲拆分成一小節一小節，先分開練熟左右手再慢速合起來。我每天堅持練習二十分鐘，最後終於順利完成演出。這令我明白遇到困難時不要放棄，拆解步驟慢慢練一定能進步。",
+      "framework": [
+        "說出所學樂器或運動及學習年期",
+        "具體描述一個練習難關與當時感受",
+        "分享克服方法及這項興趣培養的個人特質（耐性、自律、抗逆力）"
+      ],
+      "tip": "即使不是參加高級比賽，只要真誠分享你如何堅持克服瓶頸就非常加分。"
+    },
+    {
+      "id": "q63",
+      "lang": "zh",
+      "category": "校園點滴",
+      "subtopic": "小學介紹",
+      "question": "請向我們介紹你就讀的小學，你最喜歡學校的哪一項活動或設施？",
+      "suggestedAnswer": "我的小學是一間充滿關愛與學習氣氛的學校，老師們非常耐心照顧每一位學生。在眾多活動和設施之中，我最喜歡學校的圖書館和 STEAM 探究日。圖書館藏書豐富，而且環境舒適，是我小息最愛流連的地方；而 STEAM 活動讓我們動手設計小發明，不但學到科學知識，更培養了我們與同學合作的團隊精神。",
+      "framework": [
+        "用 1 至 2 句概括小學的特色、校風或師生關係",
+        "重點介紹一項最喜愛的活動或設施（如圖書館、陸運會、STEAM 活動、制服團隊）",
+        "說明你在其中的收穫與對小學的感恩之情"
+      ],
+      "tip": "介紹母校時流露自豪與感恩之心，會給考官留下品格優良的好印象。"
+    },
+    {
+      "id": "q64",
+      "lang": "zh",
+      "category": "校園點滴",
+      "subtopic": "閱讀分享",
+      "question": "推介一本你最近閱讀的中文或英文圖書，並分享當中的啟發。",
+      "suggestedAnswer": "我最近閱讀了《小王子》這本經典好書。書中小王子遊歷不同星球，最後在地球遇見狐狸，狐狸告訴他「真正重要的東西，只有用心才能看得清楚」。這句話深深啟發了我：在忙碌的學業與分數之外，我們更應珍惜家人和朋友之間真誠的陪伴，並對身邊的人和事負起責任。這本書文字簡單卻很有深度，我非常推薦給大家。",
+      "framework": [
+        "講出書名及作者（可補充出版社或書籍類型）",
+        "用 2 至 3 句簡述內容概述或最深刻情節",
+        "重點分享讀後感想與帶給你的啟發領悟"
+      ],
+      "tip": "可配合「預備區：我的好書分享卡」準備中、英文各一本，隨時應付兩種語言提問！"
+    },
+    {
+      "id": "q65",
+      "lang": "zh",
+      "category": "校園點滴",
+      "subtopic": "報讀動機",
+      "question": "為甚麼你想報讀本校？你對本校的課程或課外活動有甚麼認識？",
+      "suggestedAnswer": "我和家人曾瀏覽貴校網頁及《中學概覽》，並留意到學校重視全人發展及英語學習語境。我特別欣賞貴校的科學學會和多元化課外活動，因為我喜歡動手做實驗，也希望在中學鍛鍊表達與團隊合作能力。我相信在貴校的關愛氛圍和優良師資帶領下，我可以發掘自己的潛能，並積極參與校園生活，作出貢獻。",
+      "framework": [
+        "點出蒐集途徑（開放日、網頁、《中學概覽》）展示誠意",
+        "具體列舉 1 至 2 項該校辦學理念、特色課程或課外活動",
+        "將學校特色連結到自己的興趣與升中目標"
+      ],
+      "tip": "切忌只答「近屋企」、「出名」或「爸媽叫我報」，可先在「目標中學資訊區」填妥 8 項深度資料蒐集表！"
+    },
+    {
+      "id": "q66",
+      "lang": "zh",
+      "category": "時事創意",
+      "subtopic": "新聞時事",
+      "question": "你平日有留意新聞的習慣嗎？近期哪一則新聞令你印象最深刻？為甚麼？",
+      "suggestedAnswer": "我平日每晚晚飯後都會和爸爸媽媽一起看幾分鐘新聞，也會留意適合青少年的創科與環保資訊。近期令我印象最深刻的是有關香港推行「走塑」減廢措施的新聞。雖然起初市民買外賣時改用紙餐具需要時間適應，但我覺得這有助減少海洋塑膠污染，保護地球生態。作為小學生，我每天回校都自備水樽和手帕，希望由小事做起支持環保。",
+      "framework": [
+        "先講自己留意新聞的習慣（如和家人看新聞、瀏覽本台「每日時事」）",
+        "用「新聞摘要 (What)」簡潔交代一則近期本港／國際／創科新聞",
+        "加上「正反分析與看法 (Why)」及「小學生行動 (Action)」"
+      ],
+      "tip": "回答時多用本網站「預備區」的 3 步萬用公式，條理立刻清晰升級！"
+    },
+    {
+      "id": "q67",
+      "lang": "zh",
+      "category": "校園點滴",
+      "subtopic": "學科挑戰",
+      "question": "你覺得中文、英文、數學、科學／人文科之中，哪一科最具挑戰性？你如何克服學習難點？",
+      "suggestedAnswer": "我覺得小學新分拆的科學科對我來說最具挑戰性，特別是把課本概念應用到實驗探究和解釋原理時，有時容易漏掉重點步驟。為了克服這個難點，我現在每次做完實驗後都會畫一張簡易流程圖整理因果關係，遇到不明白的地方就主動請教老師，也會跟同學一起討論。最近我在專題報告中明顯更懂得有條理地解釋科學現象了。",
+      "framework": [
+        "坦誠說出一科具挑戰性的科目及具體難點",
+        "分享 2 個實際改善方法（整理筆記、畫思維圖、每日溫習、請教老師）",
+        "說明堅持後看到的小進步，展現積極學習態度"
+      ],
+      "tip": "小學分拆「科學科」及「人文科」是近年升中面試新熱點，可事先準備相關學習經歷！"
+    },
+    {
+      "id": "q68",
+      "lang": "zh",
+      "category": "校園點滴",
+      "subtopic": "英語教學",
+      "question": "如果中學使用英語教授數學和科學，你認為自己能適應嗎？你會怎樣準備？",
+      "suggestedAnswer": "我認為剛開始一定會有挑戰，特別是需要記住很多英語數學和科學專有名詞，但我有信心可以慢慢適應。我現在已經開始做準備，例如閱讀簡單的英文科普故事、把常見的學科詞彙寫在小卡上記憶，也會利用網上英文教學短片熟習聽力。升上中學後，如果遇到不明白的詞彙，我會主動查字典並勇敢舉手問老師。",
+      "framework": [
+        "正面承認初期挑戰，同時表達自信與積極心態",
+        "舉出升中前正在做或計劃做的具體準備（詞彙卡、科普閱讀、聽力練習）",
+        "承諾遇到困難時會主動提問與溫習"
+      ],
+      "tip": "EMI 中學非常看重學生是否具備自主適應英語課堂的毅力，切勿只答「我唔擔心」或「好驚」。"
+    },
+    {
+      "id": "q69",
+      "lang": "zh",
+      "category": "時事創意",
+      "subtopic": "校園手機",
+      "question": "你認為學校應否禁止學生帶智能手機回校？為甚麼？",
+      "suggestedAnswer": "我認為學校可以規管學生在校內使用手機，但不一定要完全禁止攜帶。一方面，如果學生在課室玩手機，容易分散注意力，甚至影響同學面對面交流及帶來私隱問題；另一方面，部分學生放學後需要用手機聯絡家長報平安。因此，較平衡的做法是規定學生返校後把手機關機或交給學校暫存，放學後才取回，這樣既能專心上課，也能兼顧安全需要。",
+      "framework": [
+        "清楚表明平衡立場（如：支持「規管使用」而非一刀切禁用）",
+        "分析禁止的優點（專注學習、減少欺凌與沈迷）與實際需要（聯絡家長）",
+        "提出具體可行方案（如上課前關機保管、放學領回）"
+      ],
+      "tip": "表現出能兼顧不同持份者（學生、老師、家長）需要，思維顯得更成熟。"
+    },
+    {
+      "id": "q70",
+      "lang": "zh",
+      "category": "個人成長",
+      "subtopic": "情緒調節",
+      "question": "當你在學業或比賽中遇到挫折、感到壓力時，你會用甚麼方法調節情緒？",
+      "suggestedAnswer": "當我感到壓力大或失落時，首先我會用深呼吸讓自己冷靜下來，例如試試吸氣、閉氣、慢慢呼氣，讓心跳平穩。接著我會做自己喜歡的運動或聽輕音樂放鬆一下，並且把不開心的感受告訴爸爸媽媽或好朋友。等心情平靜後，我會檢討可以改進的地方，把大目標拆分成小步驟繼續努力。",
+      "framework": [
+        "即時冷靜方法（例如：4-7-8 深呼吸、喝水、轉換環境）",
+        "健康紓壓習慣與傾訴對象（運動、音樂、跟父母師長傾訴）",
+        "正面重整心態：從錯誤中吸取經驗，重新出發"
+      ],
+      "tip": "切勿答「我會打機發洩」或「一直唔理佢」，健康的情緒管理能力是中學十分重視的素質。"
+    },
+    {
+      "id": "q71",
+      "lang": "en",
+      "category": "個人成長",
+      "subtopic": "Reading",
+      "question": "Please introduce your favorite book and explain what you learned from it.",
+      "suggestedAnswer": "My favourite book is Wonder by R.J. Palacio. It tells the story of Auggie, a boy born with a facial difference, who joins a mainstream school for the first time. Although some classmates are unkind at first, Auggie stays brave and wins real friends through kindness. From this book, I learned the famous lesson: 'When given the choice between being right or being kind, choose kind.' It reminds me to treat everyone with empathy and respect.",
+      "framework": [
+        "Name the book title, author, and briefly introduce the main story",
+        "Describe one character or scene that touched you most",
+        "Explain clearly what value or lesson you learned from reading it"
+      ],
+      "tip": "準備英文書推介時，記住一句核心金句（quote）或啟發會令回答更突出！"
+    },
+    {
+      "id": "q72",
+      "lang": "en",
+      "category": "校園點滴",
+      "subtopic": "School Activity",
+      "question": "If you could design a new extracurricular activity for your school, what would it be and why?",
+      "suggestedAnswer": "If I could design a new extracurricular activity for my school, I would create a 'Green Tech Makers Club'. In this club, students could work in small teams to recycle plastic bottles, old cardboard, and simple sensors into useful items for the school, like self-watering plant pots. I think this activity would be meaningful because it combines environmental protection, creativity, and teamwork, while helping students learn science in a fun, hands-on way.",
+      "framework": [
+        "Give your new club or activity a catchy, clear name",
+        "Briefly explain what students would actually do in the club",
+        "State 2 benefits for students and the school community"
+      ],
+      "tip": "Combine two positive themes (e.g., green living + STEAM, or music + community service) to make your idea shine!"
+    },
+    {
+      "id": "q73",
+      "lang": "zh",
+      "category": "處境解難",
+      "subtopic": "解難思維",
+      "question": "如果你很想完成一件事，但手上沒有足夠金錢，你會如何解決？",
+      "suggestedAnswer": "如果我很想完成一件事但金錢不足，首先我會檢視這件事的每個部分，看看有沒有更低成本或免費的替代方法，例如借用圖書館資源或利用環保物料製作。其次，我會訂立儲蓄計劃，減少不必要的零食或玩具開支，透過耐心儲錢逐步達成目標。此外，如果這是一項有意義的活動，我也可以找志同道合的朋友分工合作，甚至一起向學校或家長提出清晰計劃尋求支援。",
+      "framework": [
+        "開源節流：檢視可否用低成本／免費資源替代",
+        "自我規劃：儲蓄零用錢、分辨「需要」與「想要」",
+        "協作與求助：邀請朋友合作或擬備合理計劃尋求支援"
+      ],
+      "tip": "避免只答「叫爸爸媽媽俾錢」；展現節儉理財及靈活找資源的解難力！"
+    },
+    {
+      "id": "q74",
+      "lang": "zh",
+      "category": "時事創意",
+      "subtopic": "創意思維",
+      "question": "假如一天有 26 小時，你會如何分配多出來的兩小時？",
+      "suggestedAnswer": "如果一天多出兩小時，我會把它平均分成兩部分。第一小時用作「家庭與放鬆時間」，例如每天都能放下功課，和爸爸媽媽一起散步或煮一道簡單菜式，同時補充睡眠令精神更好。第二小時用作「自由探索時間」，學習一項課本以外的新技能，例如編程、畫漫畫或閱讀課外書。這樣分配既能照顧身心健康，也能讓我保持好奇心不斷成長。",
+      "framework": [
+        "清晰交代你如何拆分配這 2 小時（展現時間管理思維）",
+        "結合「身心健康／家人陪伴」與「自我增值／探索興趣」兩個層面",
+        "簡短總結這份安排如何令生活更平衡快樂"
+      ],
+      "tip": "假設性創意題沒有標準答案，關鍵是要言之成理、生活健康且有個人特色！"
+    },
+    {
+      "id": "q75",
+      "lang": "zh",
+      "category": "時事創意",
+      "subtopic": "創意思維",
+      "question": "請說出「萬字夾」或「膠水樽」的五種創意用途。",
+      "suggestedAnswer": "以「萬字夾」為例，除了夾紙之外，我想到五種創意用途：第一，拉直成簡易小勾，用來清理細小縫隙或掛輕便飾物；第二，扣在一起做成 DIY 書籤，夾在書頁頂端；第三，幫手機或平板電腦的充電線分類及固定位置；第四，在美勞課中串聯成小手工飾品或模型骨架；第五，暫時充當拉鏈頭的替身，解決拉鏈扣斷裂的小麻煩。生活中多觀察物品的形狀和物料特性，就能想到很多環保又實用的新用法！",
+      "framework": [
+        "先選出其中一樣物件（萬字夾／膠水樽），按順序數出 5 個用途",
+        "運用「第一、第二……第五」清晰列舉，方便老師跟聽",
+        "結合日常實用、環保升級再造（upcycling）或創意手工角度"
+      ],
+      "tip": "平時可和家人玩 60 秒聯想遊戲，訓練多角度思考與即時組織力！"
+    },
+    {
+      "id": "q76",
+      "lang": "zh",
+      "category": "時事創意",
+      "subtopic": "假設創意",
+      "question": "如果你擁有隱形或瞬間轉移的能力，你最想做甚麼？為甚麼？",
+      "suggestedAnswer": "如果我擁有瞬間轉移的能力，我最想用來節省交通時間和幫助有需要的人。首先，平日不用花大量時間坐車，我可以多睡一會兒，也能有更多時間陪伴家人和閱讀。其次，當全球有地方發生天災或緊急需要物資時，我可以立即把食水和藥品送到當地幫手。同時我也可以去世界各地看不同的歷史博物館，增廣見聞。",
+      "framework": [
+        "選定一種能力，清楚講出 2 個具體想做的事情",
+        "除了個人便利／興趣，加入「關懷家人或幫助社會」的正面價值觀",
+        "用一句簡單道理總結這份能力的意義"
+      ],
+      "tip": "如果選「隱形」，切忌答偷看答案或惡作劇！正向善良的動機最容易贏得考官欣賞。"
+    },
+    {
+      "id": "q77",
+      "lang": "zh",
+      "category": "時事創意",
+      "subtopic": "口頭數理",
+      "question": "【口頭數理題】超市推出「買四送一」與「全單八折」兩種優惠，如果每件貨品原價 $20，買 5 件的話哪種優惠較划算？請說出計算方法。",
+      "suggestedAnswer": "如果買 5 件原價 $20 的貨品，其實兩種優惠一樣划算，總價都是 $80！計算方法如下：第一，「買四送一」代表買 5 件只需付 4 件的價錢，即 4 乘以 $20 等於 $80。第二，「全單八折」代表原價 5 件合共 5 乘以 $20 等於 $100，再乘以八折（0.8），結果同樣是 $80。不過補充一點，如果只買 4 件或 6 件，「全單八折」就會比「買四送一」更划算呢！",
+      "framework": [
+        "先講出「兩種優惠總價」結論：一樣划算，都是 $80",
+        "清晰口頭逐步列出「買四送一」的算式：4 × $20 = $80",
+        "清晰口頭逐步列出「全單八折」的算式：5 × $20 × 0.8 = $80（可延伸比較買其他數量）"
+      ],
+      "tip": "口頭數理題不能用筆算，考官著重你的推演步驟清晰有條理！講完結論後記得順手解釋計算方法。"
+    },
+    {
+      "id": "q78",
+      "lang": "zh",
+      "category": "小組討論",
+      "subtopic": "廣東話討論",
+      "question": "現時不少學校推行電子學習，你認為電子教科書能否完全取代傳統紙本書籍？請討論其利弊。",
+      "suggestedAnswer": "我認為電子教科書可以輔助學習，但暫時不宜完全取代傳統紙本書籍。電子書的優點是輕便易攜，減輕書包重量，而且內建影片、動畫和互動練習，能提高學習興趣；然而，長時間閱讀屏幕容易導致眼睛疲勞，也較易被通知訊息分散注意力。相反，紙本書籍方便做筆記和劃重點，閱讀體驗更專注。總括而言，兩者互補配合才是最理想的方向。",
+      "framework": [
+        "審題與表態：先釐清「完全取代」是討論重點，表達平衡立場",
+        "舉證利弊：比較輕便互動 vs 護眼專注度與做筆記習慣",
+        "互動與總結：和應組員觀點，歸納「紙電並行、善用各自優點」共識"
+      ],
+      "tip": "此題屬探討兼分析利弊題，善用「一方面……另一方面……／總括而言……」令表達更具說服力。"
+    },
+    {
+      "id": "q79",
+      "lang": "en",
+      "category": "小組討論",
+      "subtopic": "English Discussion",
+      "question": "Should social media platforms impose a minimum age limit of 16 for all users? Discuss the pros and cons.",
+      "suggestedAnswer": "I agree that having a minimum age limit of 16 is worth considering, though parents' guidance is equally important. On the one hand, younger students may face cyberbullying, false information, and sleep loss if they spend too much time on social media. On the other hand, some teenagers use online platforms to learn new skills, join study groups, and stay connected with family. In my view, instead of only banning young users, schools and parents should also teach digital safety and healthy time management.",
+      "framework": [
+        "State your position politely ('I agree that...' / 'I think both sides have valid points')",
+        "Give one pro (safety, mental health, focus) and one con (learning, communication)",
+        "Respond to teammates ('I agree with what my classmate said, and I would like to add...') and conclude"
+      ],
+      "tip": "In English group discussions, simple polite connectors like 'However', 'In addition', and 'To sum up' make you stand out!"
+    },
+    {
+      "id": "q80",
+      "lang": "zh",
+      "category": "小組討論",
+      "subtopic": "廣東話討論",
+      "question": "為了培養學生的自主學習能力，學校應否取消定期測驗？試談談你的看法。",
+      "suggestedAnswer": "我認為學校不宜完全取消定期測驗，但可以調整測驗的次數與形式。反對取消的原因是，適度的測驗能幫助學生和老師了解學習進度，及早發現不懂的知識並加以鞏固，也能培養溫習紀律。不過，如果測驗太多，確實會造成過度壓力，令學生只為分數而死記硬背。因此，較好的做法是減少機械式筆試，加入更多專題研習、口頭匯報和自我評估，讓學生既減輕壓力又學會自主規劃。",
+      "framework": [
+        "先表態：清晰說明贊成、反對或折衷保留但改良形式",
+        "分析正反：測驗能檢視進度與建立自律 vs 過度壓力影響學習興趣",
+        "提出具體折衷方案：多元評估（專題研習、口頭匯報、自我反思）"
+      ],
+      "tip": "此題屬「應否」爭辯性討論，即使持不同立場，也可以禮貌回應「我明白同學擔心壓力大，不過從另一角度看……」。"
+    },
+    {
+      "id": "q81",
+      "lang": "zh",
+      "category": "小組討論",
+      "subtopic": "雙語討論",
+      "question": "有意見認為學校應規定學生每年必須完成一定時數的社區義工服務，你同意這個做法嗎？（可嘗試用廣東話或英語討論）",
+      "suggestedAnswer": "整體而言，我同意學校鼓勵並訂立合理的社區義工目標，但同時要重視學生的自願精神與多元選擇。正面來說，參與義工服務能讓學生走出課室，培養同理心、責任感與溝通技巧，亦能更了解社區需要。然而，如果只為了「湊夠時數」而強制參加，部分同學可能會敷衍應付。因此，學校可以提供不同興趣的服務選項（如環保、長者探訪、低年級伴讀），讓同學真正體會助人的快樂。",
+      "framework": [
+        "表態並點出「規定時數」背後的利弊平衡",
+        "正面論據（培養同理心與公民意識）＋顧慮（流於形式或學業繁忙）",
+        "建議方案：提供多元義工類別＋重視服務後反思分享"
+      ],
+      "tip": "進階練習：先用廣東話講一次，再用簡單英文總結「Yes, I agree because volunteering teaches empathy and teamwork.」"
+    },
+    {
+      "id": "q82",
+      "lang": "zh",
+      "category": "小組討論",
+      "subtopic": "廣東話討論",
+      "question": "面對書包過重及學生運動量不足的問題，你認為學校可以如何改善？",
+      "suggestedAnswer": "我覺得這個問題可以從「減負」和「多動」兩方面改善。首先，在減輕書包重量方面，學校可以增加校園儲物櫃讓學生存放不用每天帶回家的課本，亦可善用電子課本或安排按星期分冊使用，同時教導同學每天執拾書包的習慣。其次，在增加運動量方面，學校可以延長小息的康體活動時間、開放操場並增設趣味午間運動會，讓同學即使不上體育課也能多舒展筋骨。總括而言，學校、老師和學生三方合作就能一起改善健康。",
+      "framework": [
+        "審題：留意題目有「兩個問題」（書包過重＋運動量不足），要逐一回應",
+        "提出具體方法：儲物櫃／分冊／執書包＋趣味小息運動／開放操場",
+        "總結歸納：邀請其他組員補充家庭或學生自身可配合的行動"
+      ],
+      "tip": "此題屬「探討性討論」，切忌只講其中一個問題！在討論尾聲可幫忙歸納出「減重＋多動」兩大方向。"
+    }
+  ]
+}

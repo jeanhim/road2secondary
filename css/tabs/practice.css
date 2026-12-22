@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Tab 6: Practice & Mock Simulator (3D Flip Cards + Timer + Recorder)
+   ========================================================================== */
+
+.flip-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.flip-card {
+  perspective: 1200px;
+  min-height: 290px;
+  cursor: pointer;
+  outline: none;
+}
+
+.flip-card:focus-visible .flip-face {
+  box-shadow: 0 0 0 3px rgba(74, 134, 240, 0.35);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.flip-front {
+  background: linear-gradient(155deg, #EEF5FF 0%, #FFFFFF 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.flip-back {
+  background: linear-gradient(155deg, #FFF5F6 0%, #FFFFFF 100%);
+  border-color: rgba(217, 38, 56, 0.32);
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.flip-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flip-question {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.flip-footer-hint, .flip-back-note {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Timer */
+.timer-modes {
+  margin-bottom: 14px;
+}
+
+.timer-display-box {
+  background: linear-gradient(180deg, #EEF5FF 0%, #FFFFFF 100%);
+  border: 1px solid rgba(74, 134, 240, 0.24);
+  border-radius: var(--radius-md);
+  padding: 22px 18px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.timer-digits {
+  font-family: 'Nunito', var(--font-sans);
+  font-size: 3.1rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--stm-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-digits.timer-warning {
+  color: var(--stm-red);
+}
+
+.timer-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 6px 0 12px;
+}
+
+.timer-track {
+  height: 12px;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Recorder */
+.rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-mint-soft);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94A3B8;
+}
+
+.rec-badge.recording {
+  background: #FEECEE;
+  border-color: rgba(217, 38, 56, 0.42);
+  color: #B91C2C;
+}
+
+.rec-badge.recording .rec-dot {
+  background: var(--stm-red);
+  animation: recPulse 1s infinite ease-in-out;
+}
+
+@keyframes recPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+
+.recorder-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.rec-timer {
+  font-family: 'Nunito', var(--font-sans);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.recordings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.recording-item {
+  background: var(--bg-mint-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recording-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.recording-item audio {
+  width: 100%;
+  height: 38px;
+}
+
+.recorder-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
