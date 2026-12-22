@@ -123,8 +123,8 @@ body {
 .brand-box {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 4px 8px;
+  gap: 10px;
+  padding: 4px 4px;
 }
 
 .brand-logo {
@@ -143,7 +143,9 @@ body {
 }
 
 .brand-tag {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--muted);
   margin-top: 2px;
 }
