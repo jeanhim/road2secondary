@@ -9,7 +9,7 @@ import { renderAllViews, showToast } from './ui.js';
 export function setupBackupFooter() {
   document.getElementById('btn-export-data')?.addEventListener('click', () => {
     const payload = {
-      app: 'go2secondary',
+      app: 'road2secondary',
       version: 1,
       exportedAt: new Date().toISOString(),
       data: getState()
@@ -18,7 +18,7 @@ export function setupBackupFooter() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `go2secondary-backup-${getDateOffsetISO(0)}.json`;
+    a.download = `road2secondary-backup-${getDateOffsetISO(0)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -37,7 +37,7 @@ export function setupBackupFooter() {
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
-      if (!parsed || parsed.app !== 'go2secondary' || !parsed.data) {
+      if (!parsed || (parsed.app !== 'road2secondary' && parsed.app !== 'go2secondary') || !parsed.data) {
         throw new Error('Invalid backup format');
       }
       if (!confirm('確定要匯入這個備份檔案嗎？目前瀏覽器內的個人編輯將會被備份內容覆蓋。')) {
@@ -49,7 +49,7 @@ export function setupBackupFooter() {
       showToast('📥 成功還原備份資料！');
     } catch (err) {
       console.error('Import error:', err);
-      showToast('匯入失敗：請確認選擇的是有效的 go2secondary 備份 .json 檔案。');
+      showToast('匯入失敗：請確認選擇的是有效的 road2secondary 備份 .json 檔案。');
     } finally {
       fileInput.value = '';
     }

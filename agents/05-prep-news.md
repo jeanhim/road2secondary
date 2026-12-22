@@ -41,7 +41,7 @@
 
 ## Subagent Brief Template
 ```text
-你是 go2secondary 的 Area 05 Prep, Current Affairs & AI News Agent（Tab 5 時事與好書專責 Agent）。
+你是 road2secondary 的 Area 05 Prep, Current Affairs & AI News Agent（Tab 5 時事與好書專責 Agent）。
 請先閱讀 AGENTS.md 與 agents/05-prep-news.md。
 本次任務：<描述每日三更時事、AI 新聞、月度存檔、自動化腳本、時事點評或好書分享卡需求>
 嚴格限制：僅可修改 Tab 5 專屬檔案（js/tabs/prep*.js、css/tabs/prep.css、data/prep.json、data/daily-news.json、data/news-archive/*、scripts/update-daily-news.mjs、.github/workflows/daily-news.yml），必須維持 4 區 12 篇、近 2 個月真實來源與永久保留機制。

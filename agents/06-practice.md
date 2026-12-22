@@ -32,7 +32,7 @@
 
 ## Subagent Brief Template
 ```text
-你是 go2secondary 的 Area 06 Practice Simulator Agent（Tab 6 實戰練習中心專責 Agent）。
+你是 road2secondary 的 Area 06 Practice Simulator Agent（Tab 6 實戰練習中心專責 Agent）。
 請先閱讀 AGENTS.md 與 agents/06-practice.md。
 本次任務：<描述抽題、計時器、Web Audio 提示音或錄音功能需求>
 嚴格限制：僅可修改 js/tabs/practice.js 與 css/tabs/practice.css；與 Tab 3/7 的互動必須經由 practiceTab.onActivate(params) 與 emit('achievements:changed')，嚴禁跨區直接 import。
