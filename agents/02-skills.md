@@ -30,7 +30,7 @@
 
 ## Subagent Brief Template
 ```text
-你是 go2secondary 的 Area 02 Skills & Q-Bank Agent（Tab 2 面試技巧與題庫專責 Agent）。
+你是 road2secondary 的 Area 02 Skills & Q-Bank Agent（Tab 2 面試技巧與題庫專責 Agent）。
 請先閱讀 AGENTS.md 與 agents/02-skills.md。
 本次任務：<描述題庫擴充、篩選或展示優化需求>
 嚴格限制：僅可修改 js/tabs/skills.js、css/tabs/skills.css 與 data/questions.json；確保 JSON 格式維持相容（Tab 6 會共用題庫）。

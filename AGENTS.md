@@ -1,6 +1,6 @@
-# go2secondary 專門 Agent 分工與模組架構治理規範
+# road2secondary 專門 Agent 分工與模組架構治理規範
 
-本文件定義《升中面試親子協作平台（`go2secondary`）》7 大功能區域的獨立模組結構、檔案所有權、跨區通訊介面、狀態資料合約，以及專門 Agent 協作與驗收流程。
+本文件定義《升中面試親子協作平台（`road2secondary`）》7 大功能區域的獨立模組結構、檔案所有權、跨區通訊介面、狀態資料合約，以及專門 Agent 協作與驗收流程。
 
 ---
 
@@ -74,9 +74,9 @@ export const exampleTab = {
 
 ---
 
-## 4. `localStorage`（`go2secondary_state_v1`）資料鍵值與向後相容規範
+## 4. `localStorage`（`road2secondary_state_v1`）資料鍵值與向後相容規範
 
-所有個人紀錄均儲存於 `localStorage['go2secondary_state_v1']` 及匯出之 `.json` 備份檔（`{ app: 'go2secondary', version: 1, data: ... }`）。
+所有個人紀錄均儲存於 `localStorage['road2secondary_state_v1']` 及匯出之 `.json` 備份檔（`{ app: 'road2secondary', version: 1, data: ... }`；匯入功能同時相容舊版 `'go2secondary'` 備份檔）。
 
 | 頂層鍵值 | 負責方 | 說明 |
 |---|---|---|
@@ -90,7 +90,7 @@ export const exampleTab = {
 | `achievements` | `area-07-relax`（Tab 6 可透過 `emit('achievements:changed')` 寫入並通知重繪） | 進步成就牆紀錄 |
 
 > **向後相容鐵則**：
-> - 不可隨意更動既有鍵名或 `STORAGE_KEY`（`'go2secondary_state_v1'`）。
+> - 不可隨意更動既有鍵名或 `STORAGE_KEY`（`'road2secondary_state_v1'`）。
 > - 若需擴充欄位，必須由 `coordinator` 同步更新 `js/core/store.js` 的 `createDefaultState()` 與 `mergeWithDefaults()`，確保舊版用戶備份 JSON 匯入後自動補齊預設值且不遺失資料。
 
 ---

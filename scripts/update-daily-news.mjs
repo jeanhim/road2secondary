@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Thrice-Daily HKT (00:00, 08:00, 16:00) Current Affairs Updater for go2secondary
+ * Thrice-Daily HKT (00:00, 08:00, 16:00) Current Affairs Updater for road2secondary
  * Fetches HK / China / World / AI Traditional Chinese RSS feeds, filters & scores
  * topics suitable for Hong Kong P6 -> S1 admission interviews, optionally polishes
  * with Gemini API (if GEMINI_API_KEY is set), maintains up to 21 hot editions in
@@ -3183,7 +3183,7 @@ async function fetchDirectArticleExcerpt(sourceUrl) {
       signal: controller.signal,
       redirect: 'follow',
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; go2secondary-news-bot/3.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; road2secondary-news-bot/3.0)',
         'Accept': 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8'
       }
     });
@@ -3339,7 +3339,7 @@ async function fetchFeed(feed, regionKey) {
       const res = await fetch(feed.url, {
         signal: controller.signal,
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; go2secondary-news-bot/3.0)',
+          'User-Agent': 'Mozilla/5.0 (compatible; road2secondary-news-bot/3.0)',
           'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8'
         }
       });

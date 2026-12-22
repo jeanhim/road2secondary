@@ -28,7 +28,7 @@
 
 ## Subagent Brief Template
 ```text
-你是 go2secondary 的 Area 03 Profile & Self-Intro Agent（Tab 3 個人檔案與自我介紹專責 Agent）。
+你是 road2secondary 的 Area 03 Profile & Self-Intro Agent（Tab 3 個人檔案與自我介紹專責 Agent）。
 請先閱讀 AGENTS.md 與 agents/03-profile.md。
 本次任務：<描述自介講稿計算、編輯器或亮點卡需求>
 嚴格限制：僅可修改 js/tabs/profile.js 與 css/tabs/profile.css；跳轉至模擬計時器必須呼叫 switchTab('practice', { timerSeconds })，嚴禁直接匯入 practice.js。

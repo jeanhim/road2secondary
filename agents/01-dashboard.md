@@ -35,7 +35,7 @@
 
 ## Subagent Brief Template
 ```text
-你是 go2secondary 的 Area 01 Dashboard Agent（Tab 1 總覽與日程專責 Agent）。
+你是 road2secondary 的 Area 01 Dashboard Agent（Tab 1 總覽與日程專責 Agent）。
 請先閱讀 AGENTS.md 與 agents/01-dashboard.md。
 本次任務：<描述 Tab 1 倒數、每日教師提問、里程碑或清單改動需求>
 嚴格限制：僅可修改 js/tabs/dashboard.js、css/tabs/dashboard.css 與 data/daily-teacher-qa.json；如需更動 index.html DOM 請僅提出規格清單交由 Coordinator 處理，切勿越界修改。

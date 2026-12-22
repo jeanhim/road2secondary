@@ -12,7 +12,7 @@ import {
 } from './fallback-data.js';
 import { showToast } from './ui-primitives.js';
 
-export const STORAGE_KEY = 'go2secondary_state_v1';
+export const STORAGE_KEY = 'road2secondary_state_v1';
 
 let seedData = null;
 let state = null;

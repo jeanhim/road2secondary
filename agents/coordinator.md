@@ -32,11 +32,11 @@
 
 ## Forbidden Actions
 - 不得直接修改 `js/tabs/*.js`、`css/tabs/*.css` 或 `data/*.json`（應委派對應區域 Agent 處理；緊急整合修復除外並須同步通報）。
-- 不可打破既有 `go2secondary_state_v1` 儲存結構與 JSON 備份匯出格式（`app: 'go2secondary', version: 1`）。
+- 不可打破既有 `road2secondary_state_v1` 儲存結構與 JSON 備份匯出格式（`app: 'road2secondary', version: 1`；匯入須維持相容舊版 `'go2secondary'` 備份）。
 
 ## Subagent Brief Template
 ```text
-你是 go2secondary 的 Architecture Coordinator（協調者）。
+你是 road2secondary 的 Architecture Coordinator（協調者）。
 請先閱讀 AGENTS.md 與 agents/coordinator.md。
 本次任務：<描述核心殼層、HTML 結構或跨區介面協調需求>
 限制：只修改 Coordinator 專屬檔案，嚴守 js/core 不得匯入 js/tabs 之規範，並確保現有 localStorage 與備份相容性。

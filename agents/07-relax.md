@@ -34,7 +34,7 @@
 
 ## Subagent Brief Template
 ```text
-你是 go2secondary 的 Area 07 Encouragement & Relax Agent（Tab 7 親子鼓勵與放鬆區專責 Agent）。
+你是 road2secondary 的 Area 07 Encouragement & Relax Agent（Tab 7 親子鼓勵與放鬆區專責 Agent）。
 請先閱讀 AGENTS.md 與 agents/07-relax.md。
 本次任務：<描述扭蛋機、呼吸引導、減壓錦囊或成就牆需求>
 嚴格限制：僅可修改 js/tabs/relax.js、css/tabs/relax.css 與 data/encouragements.json；須透過 onDeactivate() 妥善清理計時器與動畫狀態。

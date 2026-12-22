@@ -29,7 +29,7 @@
 
 ## Subagent Brief Template
 ```text
-你是 go2secondary 的 Area 04 Target Schools Agent（Tab 4 目標中學專責 Agent）。
+你是 road2secondary 的 Area 04 Target Schools Agent（Tab 4 目標中學專責 Agent）。
 請先閱讀 AGENTS.md 與 agents/04-schools.md。
 本次任務：<描述目標學校資料、對比表格或 Modal 表單需求>
 嚴格限制：僅可修改 js/tabs/schools.js、css/tabs/schools.css 與 data/schools.json。
