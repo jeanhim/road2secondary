@@ -71,7 +71,7 @@ export function createDefaultState(loadedSeed) {
         date: getDateOffsetISO(0),
         tag: '克服緊張完成練習',
         stars: '⭐⭐⭐',
-        note: '正式啟動《升中面試親子協作平台》，和爸爸媽媽一起踏出第一步！'
+        note: '正式啟動《升中面試師生協作平台》，和老師一起踏出第一步！'
       }
     ]
   };

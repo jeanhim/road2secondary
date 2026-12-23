@@ -1,6 +1,6 @@
 # road2secondary 專門 Agent 分工與模組架構治理規範
 
-本文件定義《升中面試親子協作平台（`road2secondary`）》7 大功能區域的獨立模組結構、檔案所有權、跨區通訊介面、狀態資料合約，以及專門 Agent 協作與驗收流程。
+本文件定義《升中面試師生協作平台（`road2secondary`）》7 大功能區域的獨立模組結構、檔案所有權、跨區通訊介面、狀態資料合約，以及專門 Agent 協作與驗收流程。
 
 ---
 
@@ -32,7 +32,7 @@
 | `area-04-schools` | Tab 4：目標中學資訊區 | `js/tabs/schools.js`、`css/tabs/schools.css`、`data/schools.json`、`agents/04-schools.md` | `js/core/*`、`index.html` (`#tab-schools`, `#school-modal`) |
 | `area-05-prep-news` | Tab 5：預備區（每日三更時事・AI・好書） | `js/tabs/prep.js`、`js/tabs/prep-news-service.js`、`js/tabs/prep-news-fallback.js`、`css/tabs/prep.css`、`data/prep.json`、`data/daily-news.json`、`data/news-archive/*`、`scripts/update-daily-news.mjs`、`.github/workflows/daily-news.yml`、`agents/05-prep-news.md` | `js/core/*`、`index.html` (`#tab-prep`, `#book-modal`, `#topic-modal`) |
 | `area-06-practice` | Tab 6：實戰練習中心 | `js/tabs/practice.js`、`css/tabs/practice.css`、`agents/06-practice.md` | `js/core/*`、`data/questions.json`、`index.html` (`#tab-practice`) |
-| `area-07-relax` | Tab 7：親子鼓勵與放鬆區 | `js/tabs/relax.js`、`css/tabs/relax.css`、`data/encouragements.json`、`agents/07-relax.md` | `js/core/*`、`index.html` (`#tab-relax`) |
+| `area-07-relax` | Tab 7：師生鼓勵與放鬆區 | `js/tabs/relax.js`、`css/tabs/relax.css`、`data/encouragements.json`、`agents/07-relax.md` | `js/core/*`、`index.html` (`#tab-relax`) |
 | `qa-verifier` | 整合回歸與視覺 QA | `agents/08-qa.md` 及執行環境暫存區（Artifact `scratch/`）之驗證腳本；**禁止修改產品程式碼** | 全部檔案 |
 
 ---
@@ -86,7 +86,7 @@ export const exampleTab = {
 | `selfIntro` (`zh1`, `zh2`, `en1`, `en2`, `highlights`) | `area-03-profile` | 中英文 1／2 分鐘講稿與 3 項個人亮點 |
 | `schools` | `area-04-schools` | 目標中學清單與選讀筆記 |
 | `prep` (`readNewsIds`, `topicNotes`, `customTopics`, `books`) | `area-05-prep-news` | 每日時事已讀紀錄、話題筆記與好書卡 |
-| `customQuotes` | `area-07-relax` | 家長自訂打氣卡 |
+| `customQuotes` | `area-07-relax` | 老師自訂打氣卡 |
 | `achievements` | `area-07-relax`（Tab 6 可透過 `emit('achievements:changed')` 寫入並通知重繪） | 進步成就牆紀錄 |
 
 > **向後相容鐵則**：

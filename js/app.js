@@ -1,5 +1,5 @@
 /* ==========================================================================
-   road2secondary — 升中面試親子協作平台 Orchestrator Entry (ES Modules)
+   road2secondary — 升中面試師生協作平台 Orchestrator Entry (ES Modules)
    ========================================================================== */
 
 import { loadInitialCoreData, getState } from './core/store.js';
