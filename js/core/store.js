@@ -13,6 +13,7 @@ import {
 import { showToast } from './ui-primitives.js';
 
 export const STORAGE_KEY = 'road2secondary_state_v1';
+export const SCHOOLS_SEED_VERSION = 2;
 
 let seedData = null;
 let state = null;
@@ -28,6 +29,7 @@ export function getSeedData() {
 export function createDefaultState(loadedSeed) {
   return {
     version: 1,
+    schoolsSeedVersion: SCHOOLS_SEED_VERSION,
     settings: {
       pinEnabled: false, // Unlocked by default on first open per confirmed user plan
       pin: '2026',
@@ -154,8 +156,25 @@ export function mergeWithDefaults(parsed, defaults) {
     }
   }
 
+  const prevSeedVersion = Number.isInteger(parsed.schoolsSeedVersion) ? parsed.schoolsSeedVersion : 1;
   if (Array.isArray(parsed.schools)) {
     merged.schools = parsed.schools;
+    if (prevSeedVersion < SCHOOLS_SEED_VERSION && Array.isArray(defaults.schools)) {
+      const existingIds = new Set(merged.schools.map(s => String(s?.id || '').trim()).filter(Boolean));
+      const existingNames = new Set(merged.schools.map(s => String(s?.name || '').trim()).filter(Boolean));
+      defaults.schools.forEach(seedSch => {
+        const seedId = String(seedSch?.id || '').trim();
+        const seedName = String(seedSch?.name || '').trim();
+        if ((!seedId || !existingIds.has(seedId)) && (!seedName || !existingNames.has(seedName))) {
+          merged.schools.push(structuredClone(seedSch));
+          if (seedId) existingIds.add(seedId);
+          if (seedName) existingNames.add(seedName);
+        }
+      });
+    }
+    merged.schoolsSeedVersion = Math.max(prevSeedVersion, SCHOOLS_SEED_VERSION);
+  } else {
+    merged.schoolsSeedVersion = SCHOOLS_SEED_VERSION;
   }
 
   if (parsed.prep && typeof parsed.prep === 'object') {
