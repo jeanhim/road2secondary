@@ -21,11 +21,24 @@ const ILLUSTRATION_ALT_MAP = {
   'assets/encouragements/enc-03.webp': '精神飽滿的小六女生推門進入面試室，燦爛微笑向兩位老師打招呼',
   'assets/encouragements/enc-04.webp': '冷靜有禮的學生輕托下巴微笑思考，頭頂亮起靈感燈泡',
   'assets/encouragements/enc-05.webp': '學生坐姿端正，真誠望著老師並微笑回應，彼此之間閃耀溫暖星光',
+  'assets/encouragements/enc-06.webp': '小六女生開心地抱著故事書、畫筆與足球，眼中閃耀純真光芒與愛心星星',
   'assets/encouragements/enc-07.webp': '寧靜月夜下，床邊放著一杯暖水，學生安心熟睡並充飽元氣能量',
   'assets/encouragements/enc-08.webp': '女生開心地用另一塊彩色拼圖補上彩虹橋空缺，展現靈活表達能力',
   'assets/encouragements/enc-09.webp': '自信的女生手勢清楚地介紹藍、綠、金三個順序排列的星星雲朵重點',
   'assets/encouragements/enc-10.webp': '學生戴著耳機手握咪高峰重聽錄音，開心地比出大拇指稱讚自己進步',
-  'assets/encouragements/enc-11.webp': '四位小六同學圍坐討論桌，女生專心聆聽並微笑邀請害羞同學發言'
+  'assets/encouragements/enc-11.webp': '四位小六同學圍坐討論桌，女生專心聆聽並微笑邀請害羞同學發言',
+  'assets/encouragements/enc-12.webp': '小六女生真誠分享故事，身後浮現立體故事書展現助人、閱讀與攀登小場景',
+  'assets/encouragements/enc-13.webp': '小六女生坐在面試室門外候場椅閉眼微笑深呼吸，清風與葉子撫平緊張心跳',
+  'assets/encouragements/enc-14.webp': '雙眼發亮的小六女生手持放大鏡探索地球儀，四周飄著星球、綠葉、書本與小機械人',
+  'assets/encouragements/enc-15.webp': '小六女生笑著把皺巴巴的紙團化成閃亮笑臉星星，老師微笑鼓掌鼓勵',
+  'assets/encouragements/enc-16.webp': '親切的外籍老師豎起大拇指鼓勵，小六男生開朗自信地開口講英文並飄起音符',
+  'assets/encouragements/enc-17.webp': '整齊準備好藍色文件夾與水樽的小六男生，微笑踏入晨光中的中學校門',
+  'assets/encouragements/enc-18.webp': '有禮貌的小六男生雙手遞交文件夾給微笑老師，旁邊推好的木椅閃耀金光',
+  'assets/encouragements/enc-19.webp': '小六男生開心地在雙手之間將紫色小烏雲轉化為燦爛微笑的金色太陽',
+  'assets/encouragements/enc-20.webp': '小六男生站上溫暖聚光燈舞台，身旁環繞書本、音符、調色盤、足球與助人愛心',
+  'assets/encouragements/enc-21.webp': '小六女生專注微笑望向眼前發光的金色題目卡，背後小灰雲漸漸飄散',
+  'assets/encouragements/enc-22.webp': '小六女生抬頭挺胸踏上閃耀星光的金色步道與舞台，迎接屬於自己的高光時刻',
+  'assets/encouragements/enc-24.webp': '親切的校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球'
 };
 
 let currentQuoteId = null;
