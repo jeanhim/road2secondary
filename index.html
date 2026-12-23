@@ -816,6 +816,15 @@
               <div class="gacha-stage">
                 <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
                 <div class="gacha-card" id="gacha-card-display" aria-live="polite">
+                  <div class="gacha-comic-frame">
+                    <img
+                      id="gacha-illustration"
+                      class="gacha-comic-img"
+                      src="./assets/encouragements/gacha-cover.webp"
+                      alt="能量扭蛋機等待抽出老師打氣卡"
+                      decoding="async"
+                    >
+                  </div>
                   <div class="gacha-card-meta">
                     <span class="badge badge-amber" id="gacha-tag">老師的祝福</span>
                     <span class="gacha-author" id="gacha-author">來自：班主任</span>
@@ -826,7 +835,9 @@
 
               <div class="gacha-actions">
                 <button type="button" class="btn btn-accent btn-lg" id="btn-draw-gacha">✨ 抽一張打氣卡</button>
+                <button type="button" class="btn btn-soft" id="btn-favorite-gacha" aria-pressed="false" disabled>☆ 收藏這張卡</button>
                 <button type="button" class="btn btn-outline" id="btn-toggle-add-quote">+ 老師寫新打氣卡</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-jump-collection">📚 查看收藏（<span id="gacha-fav-inline-count">0</span>）</button>
               </div>
 
               <form id="add-quote-form" class="inline-edit-panel hidden">
@@ -840,6 +851,22 @@
                     <input type="text" id="quote-tag" class="input" placeholder="例如：面試前鼓勵 / 臨場打氣" maxlength="20">
                   </label>
                 </div>
+                <label class="field">
+                  <span class="field-label">配搭漫畫插畫</span>
+                  <select id="quote-illustration" class="input">
+                    <option value="assets/encouragements/gacha-cover.webp">🎁 能量扭蛋驚喜（預設）</option>
+                    <option value="assets/encouragements/enc-01.webp">✨ 真誠發光分享</option>
+                    <option value="assets/encouragements/enc-02.webp">💪 勇氣成長存錢筒</option>
+                    <option value="assets/encouragements/enc-03.webp">😊 微笑開場打招呼</option>
+                    <option value="assets/encouragements/enc-04.webp">💡 從容思考小燈泡</option>
+                    <option value="assets/encouragements/enc-05.webp">👀 真誠眼神交流</option>
+                    <option value="assets/encouragements/enc-07.webp">🌙 身心放鬆充充電</option>
+                    <option value="assets/encouragements/enc-08.webp">🌈 靈活表達彩虹橋</option>
+                    <option value="assets/encouragements/enc-09.webp">📝 條理分明三步驟</option>
+                    <option value="assets/encouragements/enc-10.webp">🎙️ 自信開口大拇指</option>
+                    <option value="assets/encouragements/enc-11.webp">🤝 小組討論好風度</option>
+                  </select>
+                </label>
                 <label class="field">
                   <span class="field-label">鼓勵話語</span>
                   <textarea id="quote-message" class="textarea" rows="3" placeholder="寫低想對同學講的溫暖鼓勵說話..." required></textarea>
@@ -880,6 +907,26 @@
 
               <div id="relax-tips-list" class="relax-tips-grid"></div>
             </div>
+          </div>
+
+          <!-- Saved Encouragement Cards Collection Vault -->
+          <div class="card" id="saved-quotes-section">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">⭐ 我的打氣卡收藏簿</h2>
+                <p class="section-desc">收藏曾經抽到又最打動你的老師打氣卡，面試前隨時拿出來重溫漫畫與打氣話語！</p>
+              </div>
+              <span class="badge badge-amber" id="collection-progress-badge">已收藏 0 張 · 曾經遇見 0 / 24 張</span>
+            </div>
+
+            <div class="collection-toolbar">
+              <div class="pill-group" id="collection-filter-group" role="tablist" aria-label="打氣卡收藏分類">
+                <button type="button" class="pill-btn active" data-collection-view="favorites" role="tab" aria-selected="true">⭐ 我的收藏（<span id="collection-fav-count">0</span>）</button>
+                <button type="button" class="pill-btn" data-collection-view="seen" role="tab" aria-selected="false">🕒 曾經顯示（<span id="collection-seen-count">0</span>）</button>
+              </div>
+            </div>
+
+            <div id="saved-quotes-grid" class="saved-quotes-grid"></div>
           </div>
 
           <!-- Progress Achievement Wall -->

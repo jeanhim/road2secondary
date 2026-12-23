@@ -32,7 +32,7 @@
 | `area-04-schools` | Tab 4：目標中學資訊區 | `js/tabs/schools.js`、`css/tabs/schools.css`、`data/schools.json`、`agents/04-schools.md` | `js/core/*`、`index.html` (`#tab-schools`, `#school-modal`) |
 | `area-05-prep-news` | Tab 5：預備區（每日三更時事・AI・好書） | `js/tabs/prep.js`、`js/tabs/prep-news-service.js`、`js/tabs/prep-news-fallback.js`、`css/tabs/prep.css`、`data/prep.json`、`data/daily-news.json`、`data/news-archive/*`、`scripts/update-daily-news.mjs`、`.github/workflows/daily-news.yml`、`agents/05-prep-news.md` | `js/core/*`、`index.html` (`#tab-prep`, `#book-modal`, `#topic-modal`) |
 | `area-06-practice` | Tab 6：實戰練習中心 | `js/tabs/practice.js`、`css/tabs/practice.css`、`agents/06-practice.md` | `js/core/*`、`data/questions.json`、`index.html` (`#tab-practice`) |
-| `area-07-relax` | Tab 7：師生鼓勵與放鬆區 | `js/tabs/relax.js`、`css/tabs/relax.css`、`data/encouragements.json`、`agents/07-relax.md` | `js/core/*`、`index.html` (`#tab-relax`) |
+| `area-07-relax` | Tab 7：師生鼓勵與放鬆區 | `js/tabs/relax.js`、`css/tabs/relax.css`、`data/encouragements.json`、`assets/encouragements/*`、`agents/07-relax.md` | `js/core/*`、`index.html` (`#tab-relax`) |
 | `qa-verifier` | 整合回歸與視覺 QA | `agents/08-qa.md` 及執行環境暫存區（Artifact `scratch/`）之驗證腳本；**禁止修改產品程式碼** | 全部檔案 |
 
 ---
@@ -87,6 +87,7 @@ export const exampleTab = {
 | `schools` | `area-04-schools` | 目標中學清單與選讀筆記 |
 | `prep` (`readNewsIds`, `topicNotes`, `customTopics`, `books`) | `area-05-prep-news` | 每日時事已讀紀錄、話題筆記與好書卡 |
 | `customQuotes` | `area-07-relax` | 老師自訂打氣卡 |
+| `encouragementCollection` (`favoriteIds`, `seenIds`, `snapshots`) | `area-07-relax` | 打氣卡收藏簿、曾經顯示紀錄與自訂卡快照備援 |
 | `achievements` | `area-07-relax`（Tab 6 可透過 `emit('achievements:changed')` 寫入並通知重繪） | 進步成就牆紀錄 |
 
 > **向後相容鐵則**：

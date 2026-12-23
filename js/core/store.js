@@ -68,6 +68,11 @@ export function createDefaultState(loadedSeed) {
       }
     },
     customQuotes: [],
+    encouragementCollection: {
+      favoriteIds: [],
+      seenIds: [],
+      snapshots: {}
+    },
     achievements: [
       {
         id: 'ach-welcome',
@@ -206,6 +211,40 @@ export function mergeWithDefaults(parsed, defaults) {
 
   if (Array.isArray(parsed.customQuotes)) {
     merged.customQuotes = parsed.customQuotes;
+  }
+
+  if (parsed.encouragementCollection && typeof parsed.encouragementCollection === 'object') {
+    const rawCol = parsed.encouragementCollection;
+    const cleanIdList = arr => (Array.isArray(arr)
+      ? [...new Set(arr.filter(id => typeof id === 'string' && id.trim()).map(id => id.trim()))]
+      : []);
+    const favIds = cleanIdList(rawCol.favoriteIds);
+    const seenIds = cleanIdList(rawCol.seenIds);
+    favIds.forEach(id => {
+      if (!seenIds.includes(id)) seenIds.push(id);
+    });
+    const cleanSnapshots = {};
+    if (rawCol.snapshots && typeof rawCol.snapshots === 'object' && !Array.isArray(rawCol.snapshots)) {
+      Object.entries(rawCol.snapshots).forEach(([key, val]) => {
+        const cleanKey = typeof key === 'string' ? key.trim() : '';
+        if (!cleanKey || !val || typeof val !== 'object' || Array.isArray(val)) return;
+        const message = typeof val.message === 'string' ? val.message : '';
+        if (!message.trim()) return;
+        cleanSnapshots[cleanKey] = {
+          id: typeof val.id === 'string' && val.id.trim() ? val.id.trim() : cleanKey,
+          author: typeof val.author === 'string' ? val.author : '老師',
+          tag: typeof val.tag === 'string' ? val.tag : '老師的打氣',
+          message,
+          illustration: typeof val.illustration === 'string' ? val.illustration : '',
+          illustrationAlt: typeof val.illustrationAlt === 'string' ? val.illustrationAlt : ''
+        };
+      });
+    }
+    merged.encouragementCollection = {
+      favoriteIds: favIds,
+      seenIds,
+      snapshots: cleanSnapshots
+    };
   }
 
   if (Array.isArray(parsed.achievements)) {
