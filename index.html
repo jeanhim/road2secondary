@@ -66,6 +66,10 @@
           <span class="nav-icon" aria-hidden="true">🌟</span>
           <span class="nav-label">師生鼓勵與放鬆區</span>
         </button>
+        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="wishing-well">
+          <span class="nav-icon" aria-hidden="true">⛲</span>
+          <span class="nav-label">許願池</span>
+        </button>
       </nav>
 
       <div class="sidebar-summary-card">
@@ -122,6 +126,7 @@
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="prep">📰 時事好書</button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="practice">🎙️ 實戰練習</button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="relax">🌟 鼓勵放鬆</button>
+        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="wishing-well">⛲ 許願池</button>
       </nav>
 
       <!-- Offline file:// fallback notice -->
@@ -984,6 +989,177 @@
             </form>
 
             <div id="achievements-wall" class="achievements-wall"></div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 8: WISHING POOL ================= -->
+        <section id="tab-wishing-well" class="tab-panel hidden" role="tabpanel" aria-label="許願池">
+          <!-- Hero & Pool Ritual Stage -->
+          <div class="card wish-hero">
+            <div id="wish-ripple-stage" class="wish-ripple-stage" aria-hidden="true"></div>
+            <div class="wish-hero-main">
+              <div class="wish-hero-copy">
+                <span class="eyebrow-tag wish-eyebrow">升中祈禱・資訊許願（本機儲存）</span>
+                <h2 class="wish-hero-heading">⛲ 升中許願池</h2>
+                <p class="wish-hero-desc">把心中的期盼輕輕投進許願池：既可以<strong>向天父祈禱升上心儀中學</strong>，亦可以<strong>向管理員許願加入更多網站升中資訊</strong>。</p>
+                <p class="wish-local-note">💾 目前採用本機瀏覽器儲存，可透過頁底「匯出備份」保留願望；「向管理員許願」亦附一鍵複製與提交許願單按鈕。</p>
+              </div>
+              <div class="wish-hero-mascot" aria-hidden="true">
+                <img src="./assets/mascots/mascot-girl-wave.png" alt="">
+              </div>
+            </div>
+
+            <div class="wish-stats-row" aria-label="許願池統計">
+              <div class="wish-stat-chip">
+                <span class="wish-stat-num" id="wish-stat-total">0</span>
+                <span class="wish-stat-lbl">全部願望</span>
+              </div>
+              <div class="wish-stat-chip is-prayer">
+                <span class="wish-stat-num" id="wish-stat-prayer">0</span>
+                <span class="wish-stat-lbl">🙏 天父祈禱</span>
+              </div>
+              <div class="wish-stat-chip is-admin">
+                <span class="wish-stat-num" id="wish-stat-admin">0</span>
+                <span class="wish-stat-lbl">📮 資訊許願</span>
+              </div>
+              <div class="wish-stat-chip is-amen">
+                <span class="wish-stat-num" id="wish-stat-amen">0</span>
+                <span class="wish-stat-lbl">代禱／同求</span>
+              </div>
+              <div class="wish-stat-chip is-fulfilled">
+                <span class="wish-stat-num" id="wish-stat-fulfilled">0</span>
+                <span class="wish-stat-lbl">🎉 已實現</span>
+              </div>
+            </div>
+
+            <div class="wish-verse-box" aria-live="polite">
+              <div class="wish-verse-content">
+                <span class="wish-verse-icon" aria-hidden="true">🕊️</span>
+                <div>
+                  <p class="wish-verse-text" id="wish-verse-text">你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。</p>
+                  <p class="wish-verse-ref" id="wish-verse-ref">—— 馬太福音 7:7</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm wish-verse-btn" id="btn-wish-next-verse">✨ 換一句勉勵金句</button>
+            </div>
+          </div>
+
+          <!-- Wish Composer Card -->
+          <div class="card wish-composer-card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">🪙 投下一個新願望</h2>
+                <p class="section-desc">先選擇願望類別，再寫下你的心意，完成後會在水池泛起星光漣漪！</p>
+              </div>
+            </div>
+
+            <div class="wish-cat-selector" role="radiogroup" aria-label="選擇願望類別">
+              <button type="button" class="wish-cat-card is-prayer active" id="wish-cat-prayer" data-wish-cat="prayer_school" role="radio" aria-checked="true">
+                <span class="wish-cat-icon" aria-hidden="true">🙏</span>
+                <span class="wish-cat-body">
+                  <span class="wish-cat-title">向天父祈禱</span>
+                  <span class="wish-cat-sub">期盼可以升上心儀中學、平安有信心</span>
+                </span>
+              </button>
+              <button type="button" class="wish-cat-card is-admin" id="wish-cat-admin" data-wish-cat="admin_info" role="radio" aria-checked="false">
+                <span class="wish-cat-icon" aria-hidden="true">📮</span>
+                <span class="wish-cat-body">
+                  <span class="wish-cat-title">向管理員許願</span>
+                  <span class="wish-cat-sub">期盼加入有關此網站的升中資訊與功能</span>
+                </span>
+              </button>
+            </div>
+
+            <form id="wish-form" class="wish-form">
+              <!-- Category 1: Prayer for target school -->
+              <div id="wish-prayer-fields" class="wish-cat-fields">
+                <div class="form-grid-2">
+                  <label class="field">
+                    <span class="field-label">心儀中學（選填，已同步「目標中學資訊區」）</span>
+                    <select id="wish-school-select" class="input">
+                      <option value="__none__">交託天父安排（不指定特定中學）</option>
+                      <option value="__custom__">✍️ 自行輸入其他中學…</option>
+                    </select>
+                  </label>
+                  <label class="field hidden" id="wish-school-custom-wrap">
+                    <span class="field-label">輸入中學名稱</span>
+                    <input type="text" id="wish-school-custom" class="input" maxlength="60" placeholder="例如：聖保羅男女中學 / 其他心儀中學">
+                  </label>
+                </div>
+                <div class="wish-template-row">
+                  <span class="wish-template-label">禱文靈感（點擊帶入）：</span>
+                  <div id="wish-prayer-templates" class="wish-template-chips"></div>
+                </div>
+              </div>
+
+              <!-- Category 2: Admin website info wish -->
+              <div id="wish-admin-fields" class="wish-cat-fields hidden">
+                <label class="field">
+                  <span class="field-label">希望加入哪類升中資訊？</span>
+                  <select id="wish-topic-select" class="input">
+                    <option value="新增目標中學資料">🏫 新增目標中學資料</option>
+                    <option value="補充面試題庫／答題示範">🎯 補充面試題庫／答題示範</option>
+                    <option value="想看的時事／AI／好書話題">📰 想看的時事／AI／好書話題</option>
+                    <option value="升中日程／派位流程須知">🗓️ 升中日程／派位流程須知</option>
+                    <option value="網站新功能許願">✨ 網站新功能許願</option>
+                    <option value="其他升中資訊">💡 其他升中資訊</option>
+                  </select>
+                </label>
+                <div class="wish-template-row">
+                  <span class="wish-template-label">許願範本（點擊帶入）：</span>
+                  <div id="wish-admin-templates" class="wish-template-chips"></div>
+                </div>
+              </div>
+
+              <div class="wish-shared-fields">
+                <label class="field wish-author-field">
+                  <span class="field-label">署名（選填）</span>
+                  <input type="text" id="wish-author" class="input" maxlength="24" placeholder="可留空或填寫暱稱，例如：小六同學 / Chloe">
+                </label>
+                <label class="field">
+                  <span class="field-label" id="wish-content-label">禱告內容 *</span>
+                  <textarea id="wish-content" class="textarea wish-textarea" rows="3" maxlength="300" placeholder="寫下你想向天父祈求的心意，例如希望面試平安順利、升上最適合的中學..." required></textarea>
+                  <span class="wish-char-meta">
+                    <span class="helper-text" id="wish-submit-hint">溫馨提示：每一份真誠的禱告都值得被記下與珍惜。</span>
+                    <span class="wish-char-count" id="wish-char-count">0 / 300</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="wish-form-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-wish">✨ 誠心投入許願池</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Wishing Pool Wall -->
+          <div class="card wish-wall-card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">✨ 願望水池牆</h2>
+                <p class="section-desc">點按「阿們 / 一起祈禱」或「同求＋1」互相打氣，亦可在實現後標記感恩紀錄！</p>
+              </div>
+              <span class="badge badge-sky" id="wish-wall-count">顯示 0 / 0 個願望</span>
+            </div>
+
+            <div class="wish-wall-controls">
+              <div class="pill-group" id="wish-filter-group" role="tablist" aria-label="願望分類篩選">
+                <button type="button" class="pill-btn active" role="tab" aria-selected="true" data-wish-filter="all">⛲ 全部願望</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-wish-filter="prayer_school">🙏 向天父祈禱</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-wish-filter="admin_info">📮 向管理員許願</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-wish-filter="fulfilled">🎉 已實現／已加入</button>
+              </div>
+
+              <div class="wish-search-sort">
+                <input type="search" id="wish-search-input" class="input wish-search-input" placeholder="搜尋中學、主題或願望內容…" aria-label="搜尋願望">
+                <select id="wish-sort-select" class="input wish-sort-select" aria-label="排序方式">
+                  <option value="newest">最新許願</option>
+                  <option value="popular">最多代禱與同求</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="wishes-grid" class="wishes-grid" aria-live="polite"></div>
           </div>
         </section>
       </main>
