@@ -399,7 +399,7 @@ export function renderDailyTeacherQA() {
     } else if (todayDoneCount >= 1) {
       footerNote.textContent = '做得好！今日中英雙語一提已完成，按右邊按鈕記錄到成就牆吧！';
     } else {
-      footerNote.textContent = '建議親子每日花 5 分鐘：先聽題自己試答，再用中英文各講一次建議回答，完成即可記錄成就！';
+      footerNote.textContent = '建議每日花 5 分鐘：先聽題自己試答，再用中英文各講一次建議回答，完成即可記錄成就！';
     }
   }
 

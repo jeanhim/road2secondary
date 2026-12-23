@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>升中面試親子協作平台 | road2secondary</title>
-  <meta name="description" content="專為香港小六學生與家長設計的升中面試親子協作平台，集結中英文題庫、目標中學對比、自我介紹計時計算、模擬面試計時錄音與親子打氣放鬆區。">
+  <title>升中面試師生協作平台 | road2secondary</title>
+  <meta name="description" content="專為香港小六學生與老師設計的升中面試師生協作平台，集結中英文題庫、目標中學對比、自我介紹計時計算、模擬面試計時錄音與師生鼓勵放鬆區。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23EEF6FF'/%3E%3Cpath d='M10 10 H38 V24 C38 33.5 31.2 39.2 24 41.8 C16.8 39.2 10 33.5 10 24 Z' fill='%23D92638' stroke='%231D3B8B' stroke-width='2.2'/%3E%3Cpath d='M10 10 H38 V19 H10 Z' fill='%231D3B8B'/%3E%3Crect x='21.5' y='21.5' width='5' height='15.5' rx='0.8' fill='%23FFFFFF'/%3E%3Crect x='16.5' y='26' width='15' height='4.6' rx='0.8' fill='%23FFFFFF'/%3E%3Cpath d='M8.5 36.5 Q24 41.5 39.5 36.5 L38 40.5 Q24 45 10 40.5 Z' fill='%23FFFFFF' stroke='%231D3B8B' stroke-width='1.4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +64,7 @@
         </button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="relax">
           <span class="nav-icon" aria-hidden="true">🌟</span>
-          <span class="nav-label">親子鼓勵與放鬆區</span>
+          <span class="nav-label">師生鼓勵與放鬆區</span>
         </button>
       </nav>
 
@@ -94,7 +94,7 @@
     <div class="main-wrapper">
       <header class="topbar">
         <div class="topbar-title-group">
-          <h1 class="app-title">升中面試親子協作平台</h1>
+          <h1 class="app-title">升中面試師生協作平台</h1>
           <p class="app-subtitle" id="greeting-subtitle">陪伴小六每一步成長，用微笑與自信迎接中學新旅程</p>
         </div>
         <div class="topbar-actions">
@@ -142,7 +142,7 @@
                 <p class="hero-note" id="countdown-status-note">每日穩步練習 15 分鐘，心裡就會越來越踏實！</p>
                 <div class="hero-cta-row">
                   <button type="button" class="btn btn-primary" data-jump="practice">🎙️ 開始模擬練習</button>
-                  <button type="button" class="btn btn-accent" data-jump="relax">🌟 抽張爸媽打氣卡</button>
+                  <button type="button" class="btn btn-accent" data-jump="relax">🌟 抽張老師打氣卡</button>
                   <button type="button" class="btn btn-outline" id="btn-toggle-countdown-edit">✏️ 修改目標日期</button>
                 </div>
               </div>
@@ -201,7 +201,7 @@
             <div id="daily-qa-grid" class="daily-qa-grid" aria-live="polite"></div>
 
             <div class="daily-teacher-footer">
-              <p class="helper-text" id="daily-qa-footer-note">建議親子每日花 5 分鐘：先聽題自己試答，再用中英文各講一次建議回答，完成即可記錄成就！</p>
+              <p class="helper-text" id="daily-qa-footer-note">建議每日花 5 分鐘：先聽題自己試答，再用中英文各講一次建議回答，完成即可記錄成就！</p>
               <div class="form-actions">
                 <button type="button" class="btn btn-accent btn-sm hidden" id="btn-daily-qa-log-win">🌟 記錄今日練習到成就牆</button>
                 <button type="button" class="btn btn-soft btn-sm" data-jump="skills">📚 瀏覽完整面試題庫</button>
@@ -249,7 +249,7 @@
               <div class="card-header">
                 <div>
                   <h2 class="section-title">🎒 面試當日出發前清單</h2>
-                  <p class="section-desc">出門前親子逐項核對，安心不漏帶任何物件</p>
+                  <p class="section-desc">出門前逐項核對，安心不漏帶任何物件</p>
                 </div>
                 <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-checklist">重設勾選</button>
               </div>
@@ -531,7 +531,7 @@
             <div class="card-header">
               <div>
                 <h2 class="section-title">🌟 個人亮點與延伸提問預判（Top 3）</h2>
-                <p class="section-desc">考官最喜歡從你提到的活動或獎項追問細節！預先和爸媽模擬答一次更穩陣</p>
+                <p class="section-desc">考官最喜歡從你提到的活動或獎項追問細節！預先和老師或同學模擬答一次更穩陣</p>
               </div>
             </div>
             <div id="highlights-list" class="highlights-grid"></div>
@@ -786,14 +786,14 @@
         </section>
 
         <!-- ================= TAB 7: ENCOURAGEMENT & RELAXATION ================= -->
-        <section id="tab-relax" class="tab-panel hidden" role="tabpanel" aria-label="親子鼓勵與放鬆區">
+        <section id="tab-relax" class="tab-panel hidden" role="tabpanel" aria-label="師生鼓勵與放鬆區">
           <div class="grid-2-equal">
             <!-- Encouragement Gacha -->
             <div class="card">
               <div class="card-header relax-card-header">
                 <div>
-                  <h2 class="section-title">🎁 能量扭蛋機 / 親子打氣卡</h2>
-                  <p class="section-desc">每次練習前後抽一張爸爸媽媽的心意卡，為自信充充電！</p>
+                  <h2 class="section-title">🎁 能量扭蛋機 / 老師打氣卡</h2>
+                  <p class="section-desc">每次練習前後抽一張老師的心意卡，為自信充充電！</p>
                 </div>
                 <img class="relax-mascot-img" src="./assets/mascots/mascot-girl-jump.png" alt="" aria-hidden="true">
               </div>
@@ -802,32 +802,32 @@
                 <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
                 <div class="gacha-card" id="gacha-card-display" aria-live="polite">
                   <div class="gacha-card-meta">
-                    <span class="badge badge-amber" id="gacha-tag">媽媽的祝福</span>
-                    <span class="gacha-author" id="gacha-author">來自：媽媽</span>
+                    <span class="badge badge-amber" id="gacha-tag">老師的祝福</span>
+                    <span class="gacha-author" id="gacha-author">來自：班主任</span>
                   </div>
-                  <p class="gacha-message" id="gacha-message">按下面的按鈕，抽出爸爸媽媽為你準備的專屬打氣話語吧！</p>
+                  <p class="gacha-message" id="gacha-message">按下面的按鈕，抽出老師為你準備的專屬打氣話語吧！</p>
                 </div>
               </div>
 
               <div class="gacha-actions">
                 <button type="button" class="btn btn-accent btn-lg" id="btn-draw-gacha">✨ 抽一張打氣卡</button>
-                <button type="button" class="btn btn-outline" id="btn-toggle-add-quote">+ 父母寫新打氣卡</button>
+                <button type="button" class="btn btn-outline" id="btn-toggle-add-quote">+ 老師寫新打氣卡</button>
               </div>
 
               <form id="add-quote-form" class="inline-edit-panel hidden">
                 <div class="form-grid-2">
                   <label class="field">
                     <span class="field-label">署名（誰寫的）</span>
-                    <input type="text" id="quote-author" class="input" placeholder="例如：媽媽 / 爸爸 / 哥哥" maxlength="20" required>
+                    <input type="text" id="quote-author" class="input" placeholder="例如：郭老師 / Mr. Savoi / 錢校長" maxlength="20" required>
                   </label>
                   <label class="field">
                     <span class="field-label">小標籤</span>
-                    <input type="text" id="quote-tag" class="input" placeholder="例如：睡前鼓勵 / 臨場打氣" maxlength="20">
+                    <input type="text" id="quote-tag" class="input" placeholder="例如：面試前鼓勵 / 臨場打氣" maxlength="20">
                   </label>
                 </div>
                 <label class="field">
                   <span class="field-label">鼓勵話語</span>
-                  <textarea id="quote-message" class="textarea" rows="3" placeholder="寫低想對小朋友講的溫暖說話..." required></textarea>
+                  <textarea id="quote-message" class="textarea" rows="3" placeholder="寫低想對同學講的溫暖鼓勵說話..." required></textarea>
                 </label>
                 <div class="form-actions">
                   <button type="submit" class="btn btn-primary btn-sm">放入扭蛋機</button>
@@ -836,7 +836,7 @@
               </form>
 
               <details class="custom-quotes-details">
-                <summary>查看家長新增的打氣卡（<span id="custom-quotes-count">0</span> 張）</summary>
+                <summary>查看老師新增的打氣卡（<span id="custom-quotes-count">0</span> 張）</summary>
                 <div id="custom-quotes-list" class="custom-quotes-list"></div>
               </details>
             </div>
@@ -903,7 +903,7 @@
                 </label>
               </div>
               <div class="input-action-row">
-                <input type="text" id="ach-note" class="input" placeholder="寫低今日做得好嘅地方（例如：全程望住爸爸媽媽微笑答完英文題！）" maxlength="160" required>
+                <input type="text" id="ach-note" class="input" placeholder="寫低今日做得好嘅地方（例如：全程望住老師微笑答完英文題！）" maxlength="160" required>
                 <button type="submit" class="btn btn-primary">+ 貼上成就牆</button>
               </div>
             </form>
@@ -916,7 +916,7 @@
       <!-- Persistent Backup Footer -->
       <footer class="app-footer">
         <div class="footer-info">
-          <strong>road2secondary 親子協作平台</strong> · 所有修改即時儲存於本機瀏覽器，建議定期匯出備份以跨裝置同步（PC / iPad / MacBook）。
+          <strong>road2secondary 師生協作平台</strong> · 所有修改即時儲存於本機瀏覽器，建議定期匯出備份以跨裝置同步（PC / iPad / MacBook）。
         </div>
         <div class="footer-actions">
           <button type="button" class="btn btn-soft btn-sm" id="btn-export-data">📤 匯出備份 (Export Data)</button>
@@ -932,7 +932,7 @@
   <div id="pin-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title">
     <div class="pin-card">
       <div class="pin-icon" aria-hidden="true">🔐</div>
-      <h2 id="pin-title" class="modal-title">輸入親子密碼鎖</h2>
+      <h2 id="pin-title" class="modal-title">輸入平台密碼鎖</h2>
       <p class="modal-desc">保護個人自我介紹筆記與心儀學校紀錄</p>
       <div class="pin-dots" id="pin-dots" aria-label="密碼輸入進度">
         <span class="pin-dot"></span>

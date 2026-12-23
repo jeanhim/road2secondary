@@ -48,8 +48,8 @@ export function drawEncouragementCard() {
   const picked = pool[Math.floor(Math.random() * pool.length)];
   lastQuoteId = picked.id;
 
-  document.getElementById('gacha-tag').textContent = picked.tag || '愛的打氣';
-  document.getElementById('gacha-author').textContent = `來自：${picked.author || '爸爸媽媽'}`;
+  document.getElementById('gacha-tag').textContent = picked.tag || '老師的打氣';
+  document.getElementById('gacha-author').textContent = `來自：${picked.author || '老師'}`;
   document.getElementById('gacha-message').textContent = picked.message;
 
   const card = document.getElementById('gacha-card-display');
@@ -69,7 +69,7 @@ export function renderCustomQuotes() {
   listEl.innerHTML = '';
 
   if (state.customQuotes.length === 0) {
-    listEl.innerHTML = '<p class="helper-text">暫未新增自訂卡片，爸媽可以隨時寫張新打氣卡給小朋友抽！</p>';
+    listEl.innerHTML = '<p class="helper-text">暫未新增自訂卡片，老師可以隨時寫張新打氣卡給同學抽！</p>';
     return;
   }
 
@@ -225,7 +225,7 @@ export function setupRelaxZone() {
     e.preventDefault();
     const state = getState();
     const author = document.getElementById('quote-author').value.trim();
-    const tag = document.getElementById('quote-tag').value.trim() || '爸媽的話';
+    const tag = document.getElementById('quote-tag').value.trim() || '老師的話';
     const message = document.getElementById('quote-message').value.trim();
     if (!author || !message) return;
 
@@ -240,7 +240,7 @@ export function setupRelaxZone() {
     document.getElementById('gacha-author').textContent = `來自：${newQuote.author}`;
     document.getElementById('gacha-message').textContent = newQuote.message;
     triggerConfetti();
-    showToast('💛 父母打氣卡已放入扭蛋機！');
+    showToast('💛 老師打氣卡已放入扭蛋機！');
   });
 
   document.getElementById('btn-breath-toggle')?.addEventListener('click', () => {

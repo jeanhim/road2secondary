@@ -879,7 +879,7 @@ export function setupPrep() {
       title: document.getElementById('tp-title').value.trim(),
       tag: document.getElementById('tp-tag').value.trim() || '自訂話題',
       summary: document.getElementById('tp-summary').value.trim(),
-      pros: document.getElementById('tp-pros').value.trim() || '可與爸媽一起補充討論',
+      pros: document.getElementById('tp-pros').value.trim() || '可與老師或同學一起補充討論',
       cons: document.getElementById('tp-cons').value.trim() || '可思考不同持份者角度',
       myView: document.getElementById('tp-view').value.trim() || '保持理性平衡看法',
       actionReflection: document.getElementById('tp-action').value.trim() || '從日常生活小事做起',
