@@ -2,23 +2,50 @@
    Tab 4 — Target Secondary Schools (Agent 04)
    ========================================================================== */
 
-import { getState, getSeedData, saveState } from '../core/store.js';
+import { getState, getSeedData, saveState, SCHOOLS_SEED_VERSION } from '../core/store.js';
 import { escapeHtml } from '../core/utils.js';
 import { openModal, closeModal, showToast } from '../core/ui.js';
 
 let schoolViewMode = 'cards';
 let schoolMoiFilter = 'all';
+let schoolDistrictFilter = 'all';
+let schoolSearchQuery = '';
+
+function matchesSchoolSearch(sch, query) {
+  if (!query) return true;
+  const hay = [
+    sch.name,
+    sch.englishName,
+    sch.district,
+    sch.schoolType,
+    sch.moi,
+    sch.moiNote,
+    sch.features,
+    sch.mottoVision,
+    sch.ethosReligion,
+    sch.interviewNotes
+  ].map(v => String(v || '').toLowerCase()).join(' ');
+  return hay.includes(query);
+}
 
 export function renderSchools() {
   const state = getState();
   const cardsContainer = document.getElementById('schools-cards-container');
   const tableContainer = document.getElementById('schools-table-container');
+  const countEl = document.getElementById('schools-result-count');
   if (!cardsContainer || !tableContainer) return;
 
+  const q = schoolSearchQuery.trim().toLowerCase();
   const filtered = state.schools.filter(sch => {
-    if (schoolMoiFilter === 'all') return true;
-    return sch.moi === schoolMoiFilter;
+    if (schoolMoiFilter !== 'all' && sch.moi !== schoolMoiFilter) return false;
+    if (schoolDistrictFilter !== 'all' && sch.district !== schoolDistrictFilter) return false;
+    if (!matchesSchoolSearch(sch, q)) return false;
+    return true;
   });
+
+  if (countEl) {
+    countEl.textContent = `顯示 ${filtered.length} / ${state.schools.length} 間`;
+  }
 
   cardsContainer.classList.toggle('hidden', schoolViewMode !== 'cards');
   tableContainer.classList.toggle('hidden', schoolViewMode !== 'table');
@@ -202,16 +229,39 @@ export function setupSchools() {
     });
   });
 
+  document.querySelectorAll('#school-district-filter .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      schoolDistrictFilter = btn.dataset.district;
+      document.querySelectorAll('#school-district-filter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderSchools();
+    });
+  });
+
+  document.getElementById('school-search-input')?.addEventListener('input', e => {
+    schoolSearchQuery = e.target.value;
+    renderSchools();
+  });
+
   document.getElementById('btn-add-school')?.addEventListener('click', () => openSchoolModal(null));
 
   document.getElementById('btn-reset-schools')?.addEventListener('click', () => {
-    if (!confirm('確定要還原預設的 6 間目標中學資料嗎？（自訂新增的學校將會被預設清單取代）')) return;
-    const state = getState();
     const seedData = getSeedData();
-    state.schools = structuredClone(seedData.schools.schools || []);
+    const defaultSchools = seedData.schools.schools || [];
+    const count = defaultSchools.length;
+    if (!confirm(`確定要還原預設的 ${count} 間目標中學資料嗎？（自訂新增的學校將會被預設清單取代）`)) return;
+    const state = getState();
+    state.schools = structuredClone(defaultSchools);
+    state.schoolsSeedVersion = SCHOOLS_SEED_VERSION;
+    schoolMoiFilter = 'all';
+    schoolDistrictFilter = 'all';
+    schoolSearchQuery = '';
+    document.querySelectorAll('#school-moi-filter .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.moi === 'all'));
+    document.querySelectorAll('#school-district-filter .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.district === 'all'));
+    const searchInput = document.getElementById('school-search-input');
+    if (searchInput) searchInput.value = '';
     saveState();
     renderSchools();
-    showToast('已還原預設 6 間目標中學！');
+    showToast(`已還原預設 ${count} 間目標中學！`);
   });
 
   document.getElementById('school-form')?.addEventListener('submit', e => {

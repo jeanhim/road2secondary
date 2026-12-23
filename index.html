@@ -544,11 +544,11 @@
             <div class="card-header">
               <div>
                 <h2 class="section-title">🏫 目標中學資訊與選校理由筆記</h2>
-                <p class="section-desc">預載 6 間目標中學，可自由新增其他心儀學校及隨時修改「為什麼選讀本校」筆記</p>
+                <p class="section-desc">預載 21 間港島目標中學，可按地區、教學語言或關鍵字篩選，亦可自由新增學校及隨時修改「為什麼選讀本校」筆記</p>
               </div>
               <div class="toolbar-actions">
                 <button type="button" class="btn btn-primary" id="btn-add-school">+ 新增目標中學</button>
-                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-schools">還原預設 6 間</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-schools">還原預設 21 間</button>
               </div>
             </div>
 
@@ -563,6 +563,21 @@
               <div class="pill-group" id="school-view-toggle" role="group" aria-label="顯示模式">
                 <button type="button" class="pill-btn active" data-view="cards">🗂️ 卡片視圖</button>
                 <button type="button" class="pill-btn" data-view="table">📊 對比表格</button>
+              </div>
+            </div>
+
+            <div class="school-controls-secondary">
+              <div class="pill-group" id="school-district-filter" role="group" aria-label="區域篩選">
+                <button type="button" class="pill-btn active" data-district="all">全部地區</button>
+                <button type="button" class="pill-btn" data-district="中西區">中西區</button>
+                <button type="button" class="pill-btn" data-district="灣仔區">灣仔區</button>
+                <button type="button" class="pill-btn" data-district="南區">南區</button>
+                <button type="button" class="pill-btn" data-district="東區">東區</button>
+              </div>
+
+              <div class="school-search-wrap">
+                <input type="search" id="school-search-input" class="input school-search-input" placeholder="搜尋校名、直資／官立／資助、宗教…" aria-label="搜尋目標中學">
+                <span id="schools-result-count" class="schools-result-count" aria-live="polite"></span>
               </div>
             </div>
 
