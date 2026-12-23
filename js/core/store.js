@@ -8,6 +8,7 @@ import {
   DEFAULT_HIGHLIGHTS,
   DEFAULT_MILESTONES,
   DEFAULT_CHECKLIST,
+  DEFAULT_WISHES,
   FALLBACK_DATA
 } from './fallback-data.js';
 import { showToast } from './ui-primitives.js';
@@ -81,7 +82,13 @@ export function createDefaultState(loadedSeed) {
         stars: '⭐⭐⭐',
         note: '正式啟動《升中面試師生協作平台》，和老師一起踏出第一步！'
       }
-    ]
+    ],
+    wishingWell: {
+      wishes: DEFAULT_WISHES.map(w => ({
+        ...w,
+        createdAt: getDateOffsetISO(0)
+      }))
+    }
   };
 }
 
@@ -249,6 +256,45 @@ export function mergeWithDefaults(parsed, defaults) {
 
   if (Array.isArray(parsed.achievements)) {
     merged.achievements = parsed.achievements;
+  }
+
+  if (parsed.wishingWell && typeof parsed.wishingWell === 'object' && Array.isArray(parsed.wishingWell.wishes)) {
+    const cleanWishes = [];
+    parsed.wishingWell.wishes.forEach((item, idx) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return;
+      const content = typeof item.content === 'string' ? item.content.trim().slice(0, 300) : '';
+      if (!content) return;
+      const id = typeof item.id === 'string' && item.id.trim()
+        ? item.id.trim()
+        : `wish-migrated-${Date.now()}-${idx}`;
+      const category = item.category === 'admin_info' ? 'admin_info' : 'prayer_school';
+      const author = typeof item.author === 'string' && item.author.trim()
+        ? item.author.trim().slice(0, 24)
+        : '匿名同學';
+      const targetSchool = typeof item.targetSchool === 'string'
+        ? item.targetSchool.trim().slice(0, 60)
+        : '';
+      const infoTopic = typeof item.infoTopic === 'string'
+        ? item.infoTopic.trim().slice(0, 40)
+        : '';
+      const amenCount = Math.max(0, Math.floor(Number(item.amenCount) || 0));
+      const status = item.status === 'fulfilled' ? 'fulfilled' : 'open';
+      const createdAt = typeof item.createdAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.createdAt)
+        ? item.createdAt
+        : getDateOffsetISO(0);
+      cleanWishes.push({
+        id,
+        category,
+        author,
+        targetSchool,
+        infoTopic,
+        content,
+        amenCount,
+        status,
+        createdAt
+      });
+    });
+    merged.wishingWell = { wishes: cleanWishes };
   }
 
   return merged;

@@ -14,6 +14,7 @@ import { schoolsTab } from './tabs/schools.js';
 import { prepTab } from './tabs/prep.js';
 import { practiceTab } from './tabs/practice.js';
 import { relaxTab } from './tabs/relax.js';
+import { wishingWellTab } from './tabs/wishing-well.js';
 
 const TAB_MODULES = [
   dashboardTab,
@@ -22,7 +23,8 @@ const TAB_MODULES = [
   schoolsTab,
   prepTab,
   practiceTab,
-  relaxTab
+  relaxTab,
+  wishingWellTab
 ];
 
 async function bootstrap() {

@@ -1,6 +1,6 @@
 # road2secondary 專門 Agent 分工與模組架構治理規範
 
-本文件定義《升中面試師生協作平台（`road2secondary`）》7 大功能區域的獨立模組結構、檔案所有權、跨區通訊介面、狀態資料合約，以及專門 Agent 協作與驗收流程。
+本文件定義《升中面試師生協作平台（`road2secondary`）》8 大功能區域的獨立模組結構、檔案所有權、跨區通訊介面、狀態資料合約，以及專門 Agent 協作與驗收流程。
 
 ---
 
@@ -8,10 +8,10 @@
 
 - **執行環境**：零建置工具（No Build Step）、零外部套件（No npm/bundler），直接以瀏覽器原生 ES Modules（`<script type="module" src="js/app.js">`）與 CSS `@import` Manifest 部署於 Cloudflare Static Assets（見 `wrangler.jsonc` 與 `_headers`）。
 - **目錄結構**：
-  - `index.html`：全站 7 個分頁 `<section id="tab-*">`、導覽列與共 5 個對話框／鎖定畫面 HTML 殼層。
-  - `js/app.js`：精簡啟動編排器（載入核心資料、註冊並初始化 7 個 Tab 模組、統整畫面渲染與 PIN 鎖定）。
+  - `index.html`：全站 8 個分頁 `<section id="tab-*">`、導覽列與共 5 個對話框／鎖定畫面 HTML 殼層。
+  - `js/app.js`：精簡啟動編排器（載入核心資料、註冊並初始化 8 個 Tab 模組、統整畫面渲染與 PIN 鎖定）。
   - `js/core/*`：全站共用核心層（工具、事件匯流排、備援常數、儲存狀態、路由與彈窗、PIN／設定、備份匯出入）。
-  - `js/tabs/*`：7 大功能區域各自獨立的業務邏輯與畫面渲染模組。
+  - `js/tabs/*`：8 大功能區域各自獨立的業務邏輯與畫面渲染模組。
   - `css/style.css`：按原始層疊順序（Cascade Order）載入 `css/core/*` 與 `css/tabs/*` 的樣式入口清單。
   - `data/*`：各區域唯讀預設資料集及自動化時事存檔（`daily-news.json` 與 `news-archive/YYYY-MM.json`）。
   - `agents/*`：各專門 Agent 的作業手冊（Playbook）與可直接貼用的任務指派範本。
@@ -21,7 +21,7 @@
 
 ## 2. 專門 Agent 團隊編制與檔案所有權矩陣
 
-本專案採 **1 位協調者（Coordinator）＋ 7 位區域專責 Agent ＋ 1 位 QA 把關（QA Verifier）** 分工模式。任何 Agent **僅能修改自己名下的「專屬可寫檔案」**。
+本專案採 **1 位協調者（Coordinator）＋ 8 位區域專責 Agent ＋ 1 位 QA 把關（QA Verifier）** 分工模式。任何 Agent **僅能修改自己名下的「專屬可寫檔案」**。
 
 | Agent ID | 專責區域 | 專屬可寫檔案 | 唯讀參考範圍 |
 |---|---|---|---|
@@ -33,6 +33,7 @@
 | `area-05-prep-news` | Tab 5：預備區（每日三更時事・AI・好書） | `js/tabs/prep.js`、`js/tabs/prep-news-service.js`、`js/tabs/prep-news-fallback.js`、`css/tabs/prep.css`、`data/prep.json`、`data/daily-news.json`、`data/news-archive/*`、`scripts/update-daily-news.mjs`、`.github/workflows/daily-news.yml`、`agents/05-prep-news.md` | `js/core/*`、`index.html` (`#tab-prep`, `#book-modal`, `#topic-modal`) |
 | `area-06-practice` | Tab 6：實戰練習中心 | `js/tabs/practice.js`、`css/tabs/practice.css`、`agents/06-practice.md` | `js/core/*`、`data/questions.json`、`index.html` (`#tab-practice`) |
 | `area-07-relax` | Tab 7：師生鼓勵與放鬆區 | `js/tabs/relax.js`、`css/tabs/relax.css`、`data/encouragements.json`、`assets/encouragements/*`、`agents/07-relax.md` | `js/core/*`、`index.html` (`#tab-relax`) |
+| `area-08-wishing-well` | Tab 8：許願池 | `js/tabs/wishing-well.js`、`css/tabs/wishing-well.css`、`agents/09-wishing-well.md` | `js/core/*`、`index.html` (`#tab-wishing-well`) |
 | `qa-verifier` | 整合回歸與視覺 QA | `agents/08-qa.md` 及執行環境暫存區（Artifact `scratch/`）之驗證腳本；**禁止修改產品程式碼** | 全部檔案 |
 
 ---
@@ -46,7 +47,7 @@
 4. `js/core/pin-settings.js` 與 `js/core/backup.js`：只可匯入 `./store.js`、`./ui.js`、`./utils.js`。
 5. `js/tabs/*.js`：**只可匯入 `../core/*`**（僅 Tab 5 內部 `prep.js` / `prep-news-service.js` 可互用 `./prep-news-*.js`）。**嚴禁任何分頁直接匯入其他分頁或 `../app.js`**。
 6. `js/core/*` **嚴禁匯入任何 `../tabs/*`**（避免耦合與循環依賴）。
-7. `js/app.js` 負責匯入核心層並依序註冊 7 個 Tab 模組。
+7. `js/app.js` 負責匯入核心層並依序註冊 8 個 Tab 模組。
 
 ### 3.2 標準 Tab 模組合約（Tab Descriptor Contract）
 每個 `js/tabs/<area>.js` 必須匯出一個具標準欄位的 Tab 描述物件（例如 `dashboardTab`）：
@@ -89,6 +90,7 @@ export const exampleTab = {
 | `customQuotes` | `area-07-relax` | 老師自訂打氣卡 |
 | `encouragementCollection` (`favoriteIds`, `seenIds`, `snapshots`) | `area-07-relax` | 打氣卡收藏簿、曾經顯示紀錄與自訂卡快照備援 |
 | `achievements` | `area-07-relax`（Tab 6 可透過 `emit('achievements:changed')` 寫入並通知重繪） | 進步成就牆紀錄 |
+| `wishingWell` (`wishes`) | `area-08-wishing-well` | 許願池雙類別願望（向天父祈禱升中／向管理員許願升中資訊）、代禱同求數與狀態 |
 
 > **向後相容鐵則**：
 > - 不可隨意更動既有鍵名或 `STORAGE_KEY`（`'road2secondary_state_v1'`）。
@@ -99,7 +101,7 @@ export const exampleTab = {
 ## 5. 衝突防範與變更申請流程
 
 1. **DOM 與 Modal 所有權**：各區域 Agent 不可自行修改 `index.html`。若某區域需要新增按鈕、表單欄位、Modal 對話框或調整導覽文字，需向 `coordinator` 提交「DOM 變更規格（目標元素 ID、class 與無障礙屬性）」，由 `coordinator` 統一修改 `index.html`。
-2. **共用樣式規範**：`css/tabs/<area>.css` 僅能編寫該分頁專屬 class；`css/core/base.css`、`css/core/modals-footer.css` 與共用斷點 `css/core/responsive.css` 的改動需由 `coordinator` 統籌，避免某區改動意外影響其餘 6 個分頁排版。
+2. **共用樣式規範**：`css/tabs/<area>.css` 僅能編寫該分頁專屬 class；`css/core/base.css`、`css/core/modals-footer.css` 與共用斷點 `css/core/responsive.css` 的改動需由 `coordinator` 統籌，避免某區改動意外影響其餘 7 個分頁排版。
 3. **每次派工前確認**：指派專門 subagent 時，使用對應 `agents/<role>.md` 內的任務簡報（Brief）範本，明確列出可寫清單與禁止越界規則。
 
 ---
@@ -120,7 +122,7 @@ export const exampleTab = {
    - 確認 `js/core/*.js` 未 import 任何 `../tabs/*`。
    - 確認 `css/style.css` `@import` 順序不變且每個 CSS 檔案大括號成對。
 3. **E2E 與視覺回歸測試**：
-   - 使用臨時 HTTP server 搭配 Playwright 無頭瀏覽器執行全站 7 個分頁與 Tab 5 每日三更／AI／月度存檔測試。
+   - 使用臨時 HTTP server 搭配 Playwright 無頭瀏覽器執行全站 8 個分頁與 Tab 5 每日三更／AI／月度存檔測試。
    - 確認 `localhost` 所有 JS／CSS／JSON 載入皆為 HTTP 200、零 `pageerror` 與主控台錯誤（離線測試僅忽略外部 Google Fonts DNS 警告），並檢視桌機（`1366x900`）與手機（`390x844`）截圖。
 4. **Git 分支與 PR 規範**：
    - 禁止直接推送至 `main`；一律從最新 `origin/main` 建立功能分支，提交 PR 至 `main` 並附上驗證結果摘要。
