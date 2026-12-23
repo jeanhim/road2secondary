@@ -22,6 +22,8 @@ function matchesSchoolSearch(sch, query) {
     sch.moiNote,
     sch.features,
     sch.mottoVision,
+    sch.extracurriculars,
+    sch.facilities,
     sch.ethosReligion,
     sch.interviewNotes
   ].map(v => String(v || '').toLowerCase()).join(' ');
