@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Tab 7 — Encouragement Gacha, 4-7-8 Breathing & Achievement Wall (Agent 07)
+   Tab 7 — Encouragement Gacha, Comic Cards, Collection Vault,
+           4-7-8 Breathing & Achievement Wall (Agent 07)
    ========================================================================== */
 
 import { getState, getSeedData, saveState } from '../core/store.js';
@@ -7,7 +8,28 @@ import { escapeHtml, getDateOffsetISO } from '../core/utils.js';
 import { showToast } from '../core/ui.js';
 import { on } from '../core/events.js';
 
-let lastQuoteId = null;
+const DEFAULT_GACHA_ILLUSTRATION = 'assets/encouragements/gacha-cover.webp';
+const DEFAULT_GACHA_ALT = '能量扭蛋機等待抽出老師打氣卡';
+const DEFAULT_WELCOME_TAG = '老師的祝福';
+const DEFAULT_WELCOME_AUTHOR = '來自：班主任';
+const DEFAULT_WELCOME_MESSAGE = '按下面的按鈕，抽出老師為你準備的專屬打氣話語吧！';
+
+const ILLUSTRATION_ALT_MAP = {
+  'assets/encouragements/gacha-cover.webp': '藍白金色校園能量扭蛋機與開心的小六學生',
+  'assets/encouragements/enc-01.webp': '小六學生真誠自信地說話並散發金色星光，老師微笑聆聽點頭',
+  'assets/encouragements/enc-02.webp': '學生沿著彩虹階梯一步步長高，將發光的勇氣星幣投入笑臉存錢筒',
+  'assets/encouragements/enc-03.webp': '精神飽滿的小六女生推門進入面試室，燦爛微笑向兩位老師打招呼',
+  'assets/encouragements/enc-04.webp': '冷靜有禮的學生輕托下巴微笑思考，頭頂亮起靈感燈泡',
+  'assets/encouragements/enc-05.webp': '學生坐姿端正，真誠望著老師並微笑回應，彼此之間閃耀溫暖星光',
+  'assets/encouragements/enc-07.webp': '寧靜月夜下，床邊放著一杯暖水，學生安心熟睡並充飽元氣能量',
+  'assets/encouragements/enc-08.webp': '女生開心地用另一塊彩色拼圖補上彩虹橋空缺，展現靈活表達能力',
+  'assets/encouragements/enc-09.webp': '自信的女生手勢清楚地介紹藍、綠、金三個順序排列的星星雲朵重點',
+  'assets/encouragements/enc-10.webp': '學生戴著耳機手握咪高峰重聽錄音，開心地比出大拇指稱讚自己進步',
+  'assets/encouragements/enc-11.webp': '四位小六同學圍坐討論桌，女生專心聆聽並微笑邀請害羞同學發言'
+};
+
+let currentQuoteId = null;
+let collectionView = 'favorites';
 
 // Breathing variables
 let breathRunning = false;
@@ -15,12 +37,79 @@ let breathTimeoutIds = [];
 let breathCountdownId = null;
 let breathCycles = 0;
 
-function getAllQuotes() {
+function getSeedQuotes() {
   const seedData = getSeedData();
+  return seedData?.encouragements?.quotes || [];
+}
+
+function getAllQuotes() {
   const state = getState();
-  const base = seedData.encouragements.quotes || [];
-  const custom = state.customQuotes || [];
+  const base = getSeedQuotes();
+  const custom = state?.customQuotes || [];
   return [...base, ...custom];
+}
+
+function ensureCollection(state) {
+  if (!state.encouragementCollection || typeof state.encouragementCollection !== 'object') {
+    state.encouragementCollection = { favoriteIds: [], seenIds: [], snapshots: {} };
+  }
+  const col = state.encouragementCollection;
+  if (!Array.isArray(col.favoriteIds)) col.favoriteIds = [];
+  if (!Array.isArray(col.seenIds)) col.seenIds = [];
+  if (!col.snapshots || typeof col.snapshots !== 'object' || Array.isArray(col.snapshots)) {
+    col.snapshots = {};
+  }
+  return col;
+}
+
+function normalizeIllustrationPath(src) {
+  const raw = typeof src === 'string' ? src.trim() : '';
+  return raw || DEFAULT_GACHA_ILLUSTRATION;
+}
+
+function toImgSrc(relativeOrPath) {
+  const path = normalizeIllustrationPath(relativeOrPath);
+  if (/^(https?:|data:|\.\/|\/)/.test(path)) return path;
+  return `./${path}`;
+}
+
+function makeQuoteSnapshot(quote) {
+  const illustration = normalizeIllustrationPath(quote.illustration);
+  return {
+    id: quote.id,
+    author: quote.author || '老師',
+    tag: quote.tag || '老師的打氣',
+    message: quote.message || '',
+    illustration,
+    illustrationAlt: quote.illustrationAlt || ILLUSTRATION_ALT_MAP[illustration] || DEFAULT_GACHA_ALT
+  };
+}
+
+function resolveQuoteById(id) {
+  if (!id) return null;
+  const live = getAllQuotes().find(q => q.id === id);
+  if (live) return makeQuoteSnapshot(live);
+  const state = getState();
+  const col = ensureCollection(state);
+  const snap = col.snapshots[id];
+  if (snap && typeof snap === 'object' && snap.message) {
+    return makeQuoteSnapshot(snap);
+  }
+  return null;
+}
+
+function setIllustrationImage(imgEl, src, alt) {
+  if (!imgEl) return;
+  const safeSrc = toImgSrc(src);
+  const fallbackSrc = toImgSrc(DEFAULT_GACHA_ILLUSTRATION);
+  imgEl.dataset.fallbackApplied = '';
+  imgEl.onerror = () => {
+    if (imgEl.dataset.fallbackApplied === '1') return;
+    imgEl.dataset.fallbackApplied = '1';
+    imgEl.src = fallbackSrc;
+  };
+  imgEl.src = safeSrc;
+  imgEl.alt = alt || DEFAULT_GACHA_ALT;
 }
 
 function triggerConfetti() {
@@ -41,22 +130,258 @@ function triggerConfetti() {
   setTimeout(() => { layer.innerHTML = ''; }, 1250);
 }
 
+function recordSeenQuote(quote) {
+  const state = getState();
+  const col = ensureCollection(state);
+  const snap = makeQuoteSnapshot(quote);
+  col.snapshots[snap.id] = snap;
+  col.seenIds = [snap.id, ...col.seenIds.filter(id => id !== snap.id)];
+  saveState();
+}
+
+export function updateFavoriteButtonState() {
+  const btn = document.getElementById('btn-favorite-gacha');
+  if (!btn) return;
+  if (!currentQuoteId || !resolveQuoteById(currentQuoteId)) {
+    btn.disabled = true;
+    btn.classList.remove('is-favorited');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.textContent = '☆ 收藏這張卡';
+    return;
+  }
+  const state = getState();
+  const col = ensureCollection(state);
+  const isFav = col.favoriteIds.includes(currentQuoteId);
+  btn.disabled = false;
+  btn.classList.toggle('is-favorited', isFav);
+  btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+  btn.textContent = isFav ? '⭐ 已收藏' : '☆ 收藏這張卡';
+}
+
+export function resetStageToWelcome() {
+  currentQuoteId = null;
+  setIllustrationImage(
+    document.getElementById('gacha-illustration'),
+    DEFAULT_GACHA_ILLUSTRATION,
+    DEFAULT_GACHA_ALT
+  );
+  const tagEl = document.getElementById('gacha-tag');
+  const authorEl = document.getElementById('gacha-author');
+  const msgEl = document.getElementById('gacha-message');
+  if (tagEl) tagEl.textContent = DEFAULT_WELCOME_TAG;
+  if (authorEl) authorEl.textContent = DEFAULT_WELCOME_AUTHOR;
+  if (msgEl) msgEl.textContent = DEFAULT_WELCOME_MESSAGE;
+  updateFavoriteButtonState();
+}
+
+export function displayQuoteInStage(quote, { animate = true, confetti = false, recordSeen = true } = {}) {
+  if (!quote) return;
+  const snap = makeQuoteSnapshot(quote);
+  currentQuoteId = snap.id;
+
+  setIllustrationImage(
+    document.getElementById('gacha-illustration'),
+    snap.illustration,
+    snap.illustrationAlt
+  );
+  const tagEl = document.getElementById('gacha-tag');
+  const authorEl = document.getElementById('gacha-author');
+  const msgEl = document.getElementById('gacha-message');
+  if (tagEl) tagEl.textContent = snap.tag;
+  if (authorEl) authorEl.textContent = `來自：${snap.author}`;
+  if (msgEl) msgEl.textContent = snap.message;
+
+  const card = document.getElementById('gacha-card-display');
+  if (card && animate) {
+    card.classList.remove('pop-in');
+    void card.offsetWidth;
+    card.classList.add('pop-in');
+  }
+
+  if (confetti) {
+    triggerConfetti();
+  }
+
+  if (recordSeen) {
+    recordSeenQuote(snap);
+  }
+
+  updateFavoriteButtonState();
+  renderQuoteCollection();
+}
+
 export function drawEncouragementCard() {
   const quotes = getAllQuotes();
   if (!quotes.length) return;
-  const pool = quotes.length > 1 ? quotes.filter(q => q.id !== lastQuoteId) : quotes;
+  const pool = quotes.length > 1 ? quotes.filter(q => q.id !== currentQuoteId) : quotes;
   const picked = pool[Math.floor(Math.random() * pool.length)];
-  lastQuoteId = picked.id;
+  displayQuoteInStage(picked, { animate: true, confetti: true, recordSeen: true });
+}
 
-  document.getElementById('gacha-tag').textContent = picked.tag || '老師的打氣';
-  document.getElementById('gacha-author').textContent = `來自：${picked.author || '老師'}`;
-  document.getElementById('gacha-message').textContent = picked.message;
+export function toggleFavoriteQuote(quoteId) {
+  const quote = resolveQuoteById(quoteId);
+  if (!quote) return;
 
-  const card = document.getElementById('gacha-card-display');
-  card.classList.remove('pop-in');
-  void card.offsetWidth;
-  card.classList.add('pop-in');
-  triggerConfetti();
+  const state = getState();
+  const col = ensureCollection(state);
+  const existsIdx = col.favoriteIds.indexOf(quoteId);
+
+  if (existsIdx >= 0) {
+    col.favoriteIds.splice(existsIdx, 1);
+    saveState();
+    showToast('已從打氣卡收藏簿移除');
+  } else {
+    col.snapshots[quoteId] = quote;
+    col.favoriteIds = [quoteId, ...col.favoriteIds.filter(id => id !== quoteId)];
+    if (!col.seenIds.includes(quoteId)) {
+      col.seenIds.unshift(quoteId);
+    }
+    saveState();
+    showToast('⭐ 已收藏這張老師打氣卡！');
+  }
+
+  updateFavoriteButtonState();
+  renderQuoteCollection();
+}
+
+function setCollectionView(nextView) {
+  collectionView = nextView === 'seen' ? 'seen' : 'favorites';
+  const group = document.getElementById('collection-filter-group');
+  if (group) {
+    group.querySelectorAll('[data-collection-view]').forEach(btn => {
+      const isActive = btn.dataset.collectionView === collectionView;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+  renderQuoteCollection();
+}
+
+export function renderQuoteCollection() {
+  const state = getState();
+  const col = ensureCollection(state);
+  const seedQuotes = getSeedQuotes();
+  const seedIdSet = new Set(seedQuotes.map(q => q.id));
+
+  const validFavItems = col.favoriteIds.map(id => resolveQuoteById(id)).filter(Boolean);
+  const validSeenItems = col.seenIds.map(id => resolveQuoteById(id)).filter(Boolean);
+  const seenSeedCount = col.seenIds.filter(id => seedIdSet.has(id)).length;
+
+  const favCountEl = document.getElementById('collection-fav-count');
+  const inlineFavCountEl = document.getElementById('gacha-fav-inline-count');
+  const seenCountEl = document.getElementById('collection-seen-count');
+  const badgeEl = document.getElementById('collection-progress-badge');
+  const gridEl = document.getElementById('saved-quotes-grid');
+
+  if (favCountEl) favCountEl.textContent = String(validFavItems.length);
+  if (inlineFavCountEl) inlineFavCountEl.textContent = String(validFavItems.length);
+  if (seenCountEl) seenCountEl.textContent = String(validSeenItems.length);
+  if (badgeEl) {
+    badgeEl.textContent = `已收藏 ${validFavItems.length} 張 · 曾經遇見 ${seenSeedCount} / ${seedQuotes.length} 張`;
+  }
+
+  const group = document.getElementById('collection-filter-group');
+  if (group) {
+    group.querySelectorAll('[data-collection-view]').forEach(btn => {
+      const isActive = btn.dataset.collectionView === collectionView;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+
+  if (!gridEl) return;
+  gridEl.innerHTML = '';
+
+  const items = collectionView === 'seen' ? validSeenItems : validFavItems;
+  if (items.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'saved-quote-empty';
+    if (collectionView === 'favorites' && validSeenItems.length > 0) {
+      empty.innerHTML = `
+        <p>你還未收藏任何打氣卡！剛才曾經顯示過 <strong>${validSeenItems.length}</strong> 張卡，隨時可以去「曾經顯示」補收藏喔。</p>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-empty-to-seen">🕒 查看曾經顯示的卡片</button>
+      `;
+      empty.querySelector('#btn-empty-to-seen')?.addEventListener('click', () => {
+        setCollectionView('seen');
+      });
+    } else if (collectionView === 'seen') {
+      empty.innerHTML = `
+        <p>暫時未有抽卡紀錄，按一下上方扭蛋機抽出第一張專屬打氣卡吧！</p>
+        <button type="button" class="btn btn-accent btn-sm" id="btn-empty-draw-seen">✨ 抽第一張打氣卡</button>
+      `;
+      empty.querySelector('#btn-empty-draw-seen')?.addEventListener('click', () => {
+        drawEncouragementCard();
+        document.getElementById('gacha-card-display')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    } else {
+      empty.innerHTML = `
+        <p>收藏簿暫時空空的～抽出喜歡的老師打氣卡後，按「☆ 收藏這張卡」就能永遠留在這裡重溫！</p>
+        <button type="button" class="btn btn-accent btn-sm" id="btn-empty-draw-fav">✨ 立即抽一張打氣卡</button>
+      `;
+      empty.querySelector('#btn-empty-draw-fav')?.addEventListener('click', () => {
+        drawEncouragementCard();
+        document.getElementById('gacha-card-display')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+    gridEl.appendChild(empty);
+    return;
+  }
+
+  items.forEach(item => {
+    const isFav = col.favoriteIds.includes(item.id);
+    const card = document.createElement('article');
+    card.className = 'saved-quote-card';
+    card.innerHTML = `
+      <div class="saved-quote-media">
+        <img
+          class="saved-quote-img"
+          src="${escapeHtml(toImgSrc(item.illustration))}"
+          alt="${escapeHtml(item.illustrationAlt)}"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <div class="saved-quote-body">
+        <div class="saved-quote-meta">
+          <span class="badge badge-amber">${escapeHtml(item.tag)}</span>
+          <span class="saved-quote-author">${escapeHtml(item.author)}</span>
+        </div>
+        <p class="saved-quote-message">${escapeHtml(item.message)}</p>
+        <div class="saved-quote-actions">
+          <button
+            type="button"
+            class="btn btn-sm ${isFav ? 'btn-fav-active' : 'btn-outline'}"
+            data-action="toggle-fav"
+            aria-pressed="${isFav ? 'true' : 'false'}"
+          >${isFav ? '⭐ 已收藏' : '☆ 收藏'}</button>
+          <button
+            type="button"
+            class="btn btn-soft btn-sm"
+            data-action="replay"
+          >🎁 放回上方重溫</button>
+        </div>
+      </div>
+    `;
+
+    const imgEl = card.querySelector('.saved-quote-img');
+    if (imgEl) {
+      imgEl.onerror = () => {
+        if (imgEl.dataset.fallbackApplied === '1') return;
+        imgEl.dataset.fallbackApplied = '1';
+        imgEl.src = toImgSrc(DEFAULT_GACHA_ILLUSTRATION);
+      };
+    }
+
+    card.querySelector('[data-action="toggle-fav"]')?.addEventListener('click', () => {
+      toggleFavoriteQuote(item.id);
+    });
+    card.querySelector('[data-action="replay"]')?.addEventListener('click', () => {
+      displayQuoteInStage(item, { animate: true, confetti: false, recordSeen: false });
+      document.getElementById('gacha-card-display')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    gridEl.appendChild(card);
+  });
 }
 
 export function renderCustomQuotes() {
@@ -65,7 +390,7 @@ export function renderCustomQuotes() {
   const listEl = document.getElementById('custom-quotes-list');
   if (!listEl) return;
 
-  countEl.textContent = String(state.customQuotes.length);
+  if (countEl) countEl.textContent = String(state.customQuotes.length);
   listEl.innerHTML = '';
 
   if (state.customQuotes.length === 0) {
@@ -84,9 +409,18 @@ export function renderCustomQuotes() {
       <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="刪除打氣卡">✕</button>
     `;
     row.querySelector('.btn-danger-ghost').addEventListener('click', () => {
+      const removed = state.customQuotes[idx];
+      if (removed) {
+        const col = ensureCollection(state);
+        if (col.favoriteIds.includes(removed.id) || col.seenIds.includes(removed.id)) {
+          col.snapshots[removed.id] = makeQuoteSnapshot(removed);
+        }
+      }
       state.customQuotes.splice(idx, 1);
       saveState();
       renderCustomQuotes();
+      updateFavoriteButtonState();
+      renderQuoteCollection();
     });
     listEl.appendChild(row);
   });
@@ -213,12 +547,27 @@ export function setupRelaxZone() {
 
   document.getElementById('btn-draw-gacha')?.addEventListener('click', drawEncouragementCard);
 
+  document.getElementById('btn-favorite-gacha')?.addEventListener('click', () => {
+    if (!currentQuoteId) return;
+    toggleFavoriteQuote(currentQuoteId);
+  });
+
+  document.getElementById('btn-jump-collection')?.addEventListener('click', () => {
+    document.getElementById('saved-quotes-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('collection-filter-group')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-collection-view]');
+    if (!btn) return;
+    setCollectionView(btn.dataset.collectionView);
+  });
+
   const quoteForm = document.getElementById('add-quote-form');
   document.getElementById('btn-toggle-add-quote')?.addEventListener('click', () => {
-    quoteForm.classList.toggle('hidden');
+    quoteForm?.classList.toggle('hidden');
   });
   document.getElementById('btn-cancel-quote')?.addEventListener('click', () => {
-    quoteForm.classList.add('hidden');
+    quoteForm?.classList.add('hidden');
   });
 
   quoteForm?.addEventListener('submit', e => {
@@ -227,19 +576,24 @@ export function setupRelaxZone() {
     const author = document.getElementById('quote-author').value.trim();
     const tag = document.getElementById('quote-tag').value.trim() || '老師的話';
     const message = document.getElementById('quote-message').value.trim();
+    const illustration = normalizeIllustrationPath(document.getElementById('quote-illustration')?.value);
     if (!author || !message) return;
 
-    const newQuote = { id: `enc-custom-${Date.now()}`, author, tag, message };
+    const newQuote = {
+      id: `enc-custom-${Date.now()}`,
+      author,
+      tag,
+      message,
+      illustration,
+      illustrationAlt: ILLUSTRATION_ALT_MAP[illustration] || DEFAULT_GACHA_ALT
+    };
     state.customQuotes.unshift(newQuote);
     saveState();
     renderCustomQuotes();
     quoteForm.reset();
     quoteForm.classList.add('hidden');
 
-    document.getElementById('gacha-tag').textContent = newQuote.tag;
-    document.getElementById('gacha-author').textContent = `來自：${newQuote.author}`;
-    document.getElementById('gacha-message').textContent = newQuote.message;
-    triggerConfetti();
+    displayQuoteInStage(newQuote, { animate: true, confetti: true, recordSeen: true });
     showToast('💛 老師打氣卡已放入扭蛋機！');
   });
 
@@ -283,7 +637,13 @@ export const relaxTab = {
   id: 'relax',
   init: setupRelaxZone,
   render() {
+    if (!currentQuoteId || !resolveQuoteById(currentQuoteId)) {
+      resetStageToWelcome();
+    } else {
+      updateFavoriteButtonState();
+    }
     renderCustomQuotes();
+    renderQuoteCollection();
     renderRelaxTips();
     renderAchievements();
   },

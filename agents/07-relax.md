@@ -7,11 +7,12 @@
 - `js/tabs/relax.js`
 - `css/tabs/relax.css`
 - `data/encouragements.json`
+- `assets/encouragements/*`
 - `agents/07-relax.md`
 
 ## Owned DOM & State Keys
-- DOM：`#tab-relax`（`#gacha-card-display`、`#confetti-layer`、`#add-quote-form`、`#custom-quotes-list`、`#breath-circle`、`#relax-tips-list`、`#achievement-form`、`#achievements-wall`）
-- State Key：`getState().customQuotes`、`getState().achievements`
+- DOM：`#tab-relax`（`#gacha-card-display`、`#gacha-illustration`、`#confetti-layer`、`#btn-favorite-gacha`、`#btn-jump-collection`、`#add-quote-form`、`#quote-illustration`、`#custom-quotes-list`、`#saved-quotes-section`、`#collection-filter-group`、`#saved-quotes-grid`、`#breath-circle`、`#relax-tips-list`、`#achievement-form`、`#achievements-wall`）
+- State Key：`getState().customQuotes`、`getState().encouragementCollection`（`favoriteIds`、`seenIds`、`snapshots`）、`getState().achievements`
 - Seed Dataset：`getSeedData().encouragements`
 
 ## Allowed Core APIs
