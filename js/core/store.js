@@ -13,7 +13,8 @@ import {
 import { showToast } from './ui-primitives.js';
 
 export const STORAGE_KEY = 'road2secondary_state_v1';
-export const SCHOOLS_SEED_VERSION = 2;
+export const SCHOOLS_SEED_VERSION = 3;
+const SCHOOLS_SEED_V3_IDS = new Set(['sch-bps', 'sch-ccsc', 'sch-css', 'sch-lws', 'sch-cchk']);
 
 let seedData = null;
 let state = null;
@@ -162,7 +163,10 @@ export function mergeWithDefaults(parsed, defaults) {
     if (prevSeedVersion < SCHOOLS_SEED_VERSION && Array.isArray(defaults.schools)) {
       const existingIds = new Set(merged.schools.map(s => String(s?.id || '').trim()).filter(Boolean));
       const existingNames = new Set(merged.schools.map(s => String(s?.name || '').trim()).filter(Boolean));
-      defaults.schools.forEach(seedSch => {
+      const candidates = prevSeedVersion < 2
+        ? defaults.schools
+        : defaults.schools.filter(s => SCHOOLS_SEED_V3_IDS.has(String(s?.id || '').trim()));
+      candidates.forEach(seedSch => {
         const seedId = String(seedSch?.id || '').trim();
         const seedName = String(seedSch?.name || '').trim();
         if ((!seedId || !existingIds.has(seedId)) && (!seedName || !existingNames.has(seedName))) {
