@@ -1,0 +1,12 @@
+{
+  "adminEmail": "nch@stmatthew.edu.hk",
+  "formFallbackUrl": "https://forms.gle/WwpbN6cgs5Xq4mf86",
+  "formResponseUrl": "",
+  "formPrefillUrl": "",
+  "fields": {
+    "infoTopic": "",
+    "content": "",
+    "author": "",
+    "createdAt": ""
+  }
+}

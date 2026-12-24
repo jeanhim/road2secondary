@@ -33,7 +33,7 @@
 | `area-05-prep-news` | Tab 5：預備區（每日三更時事・AI・好書） | `js/tabs/prep.js`、`js/tabs/prep-news-service.js`、`js/tabs/prep-news-fallback.js`、`css/tabs/prep.css`、`data/prep.json`、`data/daily-news.json`、`data/news-archive/*`、`scripts/update-daily-news.mjs`、`.github/workflows/daily-news.yml`、`agents/05-prep-news.md` | `js/core/*`、`index.html` (`#tab-prep`, `#book-modal`, `#topic-modal`) |
 | `area-06-practice` | Tab 6：實戰練習中心 | `js/tabs/practice.js`、`css/tabs/practice.css`、`agents/06-practice.md` | `js/core/*`、`data/questions.json`、`index.html` (`#tab-practice`) |
 | `area-07-relax` | Tab 7：師生鼓勵與放鬆區 | `js/tabs/relax.js`、`css/tabs/relax.css`、`data/encouragements.json`、`assets/encouragements/*`、`agents/07-relax.md` | `js/core/*`、`index.html` (`#tab-relax`) |
-| `area-08-wishing-well` | Tab 8：許願池 | `js/tabs/wishing-well.js`、`css/tabs/wishing-well.css`、`agents/09-wishing-well.md` | `js/core/*`、`index.html` (`#tab-wishing-well`) |
+| `area-08-wishing-well` | Tab 8：許願池 | `js/tabs/wishing-well.js`、`css/tabs/wishing-well.css`、`data/wishing-well-config.json`、`agents/09-wishing-well.md` | `js/core/*`、`index.html` (`#tab-wishing-well`) |
 | `qa-verifier` | 整合回歸與視覺 QA | `agents/08-qa.md` 及執行環境暫存區（Artifact `scratch/`）之驗證腳本；**禁止修改產品程式碼** | 全部檔案 |
 
 ---

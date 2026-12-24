@@ -282,6 +282,9 @@ export function mergeWithDefaults(parsed, defaults) {
       const createdAt = typeof item.createdAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.createdAt)
         ? item.createdAt
         : getDateOffsetISO(0);
+      const submittedToAdminAt = typeof item.submittedToAdminAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.submittedToAdminAt)
+        ? item.submittedToAdminAt
+        : '';
       cleanWishes.push({
         id,
         category,
@@ -291,7 +294,8 @@ export function mergeWithDefaults(parsed, defaults) {
         content,
         amenCount,
         status,
-        createdAt
+        createdAt,
+        submittedToAdminAt
       });
     });
     merged.wishingWell = { wishes: cleanWishes };

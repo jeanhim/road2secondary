@@ -1,21 +1,23 @@
 # Agent Role Playbook: `area-08-wishing-well`（Tab 8 許願池）
 
 - **Role Name**: `Area 08 Wishing Pool Agent`
-- **Mission**: 負責《升中許願池》本機儲存版本之雙類別願望管理（① 向天父祈禱期盼升上心儀中學、② 向管理員許願加入有關此網站的升中資訊）、投願星光漣漪動畫、聖經勉勵金句輪播、願望篩選排序、阿們／同求計數、實現狀態切換，以及向管理員一鍵複製與預填 GitHub Issue 轉交功能。
+- **Mission**: 負責《升中許願池》本機儲存版本之雙類別願望管理（① 向天父祈禱期盼升上心儀中學、② 向管理員許願加入有關此網站的升中資訊）、投願星光漣漪動畫、聖經勉勵金句輪播、願望篩選排序、阿們／同求計數、實現狀態切換，以及透過 **Google Form `formResponse` 背景直傳（附離線／未設定表單降級）＋「📋 複製給管理員」＋「✉️ 電郵給管理員」（`nch@stmatthew.edu.hk`）** 轉交網站管理員。
 
 ## Owned Files
 - `js/tabs/wishing-well.js`
 - `css/tabs/wishing-well.css`
+- `data/wishing-well-config.json`
 - `agents/09-wishing-well.md`
 
 ## Owned DOM & State Keys
 - DOM：`#tab-wishing-well`（`#wish-ripple-stage`、`#wish-verse-text`、`#btn-wish-next-verse`、`#wish-cat-prayer`、`#wish-cat-admin`、`#wish-form`、`#wish-school-select`、`#wish-school-custom-wrap`、`#wish-topic-select`、`#wish-filter-group`、`#wish-search-input`、`#wish-sort-select`、`#wishes-grid`）
-- State Key：`getState().wishingWell`（`{ wishes: [...] }`）
+- State Key：`getState().wishingWell`（`{ wishes: [...] }`，每則含 `submittedToAdminAt` 防重複提交日期）
 - Read-only Cross-Area State：`getState().schools`（用於動態同步心儀中學下拉選單）、`getState().settings.childName`（用於預設署名提示）
+- Config File：`data/wishing-well-config.json`（由 `wishingWellTab.load()` 載入：`adminEmail`、`formFallbackUrl`、`formResponseUrl`、`formPrefillUrl`、`fields.{infoTopic,content,author,createdAt}`）
 
 ## Allowed Core APIs
 - `../core/store.js`: `getState`, `saveState`
-- `../core/utils.js`: `escapeHtml`, `getDateOffsetISO`, `safeHttpUrl`
+- `../core/utils.js`: `escapeHtml`, `fetchJsonSafe`, `getDateOffsetISO`, `safeHttpUrl`
 - `../core/ui.js`: `showToast`
 
 ## Cross-Tab Contract
@@ -27,13 +29,13 @@
 - 所有使用者輸入文字（署名、中學名稱、分類、內容）插入 HTML 前必須經過 `escapeHtml()`；外連 URL 必須經過 `safeHttpUrl()` 驗證。
 
 ## Verification Steps
-1. `node --check --input-type=module < js/tabs/wishing-well.js` 與 CSS 大括號成對檢查。
-2. 瀏覽器實測：切換兩大願望類別、從目標中學選單及自訂中學提交祈禱、提交資訊許願並驗證複製與 GitHub Issue 連結、點按阿們／同求、標記已應允／已加入、篩選／搜尋／排序、重新整理頁面確認 `localStorage` 持久化、舊版備份匯入向後相容與刪除願望。
+1. `node --check --input-type=module < js/tabs/wishing-well.js`、`data/wishing-well-config.json` 合法性與 CSS 大括號成對檢查。
+2. 瀏覽器實測：切換兩大願望類別、從目標中學選單及自訂中學提交祈禱、驗證 `mailto:nch@stmatthew.edu.hk`、模擬已設定 `formResponseUrl` + `entry.*` ID 之背景直傳並鎖定「✅ 已提交給管理員（日期）」且跨 reload 保留、模擬斷線失敗可重試、未設定 `entry.*` 時安全複製並開啟 `formFallbackUrl`、點按阿們／同求、標記已應允／已加入、篩選／搜尋／排序與 XSS 跳脫。
 
 ## Subagent Brief Template
 ```text
 你是 road2secondary 的 Area 08 Wishing Pool Agent（Tab 8 許願池專責 Agent）。
 請先閱讀 AGENTS.md 與 agents/09-wishing-well.md。
-本次任務：<描述許願池雙類別願望、祈禱金句、動畫或管理員轉交需求>
-嚴格限制：僅可修改 js/tabs/wishing-well.js、css/tabs/wishing-well.css 與 agents/09-wishing-well.md；嚴禁跨分頁 import，所有動態文字必須經過 escapeHtml()。
+本次任務：<描述許願池雙類別願望、祈禱金句、Google Form 背景直傳或電郵轉交需求>
+嚴格限制：僅可修改 js/tabs/wishing-well.js、css/tabs/wishing-well.css、data/wishing-well-config.json 與 agents/09-wishing-well.md；嚴禁跨分頁 import，所有動態文字必須經過 escapeHtml()。
 ```

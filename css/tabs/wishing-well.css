@@ -578,6 +578,21 @@ select.input.wish-sort-select {
   padding: 6px 12px;
 }
 
+.wish-submit-admin-btn.is-submitted,
+.wish-submit-admin-btn.is-submitted:disabled {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid rgba(22, 163, 127, 0.36);
+  cursor: default;
+  opacity: 1;
+  box-shadow: none;
+}
+
+.wish-submit-admin-btn:disabled:not(.is-submitted) {
+  cursor: wait;
+  opacity: 0.85;
+}
+
 .wish-card-footer {
   display: flex;
   align-items: center;
