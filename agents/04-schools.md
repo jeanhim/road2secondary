@@ -17,7 +17,10 @@
 ## Allowed Core APIs
 - `../core/store.js`: `getState`, `getSeedData`, `saveState`
 - `../core/utils.js`: `escapeHtml`
-- `../core/ui.js`: `openModal`, `closeModal`, `showToast`
+- `../core/ui.js`: `openModal`, `closeModal`, `showToast`, `switchTab`
+
+## Cross-Tab Contract
+- **跳轉「面試完回報真題」**：每張學校卡片及對比表格均透過 `switchTab('wishing-well', { category: 'admin_info', adminSubmode: 'interview_report', schoolName: sch.name })` 帶入該校名稱跳至 Tab 8。
 
 ## Forbidden Actions
 - 不得直接編輯 `index.html` 或 `js/core/*`；若 `data/schools.json` 更新預設學校名單，請同步評估是否提醒 Coordinator 更新 `js/core/fallback-data.js` 中的學校離線備援。

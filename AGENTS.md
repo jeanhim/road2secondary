@@ -69,10 +69,11 @@ export const exampleTab = {
 1. **跨區跳轉並帶參數**：例如 Tab 3 自介頁點擊「前往計時練習」時，呼叫：
    - `switchTab('practice', { timerSeconds: targetSec })`
    - 由 Tab 6 在 `onActivate(params)` 讀取 `params.timerSeconds` 並套用倒數秒數。
-2. **跨區資料同步事件**：例如 Tab 6「記錄一次練習成就」寫入 `achievements` 後，呼叫：
+2. **跨區資料同步事件**：例如 Tab 6「記錄一次練習成就」或 Tab 8「面試真題回報記進成就牆」寫入 `achievements` 後，呼叫：
    - `emit('achievements:changed')`
    - 由 Tab 7 在 `init()` 透過 `on('achievements:changed', renderAchievements)` 即時同步成就牆。
 3. **離頁自動清理**：Tab 7 實作 `onDeactivate()` 自動停止 4-7-8 呼吸計時器與恢復圓圈狀態，不再硬編碼於全域 `switchTab()`。
+4. **中學真題回報深連結**：Tab 4 點擊「📝 面試完回報真題」時呼叫 `switchTab('wishing-well', { category: 'admin_info', adminSubmode: 'interview_report', schoolName })`，由 Tab 8 在 `onActivate(params)` 自動切換子模式並預選該校。
 
 ---
 
@@ -90,8 +91,8 @@ export const exampleTab = {
 | `prep` (`readNewsIds`, `topicNotes`, `customTopics`, `books`) | `area-05-prep-news` | 每日時事已讀紀錄、話題筆記與好書卡 |
 | `customQuotes` | `area-07-relax` | 老師自訂打氣卡 |
 | `encouragementCollection` (`favoriteIds`, `seenIds`, `snapshots`) | `area-07-relax` | 打氣卡收藏簿、曾經顯示紀錄與自訂卡快照備援 |
-| `achievements` | `area-07-relax`（Tab 6 可透過 `emit('achievements:changed')` 寫入並通知重繪） | 進步成就牆紀錄 |
-| `wishingWell` (`wishes`) | `area-08-wishing-well` | 許願池雙類別願望（向天父祈禱升中／向管理員許願升中資訊）、代禱同求數與狀態 |
+| `achievements` | `area-07-relax`（Tab 6／Tab 8 可透過 `emit('achievements:changed')` 寫入並通知重繪） | 進步成就牆紀錄 |
+| `wishingWell` (`wishes`) | `area-08-wishing-well` | 許願池雙類別願望（向天父祈禱升中／向管理員許願升中資訊／面試完回報中學真題）、`interviewMeta`、代禱同求數、成就連動與提交狀態 |
 
 > **向後相容鐵則**：
 > - 不可隨意更動既有鍵名或 `STORAGE_KEY`（`'road2secondary_state_v1'`）。

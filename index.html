@@ -1439,7 +1439,7 @@
                 <span class="wish-cat-icon" aria-hidden="true">📮</span>
                 <span class="wish-cat-body">
                   <span class="wish-cat-title">向管理員許願</span>
-                  <span class="wish-cat-sub">期盼加入有關此網站的升中資訊與功能</span>
+                  <span class="wish-cat-sub">期盼加入升中資訊，或面試完回報某中學真題更新題庫</span>
                 </span>
               </button>
             </div>
@@ -1466,22 +1466,80 @@
                 </div>
               </div>
 
-              <!-- Category 2: Admin website info wish -->
+              <!-- Category 2: Admin website info wish / Post-interview question report -->
               <div id="wish-admin-fields" class="wish-cat-fields hidden">
-                <label class="field">
-                  <span class="field-label">希望加入哪類升中資訊？</span>
-                  <select id="wish-topic-select" class="input">
-                    <option value="新增目標中學資料">🏫 新增目標中學資料</option>
-                    <option value="補充面試題庫／答題示範">🎯 補充面試題庫／答題示範</option>
-                    <option value="想看的時事／AI／好書話題">📰 想看的時事／AI／好書話題</option>
-                    <option value="升中日程／派位流程須知">🗓️ 升中日程／派位流程須知</option>
-                    <option value="網站新功能許願">✨ 網站新功能許願</option>
-                    <option value="其他升中資訊">💡 其他升中資訊</option>
-                  </select>
-                </label>
-                <div class="wish-template-row">
-                  <span class="wish-template-label">許願範本（點擊帶入）：</span>
-                  <div id="wish-admin-templates" class="wish-template-chips"></div>
+                <div class="pill-group wish-admin-submode-bar" id="wish-admin-submode-bar" role="tablist" aria-label="向管理員通知類型">
+                  <button type="button" class="pill-btn active" role="tab" aria-selected="true" data-admin-submode="general">📮 一般升中資訊許願</button>
+                  <button type="button" class="pill-btn" role="tab" aria-selected="false" data-admin-submode="interview_report">📝 面試完回報某中學真題</button>
+                </div>
+
+                <div id="wish-admin-general-panel" class="wish-admin-subpanel">
+                  <label class="field">
+                    <span class="field-label">希望加入哪類升中資訊？</span>
+                    <select id="wish-topic-select" class="input">
+                      <option value="新增目標中學資料">🏫 新增目標中學資料</option>
+                      <option value="補充面試題庫／答題示範">🎯 補充面試題庫／答題示範</option>
+                      <option value="想看的時事／AI／好書話題">📰 想看的時事／AI／好書話題</option>
+                      <option value="升中日程／派位流程須知">🗓️ 升中日程／派位流程須知</option>
+                      <option value="網站新功能許願">✨ 網站新功能許願</option>
+                      <option value="其他升中資訊">💡 其他升中資訊</option>
+                    </select>
+                  </label>
+                  <div class="wish-template-row">
+                    <span class="wish-template-label">許願範本（點擊帶入）：</span>
+                    <div id="wish-admin-templates" class="wish-template-chips"></div>
+                  </div>
+                </div>
+
+                <div id="wish-admin-report-panel" class="wish-admin-subpanel wish-report-panel hidden">
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span class="field-label">完成面試的中學 *（已同步目標中學清單）</span>
+                      <select id="wish-report-school-select" class="input">
+                        <option value="">請選擇剛完成面試的中學…</option>
+                        <option value="__custom__">✍️ 自行輸入其他中學…</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span class="field-label">面試日期</span>
+                      <input type="date" id="wish-report-date" class="input">
+                    </label>
+                  </div>
+
+                  <label class="field hidden" id="wish-report-school-custom-wrap">
+                    <span class="field-label">輸入中學名稱 *</span>
+                    <input type="text" id="wish-report-school-custom" class="input" maxlength="60" placeholder="例如：某目標中學名稱">
+                  </label>
+
+                  <div class="field">
+                    <span class="field-label">面試形式（可複選）</span>
+                    <div class="checkbox-pill-grid wish-report-checks" id="wish-report-format-group">
+                      <label class="checkbox-inline"><input type="checkbox" value="個人面試" checked> <span>個人面試</span></label>
+                      <label class="checkbox-inline"><input type="checkbox" value="小組討論"> <span>小組討論</span></label>
+                      <label class="checkbox-inline"><input type="checkbox" value="英文／中文朗讀"> <span>英文／中文朗讀</span></label>
+                      <label class="checkbox-inline"><input type="checkbox" value="筆試"> <span>筆試</span></label>
+                      <label class="checkbox-inline"><input type="checkbox" value="家長面談"> <span>家長面談</span></label>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <span class="field-label">面試語言（可複選）</span>
+                    <div class="checkbox-pill-grid wish-report-checks" id="wish-report-lang-group">
+                      <label class="checkbox-inline"><input type="checkbox" value="廣東話" checked> <span>廣東話</span></label>
+                      <label class="checkbox-inline"><input type="checkbox" value="英語" checked> <span>英語</span></label>
+                      <label class="checkbox-inline"><input type="checkbox" value="普通話"> <span>普通話</span></label>
+                    </div>
+                  </div>
+
+                  <div class="wish-template-row">
+                    <span class="wish-template-label">真題格式範本（點擊帶入）：</span>
+                    <div id="wish-report-templates" class="wish-template-chips"></div>
+                  </div>
+
+                  <label class="field">
+                    <span class="field-label">給師弟妹的貼士或臨場感受（選填）</span>
+                    <textarea id="wish-report-tips" class="textarea" rows="2" maxlength="240" placeholder="例如：考官好親切，會追問課外活動細節；記得早 15 分鐘到達！"></textarea>
+                  </label>
                 </div>
               </div>
 
@@ -1492,10 +1550,10 @@
                 </label>
                 <label class="field">
                   <span class="field-label" id="wish-content-label">禱告內容 *</span>
-                  <textarea id="wish-content" class="textarea wish-textarea" rows="3" maxlength="300" placeholder="寫下你想向天父祈求的心意，例如希望面試平安順利、升上最適合的中學..." required></textarea>
+                  <textarea id="wish-content" class="textarea wish-textarea" rows="3" maxlength="600" placeholder="寫下你想向天父祈求的心意，例如希望面試平安順利、升上最適合的中學..." required></textarea>
                   <span class="wish-char-meta">
                     <span class="helper-text" id="wish-submit-hint">溫馨提示：每一份真誠的禱告都值得被記下與珍惜。</span>
-                    <span class="wish-char-count" id="wish-char-count">0 / 300</span>
+                    <span class="wish-char-count" id="wish-char-count">0 / 600</span>
                   </span>
                 </label>
               </div>
@@ -1521,6 +1579,7 @@
                 <button type="button" class="pill-btn active" role="tab" aria-selected="true" data-wish-filter="all">⛲ 全部願望</button>
                 <button type="button" class="pill-btn" role="tab" aria-selected="false" data-wish-filter="prayer_school">🙏 向天父祈禱</button>
                 <button type="button" class="pill-btn" role="tab" aria-selected="false" data-wish-filter="admin_info">📮 向管理員許願</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-wish-filter="interview_report">📝 面試真題回報</button>
                 <button type="button" class="pill-btn" role="tab" aria-selected="false" data-wish-filter="fulfilled">🎉 已實現／已加入</button>
               </div>
 
