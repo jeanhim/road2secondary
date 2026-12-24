@@ -2234,6 +2234,7 @@ export function renderSkillsTab() {
   } else {
     updateSpeechButtonUI();
   }
+  renderParentInterviewGuide();
   renderGroupBasics();
   renderGroupQuiz();
   renderGroupSampleTopics();
@@ -2241,6 +2242,117 @@ export function renderSkillsTab() {
   renderReadingPassages();
   renderPicturePrompts();
   syncSpeechRateGroups();
+}
+
+const PARENT_INTERVIEW_DATA = {
+  questions: [
+    {
+      badgeZh: '高頻 1・選校理念',
+      badgeEn: 'Top 1 · School Fit',
+      qZh: '為什麼選擇本校？貴家庭的教育理念如何與本校配合？',
+      qEn: 'Why did you choose our school, and how do your family values align with ours?',
+      focusZh: '校方最想確認家長是否認同校風、宗教背景與全人教育方向，而非只看排名。',
+      focusEn: 'Shows genuine understanding of school ethos rather than chasing rankings.'
+    },
+    {
+      badgeZh: '高頻 2・日常教養',
+      badgeEn: 'Top 2 · Parenting',
+      qZh: '平日放學後如何安排孩子的溫習、課外活動及休息時間？',
+      qEn: 'How do you balance homework, activities, and rest after school?',
+      focusZh: '展現有規劃、重作息平衡及培養自律的能力，避免過份「催谷」的印象。',
+      focusEn: 'Highlights healthy routines, balance, and encouraging independence.'
+    },
+    {
+      badgeZh: '高頻 3・情緒與挫折',
+      badgeEn: 'Top 3 · Resilience',
+      qZh: '當孩子考試失利、緊張或遇到同伴衝突時，您通常怎樣引導？',
+      qEn: 'How do you guide your child through setbacks, stress, or peer conflict?',
+      focusZh: '分享一個具體例子：「先接納情緒 → 一起分析原因 → 鼓勵再次嘗試」。',
+      focusEn: 'Use a real story: listen first, reflect calmly, and support trying again.'
+    },
+    {
+      badgeZh: '高頻 4・孩子強弱項',
+      badgeEn: 'Top 4 · Child Profile',
+      qZh: '請客觀形容孩子最值得欣賞的優點，以及升中後需要改善的地方。',
+      qEn: 'Describe one strength you admire and one area your child is still working on.',
+      focusZh: '坦誠而溫暖，切忌完美化；重點落在孩子正在進步中的習慣。',
+      focusEn: 'Be warm and honest — frame weaknesses as active growth areas.'
+    },
+    {
+      badgeZh: '高頻 5・家校合作',
+      badgeEn: 'Top 5 · Partnership',
+      qZh: '面對數碼產品／AI 使用及青少年成長挑戰，您希望如何與學校合作？',
+      qEn: 'How do you hope to partner with the school on screen time, AI, and teen growth?',
+      focusZh: '表達信任學校、樂於雙向溝通，並在家中訂立合理的數碼使用約定。',
+      focusEn: 'Demonstrates trust, open communication, and practical digital habits at home.'
+    }
+  ],
+  dos: [
+    {
+      zh: '讓孩子先嘗試用自己的說話表達，避免家長全程搶答或即時糾錯。',
+      en: 'Let your child speak first without interrupting or correcting mid-sentence.'
+    },
+    {
+      zh: '每次練習控制在 10–15 分鐘，以具體稱讚開頭（例如：「今日笑容好自然！」）。',
+      en: 'Keep sessions short (10–15 min) and open with specific praise.'
+    },
+    {
+      zh: '與孩子一起準備 2–3 個真實家庭生活故事，面試時自然真誠不撞稿。',
+      en: 'Gather 2–3 real family stories together so answers feel warm and authentic.'
+    },
+    {
+      zh: '家長面談時保持放鬆微笑，回答簡潔真誠（每題約 45–60 秒）。',
+      en: 'Stay warm, concise (~45–60s per answer), and genuine during parent chats.'
+    }
+  ],
+  donts: [
+    {
+      zh: '切忌把其他同學與孩子比較，或在面試當天早上不斷嘮叨「唔准講錯」。',
+      en: 'Avoid comparing your child to peers or stressing about mistakes on interview morning.'
+    },
+    {
+      zh: '切忌強迫背誦長篇標準稿——考官一追問細節便很容易露出緊張。',
+      en: 'Avoid rigid memorisation — follow-up questions quickly reveal scripted answers.'
+    },
+    {
+      zh: '避免過度誇大孩子成就，或只談學術分數而忽略品格與情緒支援。',
+      en: 'Avoid overstating achievements or focusing solely on grades over character.'
+    },
+    {
+      zh: '切忌同時批評舊小學或老師，正面感恩的態度最受中學欣賞。',
+      en: 'Never criticise your child’s current primary school or teachers.'
+    }
+  ]
+};
+
+function renderParentInterviewGuide() {
+  const grid = document.getElementById('parent-interview-grid');
+  const tipsEl = document.getElementById('parent-coaching-tips');
+  if (grid) {
+    grid.innerHTML = PARENT_INTERVIEW_DATA.questions.map(item => `
+      <article class="parent-qa-card">
+        <span class="badge badge-mint">${escapeHtml(tr(item.badgeZh, item.badgeEn))}</span>
+        <h3 class="parent-qa-title">${escapeHtml(tr(item.qZh, item.qEn))}</h3>
+        <p class="parent-qa-focus">💡 ${escapeHtml(tr(item.focusZh, item.focusEn))}</p>
+      </article>
+    `).join('');
+  }
+  if (tipsEl) {
+    tipsEl.innerHTML = `
+      <div class="parent-coach-box is-do">
+        <h3>${escapeHtml(tr('✓ 師生／家長陪練 Do’s', '✓ Coaching Do’s'))}</h3>
+        <ul>
+          ${PARENT_INTERVIEW_DATA.dos.map(d => `<li>${escapeHtml(tr(d.zh, d.en))}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="parent-coach-box is-dont">
+        <h3>${escapeHtml(tr('✕ 常見避雷 Don’ts', '✕ Coaching Don’ts'))}</h3>
+        <ul>
+          ${PARENT_INTERVIEW_DATA.donts.map(d => `<li>${escapeHtml(tr(d.zh, d.en))}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
 }
 
 export const skillsTab = {

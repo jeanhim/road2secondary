@@ -15,7 +15,7 @@ import { showToast } from './ui-primitives.js';
 import { initLocaleFromCache, normalizeLocale, setLocaleState, tr } from './i18n.js';
 
 export const STORAGE_KEY = 'road2secondary_state_v1';
-export const SCHOOLS_SEED_VERSION = 3;
+export const SCHOOLS_SEED_VERSION = 4;
 const SCHOOLS_SEED_V3_IDS = new Set(['sch-bps', 'sch-ccsc', 'sch-css', 'sch-lws', 'sch-cchk']);
 
 let seedData = null;
@@ -52,6 +52,7 @@ export function createDefaultState(loadedSeed) {
     },
     practicedQuestionIds: [],
     practicedReadingIds: [],
+    practiceRubrics: [],
     selfIntro: {
       zh1: DEFAULT_INTRO_TEMPLATES.zh1,
       zh2: DEFAULT_INTRO_TEMPLATES.zh2,
@@ -204,6 +205,34 @@ export function mergeWithDefaults(parsed, defaults) {
         }
       });
     }
+    // Backfill newly introduced hard admission fields without overwriting user edits
+    if (Array.isArray(defaults.schools)) {
+      const seedById = new Map();
+      const seedByName = new Map();
+      defaults.schools.forEach(s => {
+        if (s?.id) seedById.set(String(s.id).trim(), s);
+        if (s?.name) seedByName.set(String(s.name).trim(), s);
+      });
+      const validPriorities = new Set(['dp1', 'dp2', 'wishlist', '']);
+      merged.schools = merged.schools.map(s => {
+        if (!s || typeof s !== 'object') return s;
+        const seedMatch = seedById.get(String(s.id || '').trim()) || seedByName.get(String(s.name || '').trim());
+        const next = { ...s };
+        next.priority = validPriorities.has(next.priority) ? next.priority : '';
+        if (seedMatch) {
+          ['websiteUrl', 'transport', 'admissionWeights', 'tuitionNote'].forEach(key => {
+            if (typeof next[key] !== 'string' || !next[key].trim()) {
+              next[key] = typeof seedMatch[key] === 'string' ? seedMatch[key] : '';
+            }
+          });
+        } else {
+          ['websiteUrl', 'transport', 'admissionWeights', 'tuitionNote'].forEach(key => {
+            if (typeof next[key] !== 'string') next[key] = '';
+          });
+        }
+        return next;
+      });
+    }
     merged.schoolsSeedVersion = Math.max(prevSeedVersion, SCHOOLS_SEED_VERSION);
   } else {
     merged.schoolsSeedVersion = SCHOOLS_SEED_VERSION;
@@ -315,6 +344,34 @@ export function mergeWithDefaults(parsed, defaults) {
       });
     });
     merged.wishingWell = { wishes: cleanWishes };
+  }
+
+  if (Array.isArray(parsed.practiceRubrics)) {
+    const dims = ['posture', 'voice', 'structure', 'sincerity', 'timing'];
+    const validEvaluators = new Set(['self', 'teacher', 'parent']);
+    const clampStar = v => Math.max(1, Math.min(5, Math.round(Number(v) || 4)));
+    merged.practiceRubrics = parsed.practiceRubrics
+      .filter(r => r && typeof r === 'object' && !Array.isArray(r))
+      .slice(0, 50)
+      .map((r, idx) => {
+        const scores = {};
+        let total = 0;
+        dims.forEach(d => {
+          const val = clampStar(r.scores?.[d]);
+          scores[d] = val;
+          total += val;
+        });
+        return {
+          id: typeof r.id === 'string' && r.id.trim() ? r.id.trim() : `rub-${Date.now()}-${idx}`,
+          date: typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : getDateOffsetISO(0),
+          evaluator: validEvaluators.has(r.evaluator) ? r.evaluator : 'self',
+          context: typeof r.context === 'string' ? r.context.trim().slice(0, 80) : '',
+          scores,
+          total,
+          note: typeof r.note === 'string' ? r.note.trim().slice(0, 200) : '',
+          syncedToWall: Boolean(r.syncedToWall)
+        };
+      });
   }
 
   return merged;
