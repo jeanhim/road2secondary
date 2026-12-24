@@ -718,7 +718,15 @@ export const EN_DOM_TEXT = {
   '例如：每天進步一點點，微笑迎接新挑戰！': 'e.g. A little progress every day with a warm smile!',
   '選擇專屬重點色': 'Choose Your Theme Colour',
   '儲存護照設定': 'Save Passport',
-  '打開升中護照': 'Open S1 Passport'
+  '打開升中護照': 'Open S1 Passport',
+
+  // PWA & Dashboard Smart Context Folding
+  '安裝應用程式提示': 'Install app prompt',
+  '📲 安裝到主畫面': '📲 Install App',
+  '展開查看 ▾': 'Open ▾',
+  '收合 ▴': 'Hide ▴',
+  '已完成 0 / 6 階段': '0 / 6 Done',
+  '已完成 0 / 8 項': '0 / 8 Done'
 };
 
 export const EN_ENUMS = {

@@ -1368,6 +1368,58 @@
   }
 }
 
+/* ---------- Smart Context Folding (Milestones, Checklist, 7-Day Sprint) ---------- */
+.collapsible-card .card-header {
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.collapsible-card.is-collapsed .card-header {
+  margin-bottom: 0;
+}
+
+.collapsible-card .card-header > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.card-fold-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.card-fold-btn {
+  white-space: nowrap;
+}
+
+.card-fold-body {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.card-fold-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .collapsible-card .card-header {
+    align-items: flex-start;
+  }
+
+  .card-fold-head-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+
 
 
 

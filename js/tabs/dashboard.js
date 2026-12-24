@@ -919,8 +919,16 @@ export function renderCountdown() {
 export function renderMilestones() {
   const state = getState();
   const container = document.getElementById('milestones-list');
+  const badgeEl = document.getElementById('milestones-progress-badge');
   if (!container) return;
   container.innerHTML = '';
+
+  const totalMs = state.dashboard.milestones.length;
+  const doneMs = state.dashboard.milestones.filter(m => m.done).length;
+  if (badgeEl) {
+    badgeEl.textContent = tr(`已完成 ${doneMs} / ${totalMs} 階段`, `${doneMs} / ${totalMs} Done`);
+    badgeEl.className = `badge ${totalMs > 0 && doneMs === totalMs ? 'badge-mint' : 'badge-sky'}`;
+  }
 
   state.dashboard.milestones.forEach((ms, index) => {
     const item = document.createElement('div');
@@ -965,6 +973,7 @@ export function renderChecklist() {
   const state = getState();
   const listEl = document.getElementById('checklist-items');
   const textEl = document.getElementById('checklist-progress-text');
+  const headerBadgeEl = document.getElementById('checklist-header-badge');
   const pctEl = document.getElementById('checklist-progress-pct');
   const barEl = document.getElementById('checklist-progress-bar');
   if (!listEl) return;
@@ -975,6 +984,10 @@ export function renderChecklist() {
   const pct = total ? Math.round((done / total) * 100) : 0;
 
   textEl.textContent = tr(`已完成 ${done} / ${total} 項`, `Completed ${done} / ${total}`);
+  if (headerBadgeEl) {
+    headerBadgeEl.textContent = tr(`已完成 ${done} / ${total} 項`, `${done} / ${total} Done`);
+    headerBadgeEl.className = `badge ${total > 0 && done === total ? 'badge-mint' : 'badge-sky'}`;
+  }
   pctEl.textContent = `${pct}%`;
   barEl.style.width = `${pct}%`;
 
@@ -1088,6 +1101,8 @@ export function setupDashboard() {
     saveState();
     renderCountdown();
     renderSprintChecklist();
+    manualFoldOverrides.delete('sprint-checklist-card');
+    syncSprintAutoFold();
     editForm.classList.add('hidden');
     showToast(tr('📅 已更新倒數目標日期！', '📅 Target date updated!'));
   });
@@ -1458,10 +1473,56 @@ export function renderBelongingHub(celebrate = false) {
   }
 }
 
+const manualFoldOverrides = new Set();
+
+function setCardFold(cardId, expanded) {
+  const card = document.getElementById(cardId);
+  const btn = document.querySelector(`.card-fold-btn[data-fold-card="${cardId}"]`);
+  if (!card || !btn) return;
+  const bodyId = btn.dataset.foldTarget;
+  const body = bodyId ? document.getElementById(bodyId) : null;
+
+  card.classList.toggle('is-collapsed', !expanded);
+  if (body) body.classList.toggle('hidden', !expanded);
+  btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  btn.textContent = expanded ? tr('收合 ▴', 'Hide ▴') : tr('展開查看 ▾', 'Open ▾');
+}
+
+function syncFoldLabels() {
+  document.querySelectorAll('.card-fold-btn[data-fold-card]').forEach(btn => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.textContent = expanded ? tr('收合 ▴', 'Hide ▴') : tr('展開查看 ▾', 'Open ▾');
+  });
+}
+
+function syncSprintAutoFold() {
+  if (manualFoldOverrides.has('sprint-checklist-card')) return;
+  const state = getState();
+  const diffDays = getCountdownDiffDays(state?.dashboard?.targetDate);
+  const shouldExpand = diffDays !== null && diffDays >= 0 && diffDays <= 7;
+  setCardFold('sprint-checklist-card', shouldExpand);
+}
+
+function initDashboardFolds() {
+  document.querySelectorAll('.card-fold-btn[data-fold-card]').forEach(btn => {
+    if (btn.dataset.foldBound === '1') return;
+    btn.dataset.foldBound = '1';
+    btn.addEventListener('click', () => {
+      const cardId = btn.dataset.foldCard;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      manualFoldOverrides.add(cardId);
+      setCardFold(cardId, !expanded);
+    });
+  });
+}
+
 export const dashboardTab = {
   id: 'dashboard',
   load: loadDailyTeacherQA,
-  init: setupDashboard,
+  init() {
+    setupDashboard();
+    initDashboardFolds();
+  },
   render() {
     renderBelongingHub();
     renderCountdown();
@@ -1471,11 +1532,14 @@ export const dashboardTab = {
     renderMilestones();
     renderChecklist();
     renderSprintChecklist();
+    syncSprintAutoFold();
+    syncFoldLabels();
   },
   onActivate() {
     renderBelongingHub();
     renderReadinessDashboard();
     renderSprintChecklist();
+    syncSprintAutoFold();
   },
   onDeactivate() {
     stopDailyQaSpeech();

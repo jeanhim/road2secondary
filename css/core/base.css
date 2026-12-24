@@ -1316,4 +1316,47 @@ select.input optgroup {
   }
 }
 
+/* Slim PWA Install Prompt Banner */
+.pwa-install-banner {
+  margin: 10px 28px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--bg-mint-soft) 0%, #FFFFFF 100%);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--stm-blue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--stm-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.pwa-install-banner .pwa-install-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.pwa-install-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .pwa-install-banner {
+    margin: 10px 14px 0;
+    flex-wrap: wrap;
+  }
+
+  .pwa-install-actions {
+    margin-left: auto;
+  }
+}
+
+
 
