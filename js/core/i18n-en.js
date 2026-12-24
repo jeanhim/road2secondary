@@ -698,7 +698,27 @@ export const EN_DOM_TEXT = {
   '你的整體立場...': 'Your overall stance...',
   '小學生或社區可以怎樣做得更好？': 'How can students or the community do better?',
   '關閉示範視窗': 'Close demo modal',
-  '影片分段重點': 'Video step timestamps'
+  '影片分段重點': 'Video step timestamps',
+
+  // Student Belonging: Sidebar / Topbar / Passport Modal
+  '我的升中護照': 'My S1 Passport',
+  '🏅 查看我的升中護照': '🏅 Open My S1 Passport',
+  '🏅 我的升中護照': '🏅 My S1 Passport',
+  '探索小芽': 'Sprout Explorer',
+  '總累積天數': 'Total Days',
+  '目前連勝': 'Current Streak',
+  '本月保護券': 'Rest Shields',
+  '✏️ 編輯護照與主色': '✏️ Edit Passport & Theme',
+  '📅 最近 14 天努力足跡': '📅 Last 14 Days Footprint',
+  '🏅 我的 10 枚升中里程碑徽章': '🏅 My 10 Milestone Badges',
+  '你的專屬暱稱': 'Your Nickname',
+  '例如：樂樂 / Chloe': 'e.g. Lok Lok / Chloe',
+  '選擇陪伴你的公仔夥伴': 'Choose Your Mascot Buddy',
+  '個人座右銘（一句鼓勵自己的話）': 'Personal Motto (1 short encouraging line)',
+  '例如：每天進步一點點，微笑迎接新挑戰！': 'e.g. A little progress every day with a warm smile!',
+  '選擇專屬重點色': 'Choose Your Theme Colour',
+  '儲存護照設定': 'Save Passport',
+  '打開升中護照': 'Open S1 Passport'
 };
 
 export const EN_ENUMS = {

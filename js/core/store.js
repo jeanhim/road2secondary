@@ -105,6 +105,17 @@ export function createDefaultState(loadedSeed) {
         ...w,
         createdAt: getDateOffsetISO(0)
       }))
+    },
+    studentJourney: {
+      onboardingDone: false,
+      mascotId: 'pair',
+      motto: '每天進步一點點，用微笑迎接新挑戰！',
+      theme: 'classic-blue',
+      xp: 0,
+      checkIns: {},
+      shieldUsedDates: [],
+      unlockedBadges: [],
+      cardCollapsedDate: ''
     }
   };
 }
@@ -420,6 +431,81 @@ export function mergeWithDefaults(parsed, defaults) {
           syncedToWall: Boolean(r.syncedToWall)
         };
       });
+  }
+
+  const VALID_MASCOTS = new Set(['pair', 'boy-wave', 'girl-wave', 'girl-jump']);
+  const VALID_THEMES = new Set(['classic-blue', 'mint-forest', 'peach-sun', 'starry-lavender']);
+  const VALID_MOODS = new Set(['confident', 'calm', 'nervous', 'tired', 'sprint']);
+  const VALID_ACTIVITIES = new Set(['daily-qa', 'qbank', 'reading', 'news', 'gacha', 'breath', 'practice']);
+  const VALID_BADGES = new Set([
+    'first-checkin',
+    'streak-3',
+    'streak-7',
+    'mood-explorer',
+    'perfect-day',
+    'daily-qa-fan',
+    'qbank-scholar',
+    'reading-star',
+    'news-owl',
+    'brave-mock'
+  ]);
+  const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  if (parsed.studentJourney && typeof parsed.studentJourney === 'object') {
+    const sj = parsed.studentJourney;
+    merged.studentJourney.onboardingDone = Boolean(sj.onboardingDone);
+    if (typeof sj.mascotId === 'string' && VALID_MASCOTS.has(sj.mascotId)) {
+      merged.studentJourney.mascotId = sj.mascotId;
+    }
+    if (typeof sj.motto === 'string' && sj.motto.trim()) {
+      merged.studentJourney.motto = sj.motto.trim().slice(0, 60);
+    }
+    if (typeof sj.theme === 'string' && VALID_THEMES.has(sj.theme)) {
+      merged.studentJourney.theme = sj.theme;
+    }
+    if (Number.isFinite(Number(sj.xp)) && Number(sj.xp) >= 0) {
+      merged.studentJourney.xp = Math.floor(Number(sj.xp));
+    }
+    if (sj.checkIns && typeof sj.checkIns === 'object' && !Array.isArray(sj.checkIns)) {
+      const cleanCheckIns = {};
+      const dateKeys = Object.keys(sj.checkIns)
+        .filter(d => ISO_DATE_RE.test(d))
+        .sort()
+        .slice(-120);
+      dateKeys.forEach(dateKey => {
+        const raw = sj.checkIns[dateKey];
+        if (!raw || typeof raw !== 'object') return;
+        const mood = typeof raw.mood === 'string' && VALID_MOODS.has(raw.mood) ? raw.mood : '';
+        const activities = Array.isArray(raw.activities)
+          ? [...new Set(raw.activities.filter(a => typeof a === 'string' && VALID_ACTIVITIES.has(a)))]
+          : [];
+        cleanCheckIns[dateKey] = {
+          mood,
+          activities,
+          xpMoodAwarded: Boolean(raw.xpMoodAwarded),
+          xpPracticeAwarded: Boolean(raw.xpPracticeAwarded),
+          xpBalanceAwarded: Boolean(raw.xpBalanceAwarded),
+          bonusClaimed: Boolean(raw.bonusClaimed)
+        };
+      });
+      merged.studentJourney.checkIns = cleanCheckIns;
+    }
+    if (Array.isArray(sj.shieldUsedDates)) {
+      merged.studentJourney.shieldUsedDates = [
+        ...new Set(sj.shieldUsedDates.filter(d => typeof d === 'string' && ISO_DATE_RE.test(d)))
+      ].sort().slice(-120);
+    }
+    if (Array.isArray(sj.unlockedBadges)) {
+      merged.studentJourney.unlockedBadges = [
+        ...new Set(sj.unlockedBadges.filter(id => typeof id === 'string' && VALID_BADGES.has(id)))
+      ];
+    }
+    if (typeof sj.cardCollapsedDate === 'string' && ISO_DATE_RE.test(sj.cardCollapsedDate)) {
+      merged.studentJourney.cardCollapsedDate = sj.cardCollapsedDate;
+    }
+  } else if (merged.settings.childName.trim()) {
+    // Returning users who already filled their name skip the first-time onboarding card
+    merged.studentJourney.onboardingDone = true;
   }
 
   return merged;

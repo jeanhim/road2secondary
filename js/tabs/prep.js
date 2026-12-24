@@ -6,6 +6,7 @@ import { getState, getSeedData, saveState } from '../core/store.js';
 import { escapeHtml, safeHttpUrl } from '../core/utils.js';
 import { openModal, closeModal, showToast } from '../core/ui.js';
 import { tr, tText, tEnum, isEnglish } from '../core/i18n.js';
+import { recordDailyActivity } from '../core/passport.js';
 import {
   DAILY_UPDATE_SLOTS,
   makeClientEditionId,
@@ -68,10 +69,12 @@ function toggleNewsReadStatus(newsId) {
   const idx = state.prep.readNewsIds.indexOf(newsId);
   if (idx >= 0) {
     state.prep.readNewsIds.splice(idx, 1);
+    saveState();
   } else {
     state.prep.readNewsIds.push(newsId);
+    saveState();
+    recordDailyActivity('news');
   }
-  saveState();
   renderDailyNewsSection();
 }
 

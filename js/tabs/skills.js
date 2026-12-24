@@ -6,6 +6,7 @@ import { getState, getSeedData, saveState } from '../core/store.js';
 import { openModal, closeModal, showToast, switchTab } from '../core/ui.js';
 import { escapeHtml, fetchJsonSafe } from '../core/utils.js';
 import { tr, tText, tEnum, isEnglish } from '../core/i18n.js';
+import { recordDailyActivity } from '../core/passport.js';
 
 const ETIQUETTE_DEMOS = [
   {
@@ -732,10 +733,12 @@ export function renderQuestionBank() {
       const idx = state.practicedQuestionIds.indexOf(q.id);
       if (idx >= 0) {
         state.practicedQuestionIds.splice(idx, 1);
+        saveState();
       } else {
         state.practicedQuestionIds.push(q.id);
+        saveState();
+        recordDailyActivity('qbank');
       }
-      saveState();
       renderQuestionBank();
     });
 
@@ -1936,9 +1939,14 @@ function renderReadingPassages() {
     card.querySelector('.btn-toggle-reading-practiced')?.addEventListener('click', () => {
       const list = getPracticedReadingIds();
       const idx = list.indexOf(item.id);
-      if (idx >= 0) list.splice(idx, 1);
-      else list.push(item.id);
-      saveState();
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        saveState();
+      } else {
+        list.push(item.id);
+        saveState();
+        recordDailyActivity('reading');
+      }
       renderReadingPassages();
     });
 
@@ -2082,9 +2090,14 @@ function renderPicturePrompts() {
     card.querySelector('.btn-toggle-pic-practiced')?.addEventListener('click', () => {
       const list = getPracticedReadingIds();
       const idx = list.indexOf(item.id);
-      if (idx >= 0) list.splice(idx, 1);
-      else list.push(item.id);
-      saveState();
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        saveState();
+      } else {
+        list.push(item.id);
+        saveState();
+        recordDailyActivity('reading');
+      }
       renderPicturePrompts();
     });
 

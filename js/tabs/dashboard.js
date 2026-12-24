@@ -5,8 +5,24 @@
 import { getState, saveState } from '../core/store.js';
 import { escapeHtml, fetchJsonSafe, getHKDateISO, shiftDateISO } from '../core/utils.js';
 import { showToast, switchTab } from '../core/ui.js';
-import { emit } from '../core/events.js';
+import { emit, on } from '../core/events.js';
 import { tr, tText, tEnum, isEnglish } from '../core/i18n.js';
+import {
+  MASCOTS,
+  THEMES,
+  MOODS,
+  ensureJourneyState,
+  getMascotById,
+  getMoodById,
+  getRankInfo,
+  getDailyMissions,
+  computeStreakMetrics,
+  applyTheme,
+  checkInMood,
+  recordDailyActivity,
+  savePassportProfile,
+  openPassportModal
+} from '../core/passport.js';
 
 const FALLBACK_DAILY_TEACHER_QA = [
   {
@@ -519,6 +535,9 @@ export function renderDailyTeacherQA() {
     pruneDailyQaRecords(curDailyQa, curToday);
     saveState();
     renderDailyTeacherQA();
+    if (existingIdx < 0) {
+      recordDailyActivity('daily-qa');
+    }
 
     if (justCompletedFirst) {
       showToast(tr('🎉 今日一提已完成，可以把成果貼上成就牆啦！', '🎉 Daily Q&A done! Log it to your Win Wall!'));
@@ -1165,6 +1184,278 @@ export function setupDashboard() {
     renderChecklist();
     showToast(tr('已重設出發前清單勾選狀態', 'Checklist reset.'));
   });
+
+  on('passport:changed', payload => {
+    renderBelongingHub(Boolean(payload?.bonusJustEarned));
+  });
+}
+
+function getHKGreetingWord(name) {
+  let hkHour = 12;
+  try {
+    hkHour = Number(
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', hour12: false }).format(new Date())
+    );
+  } catch {
+    hkHour = new Date().getHours();
+  }
+  const safeName = name ? `${name}` : tr('同學', 'Explorer');
+  if (hkHour < 12) return tr(`早安，${safeName}！`, `Good morning, ${safeName}!`);
+  if (hkHour < 18) return tr(`午安，${safeName}！`, `Good afternoon, ${safeName}!`);
+  return tr(`晚安，${safeName}！`, `Good evening, ${safeName}!`);
+}
+
+function spawnBelongingStars(container) {
+  const layer = container.querySelector('#belonging-confetti-layer');
+  if (!layer) return;
+  layer.innerHTML = '';
+  const glyphs = ['✨', '⭐', '🌟', '🎉', '💫'];
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement('span');
+    el.className = 'belonging-star-piece';
+    el.textContent = glyphs[i % glyphs.length];
+    el.style.left = `${12 + Math.random() * 76}%`;
+    el.style.top = `${20 + Math.random() * 35}%`;
+    el.style.setProperty('--bx', `${Math.round((Math.random() - 0.5) * 140)}px`);
+    el.style.setProperty('--by', `${Math.round(-40 - Math.random() * 90)}px`);
+    el.style.animationDelay = `${(i * 0.03).toFixed(2)}s`;
+    layer.appendChild(el);
+  }
+  setTimeout(() => { layer.innerHTML = ''; }, 1400);
+}
+
+export function renderBelongingHub(celebrate = false) {
+  const container = document.getElementById('belonging-hub-card');
+  const state = getState();
+  if (!container || !state) return;
+
+  const sj = ensureJourneyState(state);
+  const todayHK = getHKDateISO();
+
+  // State A: Embedded, non-blocking 3-step onboarding card
+  if (!sj.onboardingDone) {
+    container.className = 'card belonging-hub-card is-onboarding';
+    const currentMascot = sj.mascotId || 'pair';
+    const currentTheme = sj.theme || 'classic-blue';
+    container.innerHTML = `
+      <div class="onboarding-head">
+        <span class="badge badge-sky">${escapeHtml(tr('✨ 30 秒個人化歡迎', '✨ 30-Sec Welcome Setup'))}</span>
+        <h2 class="section-title">${escapeHtml(tr('👋 歡迎來到你的升中基地！建立專屬升中護照', '👋 Welcome! Build Your Personal S1 Passport'))}</h2>
+        <p class="section-desc">${escapeHtml(tr('選一個名字、陪伴你的小公仔和喜歡的顏色，每天打開都更有歸屬感！（之後隨時可在「我的護照」修改）', 'Pick a nickname, a mascot buddy, and your favourite theme colour — editable anytime in My Passport!'))}</p>
+      </div>
+      <form id="onboarding-passport-form" class="onboarding-form">
+        <div class="form-grid-2">
+          <label class="field">
+            <span class="field-label">${escapeHtml(tr('① 你的專屬暱稱（選填）', '① Your Nickname (optional)'))}</span>
+            <input type="text" id="onb-nickname" class="input" maxlength="20" value="${escapeHtml(state.settings?.childName || '')}" placeholder="${escapeHtml(tr('例如：樂樂 / Chloe', 'e.g. Lok Lok / Chloe'))}">
+          </label>
+          <label class="field">
+            <span class="field-label">${escapeHtml(tr('③ 一句鼓勵自己的座右銘（選填）', '③ Personal Motto (optional)'))}</span>
+            <input type="text" id="onb-motto" class="input" maxlength="60" value="${escapeHtml(sj.motto || '')}" placeholder="${escapeHtml(tr('例如：每天進步一點點，微笑迎接新挑戰！', 'e.g. A little progress every day with a warm smile!'))}">
+          </label>
+        </div>
+        <div class="onboarding-pick-row">
+          <div class="onboarding-pick-group">
+            <span class="field-label">${escapeHtml(tr('② 選擇陪伴你的公仔夥伴', '② Choose Your Mascot Buddy'))}</span>
+            <div class="mascot-picker-grid" id="onb-mascot-picker">
+              ${MASCOTS.map(m => `
+                <button type="button" class="mascot-pick-btn${currentMascot === m.id ? ' active' : ''}" data-mascot-id="${m.id}" aria-pressed="${currentMascot === m.id}">
+                  <img src="${m.src}" alt="${escapeHtml(tr(m.labelZh, m.labelEn))}">
+                  <span>${escapeHtml(tr(m.labelZh, m.labelEn))}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="onboarding-pick-group">
+            <span class="field-label">${escapeHtml(tr('選擇專屬重點色', 'Choose Your Theme Colour'))}</span>
+            <div class="theme-swatch-row" id="onb-theme-picker">
+              ${THEMES.map(t => `
+                <button type="button" class="theme-pick-btn${currentTheme === t.id ? ' active' : ''}" data-theme-id="${t.id}" aria-pressed="${currentTheme === t.id}">
+                  <span class="theme-swatch" style="background:${t.swatch};" aria-hidden="true"></span>
+                  <span>${escapeHtml(tr(t.labelZh, t.labelEn))}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="form-actions onboarding-actions">
+          <button type="submit" class="btn btn-primary">${escapeHtml(tr('✨ 開啟我的升中基地', '✨ Enter My S1 Base'))}</button>
+          <button type="button" class="btn btn-ghost" id="btn-skip-onboarding">${escapeHtml(tr('先逛逛，稍後設定', 'Skip for Now'))}</button>
+        </div>
+      </form>
+    `;
+
+    container.querySelectorAll('#onb-mascot-picker .mascot-pick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        container.querySelectorAll('#onb-mascot-picker .mascot-pick-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+
+    container.querySelectorAll('#onb-theme-picker .theme-pick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        container.querySelectorAll('#onb-theme-picker .theme-pick-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applyTheme(btn.dataset.themeId);
+      });
+    });
+
+    container.querySelector('#btn-skip-onboarding')?.addEventListener('click', () => {
+      applyTheme(sj.theme);
+      savePassportProfile({ onboardingDone: true });
+      showToast(tr('隨時可從左側「我的升中護照」自訂暱稱、公仔與主題色！', 'You can customise your passport anytime from the sidebar!'));
+    });
+
+    container.querySelector('#onboarding-passport-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const childName = container.querySelector('#onb-nickname')?.value || '';
+      const motto = container.querySelector('#onb-motto')?.value || '';
+      const mascotId = container.querySelector('#onb-mascot-picker .mascot-pick-btn.active')?.dataset.mascotId || 'pair';
+      const theme = container.querySelector('#onb-theme-picker .theme-pick-btn.active')?.dataset.themeId || 'classic-blue';
+      savePassportProfile({ childName, mascotId, motto, theme, onboardingDone: true });
+      showToast(tr('🎉 專屬升中護照建立完成！選個今日心情開始吧。', '🎉 Passport ready! Pick today’s mood to begin.'));
+    });
+    return;
+  }
+
+  // State B: Daily Check-In + 5 Moods + 3 Smart Micro-Missions
+  const mascot = getMascotById(sj.mascotId);
+  const rank = getRankInfo(sj.xp);
+  const streak = computeStreakMetrics(state, todayHK);
+  const missions = getDailyMissions(state, todayHK);
+  const doneCount = missions.filter(m => m.done).length;
+  const allDone = doneCount === missions.length;
+  const todayEntry = sj.checkIns[todayHK] || {};
+  const activeMood = todayEntry.mood ? getMoodById(todayEntry.mood) : null;
+  const childName = (state.settings?.childName || '').trim();
+  const isCollapsed = allDone && sj.cardCollapsedDate === todayHK;
+
+  if (isCollapsed) {
+    container.className = 'card belonging-hub-card is-collapsed';
+    container.innerHTML = `
+      <div class="belonging-collapsed-bar">
+        <div class="belonging-collapsed-left">
+          <img class="daily-mascot-mini" src="${mascot.src}" alt="${escapeHtml(tr(mascot.labelZh, mascot.labelEn))}">
+          <span class="badge badge-mint">${escapeHtml(tr('🎉 今日 3 / 3 全達成', '🎉 Today 3 / 3 Done'))}</span>
+          <span class="belonging-collapsed-meta">${escapeHtml(getHKGreetingWord(childName))} · ${rank.icon} Lv.${rank.level} · 🔥 ${streak.currentStreak}${escapeHtml(tr('天', 'd'))}</span>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-expand-belonging">${escapeHtml(tr('展開今日任務', 'Expand'))}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-belonging-open-passport">${escapeHtml(tr('🏅 我的護照', '🏅 Passport'))}</button>
+        </div>
+      </div>
+    `;
+    container.querySelector('#btn-expand-belonging')?.addEventListener('click', () => {
+      sj.cardCollapsedDate = '';
+      saveState();
+      renderBelongingHub();
+    });
+    container.querySelector('#btn-belonging-open-passport')?.addEventListener('click', () => openPassportModal(false));
+    return;
+  }
+
+  container.className = `card belonging-hub-card${allDone ? ' is-all-done' : ''}`;
+  container.innerHTML = `
+    <div id="belonging-confetti-layer" class="belonging-confetti-layer" aria-hidden="true"></div>
+    <div class="daily-belonging-header">
+      <div class="daily-belonging-identity">
+        <img class="daily-mascot-avatar" src="${mascot.src}" alt="${escapeHtml(tr(mascot.labelZh, mascot.labelEn))}">
+        <div class="daily-belonging-copy">
+          <div class="daily-belonging-greeting-row">
+            <h2 class="daily-belonging-title">${escapeHtml(getHKGreetingWord(childName))}</h2>
+            <span class="badge badge-sky">${rank.icon} Lv.${rank.level} ${escapeHtml(tr(rank.titleZh, rank.titleEn))}</span>
+          </div>
+          <p class="daily-belonging-motto">「${escapeHtml(tText(sj.motto || ''))}」</p>
+          <div class="daily-belonging-pills">
+            <span class="belonging-stat-pill">🔥 ${escapeHtml(tr(`連勝 ${streak.currentStreak} 天`, `${streak.currentStreak}d Streak`))}</span>
+            <span class="belonging-stat-pill">📅 ${escapeHtml(tr(`累積 ${streak.totalDays} 天`, `${streak.totalDays}d Total`))}</span>
+            <span class="belonging-stat-pill">🛡️ ${escapeHtml(tr(`本月保護券 ${streak.shieldsRemaining}/2`, `Shields ${streak.shieldsRemaining}/2`))}</span>
+            <span class="belonging-stat-pill is-xp">✨ ${rank.xp} XP</span>
+          </div>
+        </div>
+      </div>
+      <div class="daily-belonging-actions">
+        <button type="button" class="btn btn-soft btn-sm" id="btn-belonging-open-passport">${escapeHtml(tr('🏅 我的護照', '🏅 My Passport'))}</button>
+        ${allDone ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-collapse-belonging">${escapeHtml(tr('收合為精巧條', 'Collapse'))}</button>` : ''}
+      </div>
+    </div>
+
+    <div class="daily-mood-section">
+      <div class="daily-section-label">${escapeHtml(tr('① 今日心情溫度計（點選即完成簽到 +10 XP）', '① Today’s Mood Check-In (Tap to check in +10 XP)'))}</div>
+      <div class="daily-mood-row" role="group" aria-label="${escapeHtml(tr('選擇今日心情', 'Select today mood'))}">
+        ${MOODS.map(m => {
+          const active = activeMood?.id === m.id;
+          return `
+            <button type="button" class="mood-pill${active ? ' active' : ''}" data-mood="${m.id}" aria-pressed="${active ? 'true' : 'false'}">
+              <span class="mood-emoji" aria-hidden="true">${m.emoji}</span>
+              <span>${escapeHtml(tr(m.labelZh, m.labelEn))}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      ${activeMood ? `<div id="daily-mood-reply" class="daily-mood-reply" aria-live="polite">💬 ${escapeHtml(tr(activeMood.replyZh, activeMood.replyEn))}</div>` : ''}
+    </div>
+
+    <div class="daily-missions-section">
+      <div class="daily-missions-head">
+        <span class="daily-section-label">${escapeHtml(tr('② 今日 3 分鐘微任務（自動偵測各分頁進度）', '② Today’s 3-Minute Micro-Missions (Auto-detected)'))}</span>
+        <span class="badge ${allDone ? 'badge-mint' : 'badge-amber'}">${escapeHtml(tr(`今日 ${doneCount} / 3 完成`, `${doneCount} / 3 Done`))}</span>
+      </div>
+      <div class="daily-missions-grid">
+        ${missions.map((m, idx) => `
+          <div class="daily-mission-card${m.done ? ' is-done' : ''}" data-mission-id="${m.id}">
+            <div class="daily-mission-top">
+              <span class="daily-mission-check" aria-hidden="true">${m.done ? '✓' : idx + 1}</span>
+              <span class="daily-mission-title">${m.icon} ${escapeHtml(tr(m.titleZh, m.titleEn))}</span>
+              <span class="daily-mission-xp">+${m.xp} XP</span>
+            </div>
+            <p class="daily-mission-desc">${escapeHtml(tr(m.descZh, m.descEn))}</p>
+            ${!m.done && (m.targetTab || m.targetScroll) ? `
+              <button type="button" class="btn btn-outline btn-sm daily-mission-cta" data-mission-tab="${m.targetTab || ''}" data-mission-scroll="${m.targetScroll || ''}">
+                ${escapeHtml(tr('前往完成 →', 'Go →'))}
+              </button>
+            ` : (m.done ? `<span class="daily-mission-done-tag">${escapeHtml(tr('✓ 已完成', '✓ Done'))}</span>` : '')}
+          </div>
+        `).join('')}
+      </div>
+      ${allDone ? `<div class="daily-all-done-banner">🎊 ${escapeHtml(tr('太棒了！今日 3 件微任務全數達成，已額外獲得 +20 勇氣星點！可以安心去休息或自由探索。', 'All 3 daily missions complete! You earned a +20 XP bonus!'))}</div>` : ''}
+    </div>
+  `;
+
+  container.querySelector('#btn-belonging-open-passport')?.addEventListener('click', () => openPassportModal(false));
+  container.querySelector('#btn-collapse-belonging')?.addEventListener('click', () => {
+    sj.cardCollapsedDate = todayHK;
+    saveState();
+    renderBelongingHub();
+  });
+
+  container.querySelectorAll('.mood-pill[data-mood]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      checkInMood(btn.dataset.mood);
+    });
+  });
+
+  container.querySelectorAll('.daily-mission-cta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const scrollId = btn.dataset.missionScroll;
+      const tab = btn.dataset.missionTab;
+      if (scrollId && document.getElementById(scrollId)) {
+        document.getElementById(scrollId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (tab) {
+        switchTab(tab);
+      }
+    });
+  });
+
+  if (celebrate && allDone) {
+    spawnBelongingStars(container);
+  }
 }
 
 export const dashboardTab = {
@@ -1172,6 +1463,7 @@ export const dashboardTab = {
   load: loadDailyTeacherQA,
   init: setupDashboard,
   render() {
+    renderBelongingHub();
     renderCountdown();
     renderTeacherNote();
     renderDailyTeacherQA();
@@ -1181,6 +1473,7 @@ export const dashboardTab = {
     renderSprintChecklist();
   },
   onActivate() {
+    renderBelongingHub();
     renderReadinessDashboard();
     renderSprintChecklist();
   },
