@@ -414,7 +414,9 @@ export const practiceTab = {
       const fq = params.focusQuestion;
       const lang = fq.lang === 'en' ? 'en' : 'zh';
       applyQuestionToFlipCard(lang, fq);
-      if (params.timerSeconds === 300) {
+      if (typeof params.practiceToast === 'string' && params.practiceToast.trim()) {
+        showToast(tText(params.practiceToast.trim()));
+      } else if (params.timerSeconds === 300) {
         showToast(tr('🎯 已載入小組討論題目與 5 分鐘模擬計時，準備好就開始！', '🎯 Loaded group prompt with 5-minute timer — ready when you are!'));
       } else {
         showToast(lang === 'en'

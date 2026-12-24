@@ -51,6 +51,7 @@ export function createDefaultState(loadedSeed) {
       }
     },
     practicedQuestionIds: [],
+    practicedReadingIds: [],
     selfIntro: {
       zh1: DEFAULT_INTRO_TEMPLATES.zh1,
       zh2: DEFAULT_INTRO_TEMPLATES.zh2,
@@ -155,6 +156,16 @@ export function mergeWithDefaults(parsed, defaults) {
 
   if (Array.isArray(parsed.practicedQuestionIds)) {
     merged.practicedQuestionIds = parsed.practicedQuestionIds;
+  }
+
+  if (Array.isArray(parsed.practicedReadingIds)) {
+    merged.practicedReadingIds = [
+      ...new Set(
+        parsed.practicedReadingIds
+          .filter(id => typeof id === 'string' && id.trim())
+          .map(id => id.trim())
+      )
+    ];
   }
 
   if (parsed.selfIntro && typeof parsed.selfIntro === 'object') {
