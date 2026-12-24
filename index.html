@@ -73,10 +73,20 @@
       </nav>
 
       <div class="sidebar-summary-card">
-        <div class="sidebar-summary-header">
-          <div class="summary-title">今日學習足跡</div>
-          <img class="sidebar-mascot-img" src="./assets/mascots/mascot-boy-wave.png" alt="" aria-hidden="true">
+        <div class="sidebar-passport-top">
+          <img class="sidebar-mascot-img" id="sidebar-mascot-img" src="./assets/mascots/mascot-pair.png" alt="雙人好拍檔">
+          <div class="sidebar-passport-info">
+            <div class="sidebar-passport-name" id="sidebar-passport-name">小六冒險家</div>
+            <div class="sidebar-passport-rank" id="sidebar-passport-rank">🌱 Lv.1 探索小芽</div>
+          </div>
         </div>
+        <div class="sidebar-xp-wrap">
+          <div class="sidebar-xp-track">
+            <div class="sidebar-xp-fill" id="sidebar-xp-fill" style="width: 0%;"></div>
+          </div>
+          <span class="sidebar-xp-label" id="sidebar-xp-label">0 / 60 XP</span>
+        </div>
+        <div class="summary-title sr-only">今日學習足跡</div>
         <div class="summary-stats">
           <div class="summary-stat">
             <span class="stat-num" id="sidebar-practiced-count">0</span>
@@ -91,6 +101,7 @@
             <span class="stat-lbl">進步成就</span>
           </div>
         </div>
+        <button type="button" class="btn btn-soft btn-sm sidebar-passport-btn" id="btn-open-passport-sidebar">🏅 查看我的升中護照</button>
       </div>
     </aside>
 
@@ -107,6 +118,9 @@
             <button type="button" class="lang-btn" data-locale="zh-Hans" aria-pressed="false">簡</button>
             <button type="button" class="lang-btn" data-locale="en" aria-pressed="false">ENG</button>
           </div>
+          <button type="button" class="topbar-passport-btn" id="btn-open-passport-topbar" title="打開升中護照" aria-label="打開升中護照">
+            <span id="topbar-passport-label">🌱 Lv.1</span>
+          </button>
           <button type="button" class="countdown-pill" id="topbar-countdown-pill" title="點擊查看日程與倒數">
             <span>📅</span>
             <span id="topbar-countdown-text">距離面試 30 天</span>
@@ -143,6 +157,7 @@
       <main class="content-area">
         <!-- ================= TAB 1: DASHBOARD & TIMELINE ================= -->
         <section id="tab-dashboard" class="tab-panel active" role="tabpanel" aria-label="總覽與日程">
+          <div class="card belonging-hub-card" id="belonging-hub-card"></div>
           <div class="dashboard-hero card">
             <div class="hero-main">
               <div class="hero-copy">
@@ -1570,6 +1585,84 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ================= STUDENT PASSPORT MODAL ================= -->
+  <div id="passport-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="passport-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="passport-modal-title" class="modal-title">🏅 我的升中護照</h2>
+        <button type="button" class="btn-icon-close" data-close-modal="passport-modal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="passport-hero">
+          <img id="passport-hero-mascot" class="passport-hero-mascot" src="./assets/mascots/mascot-pair.png" alt="雙人好拍檔">
+          <div class="passport-hero-copy">
+            <div class="passport-hero-name-row">
+              <span id="passport-hero-name" class="passport-hero-name">小六冒險家</span>
+              <span id="passport-hero-rank" class="badge badge-sky">🌱 Lv.1 探索小芽</span>
+            </div>
+            <p id="passport-hero-motto" class="passport-hero-motto">「每天進步一點點，用微笑迎接新挑戰！」</p>
+            <div class="passport-hero-xp-track">
+              <div id="passport-hero-xp-fill" class="passport-hero-xp-fill" style="width: 0%;"></div>
+            </div>
+            <div id="passport-hero-xp-text" class="passport-hero-xp-text">0 / 60 XP</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-passport-edit">✏️ 編輯護照與主色</button>
+        </div>
+
+        <form id="passport-edit-form" class="inline-edit-panel passport-edit-panel hidden">
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">你的專屬暱稱</span>
+              <input type="text" id="passport-edit-name" class="input" maxlength="20" placeholder="例如：樂樂 / Chloe">
+            </label>
+            <label class="field">
+              <span class="field-label">個人座右銘（一句鼓勵自己的話）</span>
+              <input type="text" id="passport-edit-motto" class="input" maxlength="60" placeholder="例如：每天進步一點點，微笑迎接新挑戰！">
+            </label>
+          </div>
+          <div class="field">
+            <span class="field-label">選擇陪伴你的公仔夥伴</span>
+            <div id="passport-edit-mascots" class="mascot-picker-grid"></div>
+          </div>
+          <div class="field">
+            <span class="field-label">選擇專屬重點色</span>
+            <div id="passport-edit-themes" class="theme-swatch-row"></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">儲存護照設定</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-passport-edit">取消</button>
+          </div>
+        </form>
+
+        <div class="passport-stats-row">
+          <div class="passport-stat-box">
+            <span id="passport-stat-total" class="passport-stat-val">0 天</span>
+            <span class="passport-stat-lbl">總累積天數</span>
+          </div>
+          <div class="passport-stat-box">
+            <span id="passport-stat-streak" class="passport-stat-val">0 天</span>
+            <span class="passport-stat-lbl">目前連勝</span>
+          </div>
+          <div class="passport-stat-box">
+            <span id="passport-stat-shields" class="passport-stat-val">2 / 2 張</span>
+            <span class="passport-stat-lbl">本月保護券</span>
+          </div>
+        </div>
+
+        <div class="passport-section-head">
+          <h3 class="passport-section-title">📅 最近 14 天努力足跡</h3>
+        </div>
+        <div id="passport-calendar-grid" class="passport-calendar-grid"></div>
+
+        <div class="passport-section-head">
+          <h3 class="passport-section-title">🏅 我的 10 枚升中里程碑徽章</h3>
+          <span id="passport-badges-count" class="badge badge-mint">0 / 10</span>
+        </div>
+        <div id="passport-badges-grid" class="passport-badges-grid"></div>
+      </div>
     </div>
   </div>
 

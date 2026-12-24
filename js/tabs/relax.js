@@ -8,6 +8,7 @@ import { escapeHtml, getDateOffsetISO } from '../core/utils.js';
 import { showToast } from '../core/ui.js';
 import { on } from '../core/events.js';
 import { tr, tText, tEnum } from '../core/i18n.js';
+import { recordDailyActivity } from '../core/passport.js';
 
 const DEFAULT_GACHA_ILLUSTRATION = 'assets/encouragements/gacha-cover.webp';
 const DEFAULT_GACHA_ALT = '能量扭蛋機等待抽出老師打氣卡';
@@ -231,6 +232,7 @@ export function drawEncouragementCard() {
   const pool = quotes.length > 1 ? quotes.filter(q => q.id !== currentQuoteId) : quotes;
   const picked = pool[Math.floor(Math.random() * pool.length)];
   displayQuoteInStage(picked, { animate: true, confetti: true, recordSeen: true });
+  recordDailyActivity('gacha');
 }
 
 export function toggleFavoriteQuote(quoteId) {
@@ -513,6 +515,7 @@ function runBreathCycle() {
       `已完成 ${breathCycles} 個循環`,
       `${breathCycles} cycle(s) completed`
     );
+    recordDailyActivity('breath');
     runBreathCycle();
   }, 19000));
 }

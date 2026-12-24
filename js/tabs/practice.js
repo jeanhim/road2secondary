@@ -7,6 +7,7 @@ import { escapeHtml, formatSecondsMMSS, getDateOffsetISO } from '../core/utils.j
 import { showToast } from '../core/ui.js';
 import { emit } from '../core/events.js';
 import { tr, tText, tEnum } from '../core/i18n.js';
+import { recordDailyActivity } from '../core/passport.js';
 
 let lastRandomZhId = null;
 let lastRandomEnId = null;
@@ -824,6 +825,7 @@ export function setupPracticeCenter() {
     });
     saveState();
     emit('achievements:changed');
+    recordDailyActivity('practice');
     showToast(tr('🌟 已把這次練習貼到「成就牆」啦！', '🌟 Practice logged to your Win Wall!'));
   });
 
@@ -852,6 +854,7 @@ export function setupPracticeCenter() {
     if (state.practiceRubrics.length > 50) state.practiceRubrics.length = 50;
     latestSavedRubric = record;
     saveState();
+    recordDailyActivity('practice');
 
     const noteEl = document.getElementById('rubric-note');
     if (noteEl) noteEl.value = '';

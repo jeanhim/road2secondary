@@ -6,6 +6,7 @@ import { loadInitialCoreData, getState } from './core/store.js';
 import { registerTabs, renderAllViews, setupGlobalEvents } from './core/ui.js';
 import { setupPinAndSettings, showPinOverlay } from './core/pin-settings.js';
 import { setupBackupFooter } from './core/backup.js';
+import { setupPassport } from './core/passport.js';
 import { initLocaleFromCache, applyDomI18n } from './core/i18n.js';
 
 import { dashboardTab } from './tabs/dashboard.js';
@@ -38,6 +39,7 @@ async function bootstrap() {
 
   setupGlobalEvents();
   setupPinAndSettings();
+  setupPassport();
   TAB_MODULES.forEach(tab => tab.init?.());
   setupBackupFooter();
   renderAllViews();

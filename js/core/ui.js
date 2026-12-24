@@ -63,6 +63,7 @@ export function renderAllViews() {
   applyDomI18n();
   updateGreetingHeader();
   updateSidebarSummary();
+  emit('views:rendered');
   tabRegistry.forEach(tab => {
     tab.render?.();
   });
