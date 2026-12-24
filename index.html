@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>升中面試師生協作平台 | road2secondary</title>
   <meta name="description" content="專為香港小六學生與老師設計的升中面試師生協作平台，集結中英文題庫、目標中學對比、自我介紹計時計算、模擬面試計時錄音與師生鼓勵放鬆區。">
+  <meta name="theme-color" content="#1D3B8B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="road2secondary">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="og:title" content="升中面試師生協作平台 | road2secondary">
+  <meta property="og:description" content="陪伴小六每一步，集結中英題庫 108+、朗讀看圖、8 分鐘模擬計時、目標中學對比、一鍵列印小抄與每日打卡護照，支援離線查閱。">
+  <meta property="og:image" content="/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="升中面試師生協作平台 | road2secondary">
+  <meta name="twitter:description" content="香港小六升中面試師生協作平台，支援手機主畫面安裝與場外離線查閱。">
+  <meta name="twitter:image" content="/assets/og-cover.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23EEF6FF'/%3E%3Cpath d='M10 10 H38 V24 C38 33.5 31.2 39.2 24 41.8 C16.8 39.2 10 33.5 10 24 Z' fill='%23D92638' stroke='%231D3B8B' stroke-width='2.2'/%3E%3Cpath d='M10 10 H38 V19 H10 Z' fill='%231D3B8B'/%3E%3Crect x='21.5' y='21.5' width='5' height='15.5' rx='0.8' fill='%23FFFFFF'/%3E%3Crect x='16.5' y='26' width='15' height='4.6' rx='0.8' fill='%23FFFFFF'/%3E%3Cpath d='M8.5 36.5 Q24 41.5 39.5 36.5 L38 40.5 Q24 45 10 40.5 Z' fill='%23FFFFFF' stroke='%231D3B8B' stroke-width='1.4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +171,15 @@
         <button type="button" class="btn-icon-close" id="btn-dismiss-offline" aria-label="關閉提示">✕</button>
       </div>
 
+      <!-- PWA Install Prompt Banner -->
+      <div id="pwa-install-banner" class="pwa-install-banner hidden" role="region" aria-label="安裝應用程式提示">
+        <span id="pwa-install-text" class="pwa-install-text">📲 加到手機主畫面，像 App 一樣點開即用，面試場外離線也能查閱小抄！</span>
+        <div class="pwa-install-actions">
+          <button type="button" class="btn btn-primary btn-sm hidden" id="btn-pwa-install">📲 安裝到主畫面</button>
+          <button type="button" class="btn-icon-close" id="btn-dismiss-pwa" aria-label="關閉提示">✕</button>
+        </div>
+      </div>
+
       <main class="content-area">
         <!-- ================= TAB 1: DASHBOARD & TIMELINE ================= -->
         <section id="tab-dashboard" class="tab-panel active" role="tabpanel" aria-label="總覽與日程">
@@ -288,86 +314,109 @@
 
           <div class="grid-2-uneven">
             <!-- Key Milestones -->
-            <div class="card">
+            <div class="card collapsible-card is-collapsed" id="milestones-card">
               <div class="card-header">
                 <div>
                   <h2 class="section-title">🗓️ 升中關鍵時間軸</h2>
                   <p class="section-desc">可隨時編輯日期及標記已完成階段（涵蓋直資及資助中學）</p>
                 </div>
-                <button type="button" class="btn btn-soft btn-sm" id="btn-add-milestone">+ 新增里程碑</button>
+                <div class="card-fold-head-actions">
+                  <span class="badge badge-sky" id="milestones-progress-badge">已完成 0 / 6 階段</span>
+                  <button type="button" class="btn btn-soft btn-sm card-fold-btn" data-fold-card="milestones-card" data-fold-target="milestones-body" aria-expanded="false" aria-controls="milestones-body">展開查看 ▾</button>
+                </div>
               </div>
 
-              <form id="milestone-add-form" class="inline-edit-panel hidden">
-                <div class="form-grid-2">
-                  <label class="field">
-                    <span class="field-label">階段名稱</span>
-                    <input type="text" id="ms-title" class="input" placeholder="例如：高主教書院面試" required>
-                  </label>
-                  <label class="field">
-                    <span class="field-label">預計／確實日期</span>
-                    <input type="text" id="ms-date" class="input" placeholder="例如：2027年1月下旬" required>
-                  </label>
+              <div id="milestones-body" class="card-fold-body hidden">
+                <div class="card-fold-toolbar">
+                  <button type="button" class="btn btn-soft btn-sm" id="btn-add-milestone">+ 新增里程碑</button>
                 </div>
-                <label class="field">
-                  <span class="field-label">備忘提示</span>
-                  <input type="text" id="ms-desc" class="input" placeholder="例如：帶齊成績表副本及身份證">
-                </label>
-                <div class="form-actions">
-                  <button type="submit" class="btn btn-primary btn-sm">加入時間軸</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-new-milestone">取消</button>
-                </div>
-              </form>
 
-              <div id="milestones-list" class="timeline-list"></div>
+                <form id="milestone-add-form" class="inline-edit-panel hidden">
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span class="field-label">階段名稱</span>
+                      <input type="text" id="ms-title" class="input" placeholder="例如：高主教書院面試" required>
+                    </label>
+                    <label class="field">
+                      <span class="field-label">預計／確實日期</span>
+                      <input type="text" id="ms-date" class="input" placeholder="例如：2027年1月下旬" required>
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span class="field-label">備忘提示</span>
+                    <input type="text" id="ms-desc" class="input" placeholder="例如：帶齊成績表副本及身份證">
+                  </label>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-sm">加入時間軸</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-new-milestone">取消</button>
+                  </div>
+                </form>
+
+                <div id="milestones-list" class="timeline-list"></div>
+              </div>
             </div>
 
             <!-- Interview Day Checklist -->
-            <div class="card">
+            <div class="card collapsible-card is-collapsed" id="checklist-card">
               <div class="card-header">
                 <div>
                   <h2 class="section-title">🎒 面試當日出發前清單</h2>
                   <p class="section-desc">出門前逐項核對，安心不漏帶任何物件</p>
                 </div>
-                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-checklist">重設勾選</button>
-              </div>
-
-              <div class="progress-wrap">
-                <div class="progress-label-row">
-                  <span id="checklist-progress-text">已完成 0 / 7 項</span>
-                  <span id="checklist-progress-pct">0%</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" id="checklist-progress-bar" style="width: 0%;"></div>
+                <div class="card-fold-head-actions">
+                  <span class="badge badge-mint" id="checklist-header-badge">已完成 0 / 8 項</span>
+                  <button type="button" class="btn btn-soft btn-sm card-fold-btn" data-fold-card="checklist-card" data-fold-target="checklist-body" aria-expanded="false" aria-controls="checklist-body">展開查看 ▾</button>
                 </div>
               </div>
 
-              <ul id="checklist-items" class="checklist-list"></ul>
+              <div id="checklist-body" class="card-fold-body hidden">
+                <div class="card-fold-toolbar">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-checklist">重設勾選</button>
+                </div>
 
-              <form id="checklist-add-form" class="input-action-row">
-                <input type="text" id="input-new-checklist" class="input" placeholder="新增自訂攜帶物品（如：樂器／作品集）" maxlength="50">
-                <button type="submit" class="btn btn-soft">新增</button>
-              </form>
+                <div class="progress-wrap">
+                  <div class="progress-label-row">
+                    <span id="checklist-progress-text">已完成 0 / 7 項</span>
+                    <span id="checklist-progress-pct">0%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="checklist-progress-bar" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <ul id="checklist-items" class="checklist-list"></ul>
+
+                <form id="checklist-add-form" class="input-action-row">
+                  <input type="text" id="input-new-checklist" class="input" placeholder="新增自訂攜帶物品（如：樂器／作品集）" maxlength="50">
+                  <button type="submit" class="btn btn-soft">新增</button>
+                </form>
+              </div>
             </div>
           </div>
 
           <!-- 7-Day Pre-Interview Sprint Checklist -->
-          <div class="card" id="sprint-checklist-card">
+          <div class="card collapsible-card is-collapsed" id="sprint-checklist-card">
             <div class="card-header">
               <div>
                 <h2 class="section-title">🔥 面試前 7 天衝刺清單（T-7 至 T-0）</h2>
                 <p class="section-desc">越接近面試日越要放鬆有節奏，每日完成 1 件微任務就已經很足夠！</p>
               </div>
-              <div class="form-actions">
+              <div class="card-fold-head-actions">
                 <span class="badge badge-amber" id="sprint-progress-badge">已完成 0 / 8 項</span>
+                <button type="button" class="btn btn-soft btn-sm card-fold-btn" data-fold-card="sprint-checklist-card" data-fold-target="sprint-body" aria-expanded="false" aria-controls="sprint-body">展開查看 ▾</button>
+              </div>
+            </div>
+            <div id="sprint-body" class="card-fold-body hidden">
+              <div class="card-fold-toolbar">
                 <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sprint">重設衝刺</button>
               </div>
-            </div>
-            <div class="progress-wrap">
-              <div class="progress-track">
-                <div class="progress-fill" id="sprint-progress-bar" style="width: 0%;"></div>
+              <div class="progress-wrap">
+                <div class="progress-track">
+                  <div class="progress-fill" id="sprint-progress-bar" style="width: 0%;"></div>
+                </div>
               </div>
+              <div id="sprint-checklist-items" class="sprint-list"></div>
             </div>
-            <div id="sprint-checklist-items" class="sprint-list"></div>
           </div>
         </section>
 

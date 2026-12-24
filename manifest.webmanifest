@@ -1,0 +1,27 @@
+{
+  "name": "升中面試師生協作平台 | road2secondary",
+  "short_name": "road2secondary",
+  "description": "香港小六升中面試師生協作平台：中英題庫、朗讀看圖、模擬計時、目標中學對比、個人備忘小抄與每日打卡護照。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F2F8FF",
+  "theme_color": "#1D3B8B",
+  "lang": "zh-Hant-HK",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
