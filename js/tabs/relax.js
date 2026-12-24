@@ -38,6 +38,7 @@ const ILLUSTRATION_ALT_MAP = {
   'assets/encouragements/enc-20.webp': '小六男生站上溫暖聚光燈舞台，身旁環繞書本、音符、調色盤、足球與助人愛心',
   'assets/encouragements/enc-21.webp': '小六女生專注微笑望向眼前發光的金色題目卡，背後小灰雲漸漸飄散',
   'assets/encouragements/enc-22.webp': '小六女生抬頭挺胸踏上閃耀星光的金色步道與舞台，迎接屬於自己的高光時刻',
+  'assets/encouragements/enc-23.webp': '背著書包的小六男生站在陽光山坡遠眺中學大道，手捧散發金色星光的成長寶箱',
   'assets/encouragements/enc-24.webp': '親切的校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球'
 };
 
