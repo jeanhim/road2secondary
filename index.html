@@ -289,6 +289,7 @@
                 <button type="button" class="pill-btn" role="tab" aria-selected="false" data-skills-subtab="etiquette">✨ ② 儀態禮儀影音</button>
                 <button type="button" class="pill-btn" role="tab" aria-selected="false" data-skills-subtab="group">🤝 ③ 小組討論攻略</button>
                 <button type="button" class="pill-btn" role="tab" aria-selected="false" data-skills-subtab="qbank">📚 ④ 分類面試題庫</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-skills-subtab="reading-picture">📖 ⑤ 朗讀與看圖</button>
               </div>
             </div>
           </div>
@@ -302,7 +303,8 @@
                   <p class="section-desc">每所中學的面試模式及語言各有不同，掌握 5 大常見考核範疇，準備更有方向！</p>
                 </div>
                 <div class="form-actions">
-                  <button type="button" class="btn btn-soft btn-sm" data-skills-goto="group">🤝 前往小組討論攻略</button>
+                  <button type="button" class="btn btn-soft btn-sm" data-skills-goto="group">🤝 小組討論攻略</button>
+                  <button type="button" class="btn btn-soft btn-sm" data-skills-goto="reading-picture">📖 朗讀與看圖說話</button>
                   <button type="button" class="btn btn-primary btn-sm" data-skills-goto="qbank">📚 直接刷題庫</button>
                 </div>
               </div>
@@ -328,6 +330,29 @@
                 <button type="button" class="btn btn-outline btn-sm" data-skills-goto="qbank">去題庫練習 →</button>
               </div>
               <div id="personal-qa-domains" class="domains-grid"></div>
+            </div>
+
+            <div class="card" id="rescue-phrases-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="section-title">🆘 臨場救場萬用句庫（中英對照＋語音示範）</h2>
+                  <p class="section-desc">遇上聽不清楚、一時忘詞或超深題目千萬別愣住！記熟以下 5 大情境的禮貌救場句，隨時穩住陣腳</p>
+                </div>
+                <span class="badge badge-sky">防 Dead Air 必備</span>
+              </div>
+              <div id="rescue-phrases-grid" class="rescue-grid"></div>
+            </div>
+
+            <div class="card" id="ask-interviewer-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="section-title">🙋 面試尾聲：向考官提問的加分好問題（附避雷提醒）</h2>
+                  <p class="section-desc">當考官問「你有沒有問題想問我們？」時，一個真誠又做足功課的提問能留下極佳收尾印象！</p>
+                </div>
+                <span class="badge badge-amber">尾聲加分關鍵</span>
+              </div>
+              <div id="ask-interviewer-grid" class="ask-grid"></div>
+              <div id="ask-interviewer-avoid" class="ask-avoid-box"></div>
             </div>
           </div>
 
@@ -422,7 +447,10 @@
                   <h2 class="section-title">📚 分類面試題庫</h2>
                   <p class="section-desc">先自己構思答案，再按「顯示建議答案與答題思路」參考範例，並點擊「🔊 朗讀」以適中語速跟讀練習！</p>
                 </div>
-                <span class="badge badge-mint" id="qbank-stats">顯示 82 / 82 題</span>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-soft btn-sm" id="btn-qbank-jump-rescue">🆘 臨場救場句庫</button>
+                  <span class="badge badge-mint" id="qbank-stats">顯示 108 / 108 題</span>
+                </div>
               </div>
 
               <div id="qbank-school-note" class="qbank-school-note hidden" role="note"></div>
@@ -449,6 +477,8 @@
                     <button type="button" class="pill-btn" data-cat="處境解難">處境解難</button>
                     <button type="button" class="pill-btn" data-cat="時事創意">時事創意</button>
                     <button type="button" class="pill-btn" data-cat="小組討論">小組討論</button>
+                    <button type="button" class="pill-btn" data-cat="數理常識">數理常識</button>
+                    <button type="button" class="pill-btn" data-cat="品德價值觀">品德價值觀</button>
                   </div>
                 </div>
 
@@ -462,7 +492,7 @@
                 </div>
 
                 <div class="filter-search-row">
-                  <input type="search" id="input-q-search" class="input" placeholder="搜尋題目或答案關鍵字（例如：優點、AI、買四送一、手機、hobby、pet）...">
+                  <input type="search" id="input-q-search" class="input" placeholder="搜尋題目或答案關鍵字（例如：優點、AI、買三送一、誠信、hobby、pet）...">
                   <label class="checkbox-inline">
                     <input type="checkbox" id="chk-unpracticed-only">
                     <span>只看未練習題目</span>
@@ -471,6 +501,71 @@
               </div>
 
               <div id="questions-list" class="questions-grid"></div>
+            </div>
+          </div>
+
+          <!-- Subpanel 5: Reading Aloud & Picture Description -->
+          <div id="skills-panel-reading-picture" class="skills-subpanel hidden" role="tabpanel" aria-label="朗讀與看圖說話">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="section-title">📖 中英文朗讀短文與理解追問（Reading Aloud）</h2>
+                  <p class="section-desc">港島英中及官津面試常見考核！可切換停頓標記（/ 短停、// 句停）、跟隨語音領讀，再展開理解追問與一鍵計時練習</p>
+                </div>
+                <span class="badge badge-mint" id="reading-stats">共 8 篇 · 已練習 0 篇</span>
+              </div>
+
+              <div class="filter-toolbar reading-toolbar">
+                <div class="filter-row">
+                  <span class="filter-label">語言：</span>
+                  <div class="pill-group" id="reading-lang-filter" role="group" aria-label="朗讀短文語言篩選">
+                    <button type="button" class="pill-btn active" data-reading-lang="all">全部短文 (8)</button>
+                    <button type="button" class="pill-btn" data-reading-lang="en">English (5)</button>
+                    <button type="button" class="pill-btn" data-reading-lang="zh">中文／廣東話 (3)</button>
+                  </div>
+                </div>
+
+                <div class="filter-row">
+                  <span class="filter-label">領讀語速：</span>
+                  <div class="pill-group" id="reading-rate-group" role="group" aria-label="朗讀短文語速">
+                    <button type="button" class="pill-btn" data-rate="0.78">🐢 較慢 (0.78x)</button>
+                    <button type="button" class="pill-btn active" data-rate="0.9">🎙️ 適中 (0.9x)</button>
+                    <button type="button" class="pill-btn" data-rate="1.0">⚡ 自然 (1.0x)</button>
+                  </div>
+                </div>
+
+                <div class="reading-toggle-row">
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="chk-reading-pause-marks" checked>
+                    <span>顯示停頓標記（<span class="pause-mark-sample">/</span> 短停　<span class="pause-mark-sample is-long">//</span> 句停）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="reading-passages-grid" class="reading-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="section-title">🖼️ 看圖說故事實戰練習（Picture Description）</h2>
+                  <p class="section-desc">記住四步觀察結構：<strong>「背景 Setting → 人物動作 Action → 感受情緒 Feeling → 延伸反思 Reflection」</strong>，說滿 1 分鐘自然又豐富！</p>
+                </div>
+                <span class="badge badge-sky" id="picture-stats">共 6 幅 · 已練習 0 幅</span>
+              </div>
+
+              <div class="filter-toolbar reading-toolbar">
+                <div class="filter-row">
+                  <span class="filter-label">語言：</span>
+                  <div class="pill-group" id="picture-lang-filter" role="group" aria-label="看圖說話語言篩選">
+                    <button type="button" class="pill-btn active" data-picture-lang="all">全部圖畫 (6)</button>
+                    <button type="button" class="pill-btn" data-picture-lang="en">English (3)</button>
+                    <button type="button" class="pill-btn" data-picture-lang="zh">中文／廣東話 (3)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="picture-prompts-grid" class="picture-grid"></div>
             </div>
           </div>
         </section>

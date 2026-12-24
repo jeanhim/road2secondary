@@ -4,7 +4,7 @@
 
 import { getState, getSeedData, saveState } from '../core/store.js';
 import { openModal, closeModal, showToast, switchTab } from '../core/ui.js';
-import { escapeHtml } from '../core/utils.js';
+import { escapeHtml, fetchJsonSafe } from '../core/utils.js';
 
 const ETIQUETTE_DEMOS = [
   {
@@ -515,7 +515,7 @@ function sanitizeTextForSpeech(text, lang) {
 }
 
 function syncSpeakButtonsUI() {
-  document.querySelectorAll('#questions-list .btn-speak-inline').forEach(btn => {
+  document.querySelectorAll('#tab-skills .btn-speak-inline').forEach(btn => {
     const key = btn.dataset.speakKey;
     const isSpeaking = Boolean(activeSpeakKey && key === activeSpeakKey);
     const defaultLabel = btn.dataset.defaultLabel || '🔊 朗讀';
@@ -602,7 +602,8 @@ export function renderQuestionBank() {
     return true;
   });
 
-  statsEl.textContent = `顯示 ${filtered.length} / ${allQuestions.length} 題 · 已練習 ${state.practicedQuestionIds.length} 題`;
+  const qPracticedCount = allQuestions.filter(q => state.practicedQuestionIds.includes(q.id)).length;
+  statsEl.textContent = `顯示 ${filtered.length} / ${allQuestions.length} 題 · 已練習 ${qPracticedCount} 題`;
   listEl.innerHTML = '';
 
   if (filtered.length === 0) {
@@ -925,10 +926,15 @@ const GROUP_SAMPLE_TOPICS = [
 ];
 
 let activeSkillsSubtab = 'overview';
+let readingFilterLang = 'all';
+let pictureFilterLang = 'all';
+let showReadingPauseMarks = true;
 const groupQuizAnswers = new Map();
+const expandedReadingIds = new Set();
+const expandedPictureIds = new Set();
 
 function setActiveSkillsSubtab(subtabKey) {
-  const validKeys = ['overview', 'etiquette', 'group', 'qbank'];
+  const validKeys = ['overview', 'etiquette', 'group', 'qbank', 'reading-picture'];
   const next = validKeys.includes(subtabKey) ? subtabKey : 'overview';
 
   if (activeSkillsSubtab !== next) {
@@ -936,9 +942,7 @@ function setActiveSkillsSubtab(subtabKey) {
       stopEtiquetteMedia();
       closeModal('etiquette-modal');
     }
-    if (activeSkillsSubtab === 'qbank') {
-      stopQuestionSpeech();
-    }
+    stopQuestionSpeech();
   }
   activeSkillsSubtab = next;
 
@@ -1217,6 +1221,963 @@ function renderGroupSampleTopics() {
   });
 }
 
+/* ---------- Rescue Phrases & Ask-Interviewer Guide (Overview) ---------- */
+
+const RESCUE_PHRASES = [
+  {
+    id: 'rescue-repeat',
+    badge: '情境 1・聽不清題目',
+    title: '禮貌請考官重複一次',
+    zh: '唔好意思老師，可唔可以請你再重複一次條問題？我想聽得更清楚，答得更完整。',
+    en: 'Pardon me, could you please repeat the question? I would like to make sure I answer it clearly.',
+    tip: '眼神保持微笑專注，請求重複完全不會扣分，反而顯示認真態度！'
+  },
+  {
+    id: 'rescue-think',
+    badge: '情境 2・需要 3 秒思考',
+    title: '自然爭取組織時間',
+    zh: '呢條問題好有意思，可唔可以俾我幾秒鐘整理一下思路？',
+    en: 'That is a very interesting question. Could I have a few seconds to organise my thoughts?',
+    tip: '用禮貌句子取代「呃……」、「咁……」，3 秒後立刻用「首先……」開頭。'
+  },
+  {
+    id: 'rescue-hard',
+    badge: '情境 3・遇上超深或不懂的題目',
+    title: '坦誠回應＋嘗試推理',
+    zh: '我暫時未太熟悉呢個詞語／細節，不過如果從我嘅生活經驗出發，我會覺得……',
+    en: 'I am not completely sure about the exact answer, but based on what I have learned, I think...',
+    tip: '切忌胡亂作答或直接說「唔識」就沉默！考官最看重面對未知的邏輯與勇氣。'
+  },
+  {
+    id: 'rescue-restart',
+    badge: '情境 4・緊張講錯或忘詞',
+    title: '從容修正重新接上',
+    zh: '對唔住，等我再講清楚啲——我想表達嘅重點其實係……',
+    en: 'Sorry, let me rephrase that. What I mean is...',
+    tip: '深呼吸半拍，微笑更正一句就好，千萬不要一路自責或慌亂。'
+  },
+  {
+    id: 'rescue-group',
+    badge: '情境 5・小組討論禮貌切入',
+    title: '順暢和應＋邀請組員',
+    zh: '我好認同剛才同學講嘅重點，我想補充多一個角度……另外唔知呢位同學有冇其他睇法？',
+    en: 'I agree with my classmate’s point, and I would like to add another idea... What do you think?',
+    tip: '在討論中主動肯定他人並邀請沉默的組員，是拿高分的「互動黃金句」。'
+  }
+];
+
+const ASK_INTERVIEWER_GUIDE = {
+  themes: [
+    {
+      id: 'ask-adapt',
+      badge: '方向 1・中一適應',
+      title: '表達渴望融入與早作準備',
+      zh: '請問貴校會有甚麼活動或師兄師姐計劃，幫助中一新生更快適應中學生活呢？',
+      en: 'What programmes or buddy schemes does the school offer to help Secondary One students settle in smoothly?',
+      whyGood: '展現你積極期待新階段，而且重視學校的關顧文化。'
+    },
+    {
+      id: 'ask-club',
+      badge: '方向 2・特色課程與學會',
+      title: '顯示做足功課與個人熱情',
+      zh: '我在網頁見到貴校有 STEAM 學會／口琴隊（按目標校替換），請問中一同學可以如何報名參加？',
+      en: 'I read about your STEAM club on the school website. How can Secondary One students get involved in it?',
+      whyGood: '老師一聽就知道你真的瀏覽過學校網頁，並對校內活動充滿興趣。'
+    },
+    {
+      id: 'ask-prep',
+      badge: '方向 3・暑假自我裝備',
+      title: '展示主動學習與自律態度',
+      zh: '如果我有幸入讀貴校，請問在升中前的暑假可以先加強哪方面的閱讀或準備？',
+      en: 'If I am fortunate enough to join your school, what should I read or practise during the summer holiday?',
+      whyGood: '不問空泛好處，而是問「我能怎樣準備得更好」，非常討老師喜歡。'
+    },
+    {
+      id: 'ask-reading',
+      badge: '方向 4・閱讀與英語語境',
+      title: '反映對學習氛圍的重視',
+      zh: '我很喜歡閱讀英文故事，請問貴校在課外閱讀或英語活動方面有甚麼特別推介？',
+      en: 'I enjoy reading English stories. Are there any special reading activities or English clubs I could look forward to?',
+      whyGood: '把自己的強項與目標中學特色自然連結，收尾乾淨又深刻！'
+    }
+  ],
+  avoidTips: [
+    '避免問「幾點放學？」「功課多唔多？」「可唔可以帶手機？」等只著眼福利或輕鬆程度的問題。',
+    '避免問官網首頁寫得一清二楚的基本資料（例如「學校有冇英文班？」「學費幾多？」），以免像沒做準備。',
+    '如果考官問完你確實沒有特別疑問，切忌冷淡說「冇」，可以微笑答：「謝謝老師，我之前已瀏覽貴校網頁及簡介，目前很清楚了。非常期待有機會成為貴校一份子！／Thank you very much. I have already learned a lot from the school website and today’s interview, and I really hope to join your school.」'
+  ]
+};
+
+/* ---------- Reading Aloud & Picture Description (Subtab 5) ---------- */
+
+const FALLBACK_READING_PICTURE = {
+  readingPassages: [
+    {
+      id: 'rd-en-01',
+      lang: 'en',
+      level: 'EMI 熱門',
+      theme: '校園閱讀與 AI 輔助',
+      title: 'A Smart Library Helper',
+      recommendedSec: 90,
+      passage: 'This year, our school library introduced a friendly AI helper on a tablet near the entrance. Whenever students cannot find a story, they can type the topic they enjoy. Within seconds, the helper suggests three suitable books. Technology gives us speed, while teachers give us warmth and inspiration.',
+      markedPassage: 'This year, / our school library introduced a friendly AI helper / on a tablet near the entrance. // Whenever students cannot find a story, / they can type the topic they enjoy. // Within seconds, / the helper suggests three suitable books. // Technology gives us speed, / while teachers give us warmth and inspiration. //',
+      pronunciationTips: [
+        { word: 'introduced', phonetic: '/ˌɪntrəˈdjuːst/', tip: '重音在 -djuːst，尾音 -ed 讀輕 /t/。' },
+        { word: 'inspiration', phonetic: '/ˌɪnspəˈreɪʃn/', tip: '結尾 -tion 讀清晰 /ʃn/。' }
+      ],
+      readingTip: '遇到逗號短停、句號長停，語調自然清晰。',
+      comprehensionQA: [
+        {
+          q: 'What can students do with the AI helper in the library?',
+          a: 'They can type a topic they like on the tablet to get three suitable book suggestions.'
+        }
+      ]
+    },
+    {
+      id: 'rd-zh-01',
+      lang: 'zh',
+      level: '官津高頻',
+      theme: '環保重用與珍惜資源',
+      title: '舊單車的新旅程',
+      recommendedSec: 90,
+      passage: '上個月，哥哥長高了不少，他的舊單車變得有點小。爸爸提議一起把它清潔乾淨，再送給社區中心的環保交換角。看見一位小三妹妹開心地推走單車，我才明白舊物件並不代表沒有價值，只要願意修理與分享，就能減少浪費，讓快樂傳遞下去。',
+      markedPassage: '上個月，/ 哥哥長高了不少，/ 他的舊單車變得有點小。// 爸爸提議一起把它清潔乾淨，/ 再送給社區中心的環保交換角。// 看見一位小三妹妹 / 開心地推走單車，/ 我才明白舊物件並不代表沒有價值，/ 只要願意修理與分享，/ 就能減少浪費，/ 讓快樂傳遞下去。//',
+      pronunciationTips: [
+        { word: '價值', phonetic: 'gaa3 zik6', tip: '「值」為入聲字，收音短促乾淨。' },
+        { word: '傳遞', phonetic: 'cyun4 dai6', tip: '咬字清晰連貫，切忌太急。' }
+      ],
+      readingTip: '在重點詞語稍微放慢，讓感情自然流露。',
+      comprehensionQA: [
+        {
+          q: '為什麼作者說舊單車展開了「新旅程」？',
+          a: '因為他們清潔修理後轉贈社區交換角，讓另一位同學繼續快樂使用。'
+        }
+      ]
+    }
+  ],
+  picturePrompts: [
+    {
+      id: 'pic-en-01',
+      lang: 'en',
+      theme: '港鐵禮讓',
+      title: 'A Polite Moment on the MTR',
+      sceneKey: 'mtr-seat',
+      sceneAlt: 'Illustration of a student offering a seat to an elderly man inside an MTR carriage.',
+      prompt: 'Describe what is happening in English, and explain what you would do in this situation.',
+      fourSteps: {
+        setting: 'Inside a busy MTR train carriage.',
+        action: 'A smiling student stands up and offers her seat to an elderly man.',
+        feeling: 'The elderly man looks grateful and the student feels happy to help.',
+        reflection: 'Small acts of politeness make public transport warmer for everyone.'
+      },
+      usefulVocab: ['MTR carriage', 'offer one\'s seat', 'elderly passenger', 'grateful'],
+      modelAnswer: 'This picture shows a kind student inside an MTR carriage offering her seat to an elderly man carrying a shopping bag. He looks very grateful, and I would do the same to help keep everyone safe.',
+      followupQ: 'Have you ever offered help to a stranger in public?',
+      followupTip: '分享一個真實的生活小經歷。'
+    },
+    {
+      id: 'pic-zh-01',
+      lang: 'zh',
+      theme: '愛護環境',
+      title: '公園裡的清潔小隊',
+      sceneKey: 'park-cleanup',
+      sceneAlt: '插圖顯示幾名小學生戴著手套在公園拾起膠樽並分類回收。',
+      prompt: '請描述圖中的情景，並說出你的感受與反思。',
+      fourSteps: {
+        setting: '週末早上陽光普照的社區公園。',
+        action: '三位小學生戴手套拾起膠樽，放入分類回收箱。',
+        feeling: '大家臉上都掛著燦爛滿足的笑容。',
+        reflection: '美好社區需要大家身體力行，做好減廢回收。'
+      },
+      usefulVocab: ['分工合作', '源頭減廢', '分類回收', '愛護社區'],
+      modelAnswer: '圖中有三位小學生在公園分工拾起膠樽並放進三色回收箱，他們看起來很開心。這提醒我們要自備水樽、不亂拋垃圾，一起守護社區。',
+      followupQ: '如果看見朋友在公園隨手丟下紙巾，你會怎樣提醒他？',
+      followupTip: '強調有禮提醒及主動示範。'
+    }
+  ]
+};
+
+let readingPictureData = structuredClone(FALLBACK_READING_PICTURE);
+
+function getPracticedReadingIds() {
+  const state = getState();
+  if (!Array.isArray(state.practicedReadingIds)) {
+    state.practicedReadingIds = [];
+  }
+  return state.practicedReadingIds;
+}
+
+function syncSpeechRateGroups() {
+  document.querySelectorAll('#qbank-rate-group .pill-btn, #reading-rate-group .pill-btn').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.rate) === qSpeechRate);
+  });
+}
+
+function formatPassageWithPauses(item) {
+  if (!showReadingPauseMarks || !item.markedPassage) {
+    return escapeHtml(item.passage || '');
+  }
+  return escapeHtml(item.markedPassage).replace(/\s*(\/\/|\/)\s*/g, (_, mark) => (
+    mark === '//'
+      ? ' <span class="pause-mark is-long" aria-hidden="true">//</span> '
+      : ' <span class="pause-mark" aria-hidden="true">/</span> '
+  ));
+}
+
+function buildPictureSceneSvg(sceneKey) {
+  const scenes = {
+    'mtr-seat': `
+      <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="400" height="250" fill="#EAF3FF"/>
+        <rect x="0" y="182" width="400" height="68" fill="#CBD5E1"/>
+        <rect x="0" y="176" width="400" height="8" fill="#94A3B8"/>
+        <!-- MTR Windows -->
+        <rect x="26" y="34" width="102" height="74" rx="10" fill="#BAE6FD" stroke="#64748B" stroke-width="3"/>
+        <rect x="148" y="34" width="104" height="74" rx="10" fill="#BAE6FD" stroke="#64748B" stroke-width="3"/>
+        <rect x="272" y="34" width="102" height="74" rx="10" fill="#BAE6FD" stroke="#64748B" stroke-width="3"/>
+        <!-- Route map strip -->
+        <rect x="44" y="18" width="312" height="10" rx="5" fill="#1D3B8B"/>
+        <circle cx="90" cy="23" r="3" fill="#FDE047"/>
+        <circle cx="160" cy="23" r="3" fill="#34D399"/>
+        <circle cx="230" cy="23" r="3" fill="#FFFFFF"/>
+        <circle cx="300" cy="23" r="3" fill="#F87171"/>
+        <!-- Handrails & straps -->
+        <line x1="0" y1="62" x2="400" y2="62" stroke="#94A3B8" stroke-width="4"/>
+        <g stroke="#64748B" stroke-width="2.5" fill="none">
+          <line x1="90" y1="62" x2="90" y2="82"/><circle cx="90" cy="90" r="8"/>
+          <line x1="200" y1="62" x2="200" y2="82"/><circle cx="200" cy="90" r="8"/>
+          <line x1="310" y1="62" x2="310" y2="82"/><circle cx="310" cy="90" r="8"/>
+        </g>
+        <!-- Priority seat bench -->
+        <rect x="28" y="128" width="150" height="48" rx="8" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+        <rect x="28" y="160" width="150" height="22" rx="6" fill="#F59E0B"/>
+        <text x="103" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">PRIORITY SEAT</text>
+        <!-- Standing student offering seat -->
+        <g transform="translate(132, 76)">
+          <rect x="18" y="54" width="34" height="42" rx="8" fill="#FFFFFF" stroke="#1D3B8B" stroke-width="2"/>
+          <path d="M18 68 L52 68 L56 100 L14 100 Z" fill="#1D3B8B"/>
+          <rect x="22" y="100" width="8" height="22" fill="#FDE2C4"/>
+          <rect x="40" y="100" width="8" height="22" fill="#FDE2C4"/>
+          <rect x="20" y="118" width="12" height="7" rx="3" fill="#1E293B"/>
+          <rect x="38" y="118" width="12" height="7" rx="3" fill="#1E293B"/>
+          <circle cx="35" cy="34" r="19" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M16 32 Q35 10 54 32 Q50 18 35 18 Q20 18 16 32 Z" fill="#1E293B"/>
+          <circle cx="29" cy="34" r="2.1" fill="#1E293B"/>
+          <circle cx="41" cy="34" r="2.1" fill="#1E293B"/>
+          <path d="M29 42 Q35 47 41 42" stroke="#DC2626" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Offering hand gesture -->
+          <path d="M52 62 Q72 60 80 72" stroke="#FDE2C4" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="80" cy="72" r="4" fill="#FDE2C4"/>
+        </g>
+        <!-- Elderly man with shopping bag & walking stick -->
+        <g transform="translate(240, 70)">
+          <rect x="20" y="54" width="40" height="52" rx="10" fill="#10B981" stroke="#047857" stroke-width="2"/>
+          <rect x="24" y="106" width="12" height="26" rx="4" fill="#334155"/>
+          <rect x="44" y="106" width="12" height="26" rx="4" fill="#334155"/>
+          <circle cx="40" cy="33" r="20" fill="#FDE2C4" stroke="#334155" stroke-width="1.8"/>
+          <path d="M20 29 Q40 10 60 29 Q55 14 40 14 Q25 14 20 29 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+          <circle cx="33" cy="33" r="2.1" fill="#1E293B"/>
+          <circle cx="47" cy="33" r="2.1" fill="#1E293B"/>
+          <path d="M33 42 Q40 48 47 42" stroke="#B45309" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Walking stick -->
+          <line x1="66" y1="84" x2="72" y2="134" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+          <path d="M58 84 Q66 76 70 84" stroke="#78350F" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Shopping bag -->
+          <rect x="-10" y="84" width="28" height="32" rx="4" fill="#F87171" stroke="#B91C1C" stroke-width="2"/>
+          <path d="M-2 84 Q4 72 10 84" stroke="#B91C1C" stroke-width="2.5" fill="none"/>
+        </g>
+        <!-- Heart spark -->
+        <path d="M236 88 C236 81 245 79 248 85 C251 79 260 81 260 88 C260 96 248 103 248 103 C248 103 236 96 236 88 Z" fill="#FB7185"/>
+      </svg>`,
+    'rainy-umbrella': `
+      <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="rainSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#93C5FD"/>
+            <stop offset="100%" stop-color="#DBEAFE"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="250" fill="url(#rainSky)"/>
+        <rect x="0" y="188" width="400" height="62" fill="#94A3B8"/>
+        <!-- Clouds -->
+        <g fill="#E2E8F0">
+          <circle cx="80" cy="40" r="24"/><circle cx="110" cy="36" r="28"/><circle cx="140" cy="42" r="22"/>
+          <circle cx="285" cy="38" r="22"/><circle cx="315" cy="34" r="26"/><circle cx="345" cy="42" r="20"/>
+        </g>
+        <!-- School gate background -->
+        <rect x="28" y="102" width="16" height="88" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+        <rect x="96" y="102" width="16" height="88" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+        <path d="M44 128 H96 M44 148 H96 M44 168 H96 M56 116 V186 M70 116 V186 M84 116 V186" stroke="#1D3B8B" stroke-width="2.5"/>
+        <!-- Puddles -->
+        <ellipse cx="90" cy="218" rx="44" ry="9" fill="#60A5FA" opacity="0.7"/>
+        <ellipse cx="322" cy="222" rx="38" ry="8" fill="#60A5FA" opacity="0.7"/>
+        <!-- Rain streaks -->
+        <g stroke="#3B82F6" stroke-width="2" stroke-linecap="round" opacity="0.55">
+          <line x1="30" y1="70" x2="22" y2="90"/><line x1="74" y1="78" x2="66" y2="98"/>
+          <line x1="150" y1="60" x2="142" y2="80"/><line x1="250" y1="66" x2="242" y2="86"/>
+          <line x1="312" y1="74" x2="304" y2="94"/><line x1="365" y1="88" x2="357" y2="108"/>
+          <line x1="340" y1="138" x2="332" y2="158"/><line x1="56" y1="158" x2="48" y2="178"/>
+        </g>
+        <!-- Two students under big umbrella -->
+        <!-- Student 1 (holding umbrella) -->
+        <g transform="translate(154, 98)">
+          <rect x="14" y="48" width="32" height="44" rx="8" fill="#FFFFFF" stroke="#1D3B8B" stroke-width="2"/>
+          <rect x="14" y="76" width="32" height="16" rx="4" fill="#1D3B8B"/>
+          <rect x="17" y="92" width="10" height="22" rx="3" fill="#334155"/>
+          <rect x="33" y="92" width="10" height="22" rx="3" fill="#334155"/>
+          <circle cx="30" cy="28" r="18" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M12 26 Q30 6 48 26 Q42 14 30 14 Q18 14 12 26 Z" fill="#1E293B"/>
+          <circle cx="24" cy="28" r="2" fill="#1E293B"/><circle cx="36" cy="28" r="2" fill="#1E293B"/>
+          <path d="M24 35 Q30 40 36 35" stroke="#DC2626" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- Student 2 (friend sharing) -->
+        <g transform="translate(216, 100)">
+          <rect x="14" y="48" width="32" height="44" rx="8" fill="#FFFFFF" stroke="#1D3B8B" stroke-width="2"/>
+          <rect x="14" y="76" width="32" height="16" rx="4" fill="#1D3B8B"/>
+          <rect x="17" y="92" width="10" height="22" rx="3" fill="#334155"/>
+          <rect x="33" y="92" width="10" height="22" rx="3" fill="#334155"/>
+          <circle cx="30" cy="28" r="18" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M12 27 Q30 8 48 27 Q42 15 30 15 Q18 15 12 27 Z" fill="#451A03"/>
+          <circle cx="24" cy="28" r="2" fill="#1E293B"/><circle cx="36" cy="28" r="2" fill="#1E293B"/>
+          <path d="M24 36 Q30 41 36 36" stroke="#DC2626" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- Big blue umbrella -->
+        <line x1="210" y1="60" x2="210" y2="156" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round"/>
+        <path d="M210 156 Q210 166 201 164" stroke="#1E3A8A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M126 106 Q210 26 294 106 Q273 96 252 106 Q231 96 210 106 Q189 96 168 106 Q147 96 126 106 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.5"/>
+        <circle cx="210" cy="59" r="4" fill="#FDE047"/>
+      </svg>`,
+    'library-team': `
+      <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="400" height="250" fill="#FEF9EC"/>
+        <!-- Bookshelves -->
+        <rect x="24" y="24" width="352" height="106" rx="8" fill="#B45309" opacity="0.22" stroke="#D97706" stroke-width="2"/>
+        <line x1="24" y1="59" x2="376" y2="59" stroke="#D97706" stroke-width="3"/>
+        <line x1="24" y1="94" x2="376" y2="94" stroke="#D97706" stroke-width="3"/>
+        <g>
+          <rect x="38" y="34" width="14" height="25" rx="2" fill="#EF4444"/><rect x="55" y="32" width="16" height="27" rx="2" fill="#3B82F6"/>
+          <rect x="74" y="36" width="13" height="23" rx="2" fill="#10B981"/><rect x="90" y="32" width="15" height="27" rx="2" fill="#F59E0B"/>
+          <rect x="284" y="34" width="14" height="25" rx="2" fill="#8B5CF6"/><rect x="301" y="32" width="16" height="27" rx="2" fill="#14B8A6"/>
+          <rect x="320" y="35" width="14" height="24" rx="2" fill="#F43F5E"/><rect x="337" y="33" width="16" height="26" rx="2" fill="#3B82F6"/>
+          <rect x="44" y="68" width="15" height="26" rx="2" fill="#10B981"/><rect x="62" y="70" width="15" height="24" rx="2" fill="#F59E0B"/>
+          <rect x="296" y="69" width="16" height="25" rx="2" fill="#3B82F6"/><rect x="315" y="67" width="14" height="27" rx="2" fill="#EF4444"/>
+        </g>
+        <!-- Left Student -->
+        <g transform="translate(86, 86)">
+          <circle cx="28" cy="24" r="18" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M10 22 Q28 4 46 22 Q41 12 28 12 Q15 12 10 22 Z" fill="#1E293B"/>
+          <rect x="12" y="42" width="32" height="36" rx="8" fill="#3B82F6"/>
+          <circle cx="22" cy="24" r="2" fill="#1E293B"/><circle cx="34" cy="24" r="2" fill="#1E293B"/>
+          <path d="M23 31 Q28 35 33 31" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <!-- Center Student -->
+        <g transform="translate(172, 78)">
+          <circle cx="28" cy="24" r="19" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M9 22 Q28 4 47 22 Q41 11 28 11 Q15 11 9 22 Z" fill="#451A03"/>
+          <rect x="10" y="43" width="36" height="42" rx="8" fill="#10B981"/>
+          <circle cx="22" cy="24" r="2" fill="#1E293B"/><circle cx="34" cy="24" r="2" fill="#1E293B"/>
+          <path d="M22 32 Q28 36 34 32" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <!-- Right Student -->
+        <g transform="translate(260, 86)">
+          <circle cx="28" cy="24" r="18" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M10 23 Q28 5 46 23 Q40 13 28 13 Q16 13 10 23 Z" fill="#1E293B"/>
+          <rect x="12" y="42" width="32" height="36" rx="8" fill="#F59E0B"/>
+          <circle cx="22" cy="24" r="2" fill="#1E293B"/><circle cx="34" cy="24" r="2" fill="#1E293B"/>
+          <path d="M23 31 Q28 35 33 31" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <!-- Library table -->
+        <rect x="44" y="158" width="312" height="22" rx="8" fill="#D97706"/>
+        <rect x="64" y="180" width="16" height="58" fill="#92400E"/>
+        <rect x="320" y="180" width="16" height="58" fill="#92400E"/>
+        <!-- Book, poster, tablet on table -->
+        <rect x="78" y="146" width="52" height="14" rx="3" fill="#EF4444" stroke="#991B1B" stroke-width="1.5"/>
+        <rect x="162" y="144" width="76" height="16" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="170" y1="150" x2="226" y2="150" stroke="#10B981" stroke-width="2.5"/>
+        <line x1="170" y1="155" x2="210" y2="155" stroke="#3B82F6" stroke-width="2"/>
+        <rect x="272" y="138" width="46" height="22" rx="4" fill="#1E293B"/>
+        <rect x="276" y="141" width="38" height="16" rx="2" fill="#38BDF8"/>
+        <!-- Idea lightbulb -->
+        <circle cx="200" cy="48" r="13" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+        <rect x="195" y="60" width="10" height="5" rx="2" fill="#94A3B8"/>
+      </svg>`,
+    'park-cleanup': `
+      <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="400" height="250" fill="#DBEAFE"/>
+        <circle cx="340" cy="46" r="24" fill="#FDE047"/>
+        <!-- Trees -->
+        <rect x="50" y="96" width="18" height="66" fill="#92400E"/>
+        <circle cx="59" cy="76" r="38" fill="#16A34A"/>
+        <rect x="316" y="106" width="16" height="56" fill="#92400E"/>
+        <circle cx="324" cy="88" r="30" fill="#22C55E"/>
+        <!-- Lawn -->
+        <path d="M0 154 Q200 132 400 154 V250 H0 Z" fill="#86EFAC"/>
+        <rect x="0" y="196" width="400" height="54" fill="#4ADE80"/>
+        <!-- Three recycling bins -->
+        <g transform="translate(260, 146)">
+          <rect x="0" y="0" width="34" height="52" rx="4" fill="#2563EB" stroke="#1E3A8A" stroke-width="2"/>
+          <rect x="40" y="0" width="34" height="52" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+          <rect x="80" y="0" width="34" height="52" rx="4" fill="#92400E" stroke="#451A03" stroke-width="2"/>
+          <text x="17" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">紙</text>
+          <text x="57" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">鋁</text>
+          <text x="97" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">膠</text>
+        </g>
+        <!-- Kid 1 picking bottle -->
+        <g transform="translate(76, 122)">
+          <circle cx="24" cy="20" r="16" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M8 18 Q24 2 40 18 Z" fill="#1E293B"/>
+          <rect x="10" y="36" width="28" height="36" rx="8" fill="#10B981"/>
+          <rect x="13" y="72" width="9" height="20" fill="#1E3A8A"/>
+          <rect x="26" y="72" width="9" height="20" fill="#1E3A8A"/>
+          <circle cx="19" cy="20" r="1.8" fill="#1E293B"/><circle cx="29" cy="20" r="1.8" fill="#1E293B"/>
+          <path d="M19 26 Q24 30 29 26" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <!-- Kid 2 holding green bag -->
+        <g transform="translate(132, 118)">
+          <circle cx="24" cy="20" r="16" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M8 19 Q24 3 40 19 Z" fill="#451A03"/>
+          <rect x="10" y="36" width="28" height="38" rx="8" fill="#3B82F6"/>
+          <rect x="13" y="74" width="9" height="20" fill="#334155"/>
+          <rect x="26" y="74" width="9" height="20" fill="#334155"/>
+          <circle cx="19" cy="20" r="1.8" fill="#1E293B"/><circle cx="29" cy="20" r="1.8" fill="#1E293B"/>
+          <path d="M19 26 Q24 30 29 26" stroke="#DC2626" stroke-width="2" fill="none"/>
+          <ellipse cx="48" cy="70" rx="14" ry="18" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+        </g>
+        <!-- Kid 3 sorting bottle into bins -->
+        <g transform="translate(198, 122)">
+          <circle cx="22" cy="19" r="15" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M7 17 Q22 2 37 17 Z" fill="#1E293B"/>
+          <rect x="9" y="34" width="26" height="36" rx="8" fill="#F59E0B"/>
+          <rect x="12" y="70" width="8" height="20" fill="#334155"/>
+          <rect x="24" y="70" width="8" height="20" fill="#334155"/>
+          <circle cx="17" cy="19" r="1.8" fill="#1E293B"/><circle cx="27" cy="19" r="1.8" fill="#1E293B"/>
+          <path d="M17 25 Q22 29 27 25" stroke="#DC2626" stroke-width="2" fill="none"/>
+          <rect x="35" y="42" width="12" height="18" rx="4" transform="rotate(20 35 42)" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+        </g>
+        <!-- Plastic bottles on grass -->
+        <rect x="44" y="206" width="22" height="10" rx="4" transform="rotate(-18 44 206)" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+        <rect x="122" y="216" width="20" height="9" rx="4" transform="rotate(14 122 216)" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+      </svg>`,
+    'canteen-spill': `
+      <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="400" height="250" fill="#FFF7ED"/>
+        <rect x="0" y="180" width="400" height="70" fill="#FED7AA"/>
+        <!-- Canteen banner -->
+        <rect x="128" y="18" width="144" height="28" rx="8" fill="#F97316"/>
+        <text x="200" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">SCHOOL CANTEEN</text>
+        <!-- Boy worried on left -->
+        <g transform="translate(88, 76)">
+          <circle cx="28" cy="24" r="18" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M10 22 Q28 4 46 22 Z" fill="#1E293B"/>
+          <rect x="12" y="42" width="32" height="44" rx="8" fill="#FFFFFF" stroke="#1D3B8B" stroke-width="2"/>
+          <circle cx="22" cy="24" r="2" fill="#1E293B"/><circle cx="34" cy="24" r="2" fill="#1E293B"/>
+          <path d="M23 34 Q28 30 33 34" stroke="#B45309" stroke-width="2" fill="none"/>
+        </g>
+        <!-- Helpful classmate 1 -->
+        <g transform="translate(186, 74)">
+          <circle cx="28" cy="24" r="18" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M10 23 Q28 5 46 23 Z" fill="#451A03"/>
+          <rect x="12" y="42" width="32" height="44" rx="8" fill="#10B981"/>
+          <circle cx="22" cy="24" r="2" fill="#1E293B"/><circle cx="34" cy="24" r="2" fill="#1E293B"/>
+          <path d="M22 32 Q28 36 34 32" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <!-- Helpful classmate 2 -->
+        <g transform="translate(262, 78)">
+          <circle cx="26" cy="22" r="17" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M9 21 Q26 4 43 21 Z" fill="#1E293B"/>
+          <rect x="10" y="39" width="32" height="42" rx="8" fill="#3B82F6"/>
+          <circle cx="20" cy="22" r="2" fill="#1E293B"/><circle cx="32" cy="22" r="2" fill="#1E293B"/>
+          <path d="M20 30 Q26 34 32 30" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <!-- Table & spilled cup -->
+        <rect x="50" y="156" width="300" height="22" rx="8" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+        <ellipse cx="164" cy="160" rx="34" ry="7" fill="#38BDF8" opacity="0.85"/>
+        <rect x="116" y="140" width="22" height="16" rx="4" transform="rotate(-70 116 140)" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+        <!-- Tissue box offered -->
+        <rect x="214" y="138" width="38" height="18" rx="4" fill="#F472B6" stroke="#BE185D" stroke-width="1.5"/>
+        <path d="M224 138 Q232 126 242 138 Z" fill="#FFFFFF"/>
+        <!-- Heart spark -->
+        <path d="M180 62 C180 57 186 55 189 60 C192 55 198 57 198 62 C198 68 189 73 189 73 C189 73 180 68 180 62 Z" fill="#FB7185"/>
+      </svg>`,
+    'family-dinner': `
+      <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="400" height="250" fill="#FEF3C7"/>
+        <!-- Warm pendant lamp -->
+        <line x1="200" y1="0" x2="200" y2="38" stroke="#92400E" stroke-width="3"/>
+        <path d="M168 58 Q200 28 232 58 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+        <ellipse cx="200" cy="64" rx="40" ry="12" fill="#FDE68A" opacity="0.7"/>
+        <!-- Phone basket in corner -->
+        <g transform="translate(318, 108)">
+          <rect x="0" y="20" width="60" height="32" rx="8" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+          <rect x="10" y="6" width="14" height="24" rx="3" fill="#1E293B"/>
+          <rect x="28" y="8" width="14" height="22" rx="3" fill="#334155"/>
+          <text x="30" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">手機休息籃</text>
+        </g>
+        <!-- Dad, Mom, Kid 1, Kid 2 -->
+        <g transform="translate(54, 84)">
+          <circle cx="24" cy="22" r="18" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M6 20 Q24 2 42 20 Z" fill="#1E293B"/>
+          <rect x="6" y="40" width="36" height="44" rx="10" fill="#2563EB"/>
+          <circle cx="18" cy="22" r="2" fill="#1E293B"/><circle cx="30" cy="22" r="2" fill="#1E293B"/>
+          <path d="M18 30 Q24 35 30 30" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <g transform="translate(118, 88)">
+          <circle cx="24" cy="20" r="16" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M8 18 Q24 2 40 18 Z" fill="#451A03"/>
+          <rect x="8" y="36" width="32" height="42" rx="9" fill="#10B981"/>
+          <circle cx="18" cy="20" r="2" fill="#1E293B"/><circle cx="30" cy="20" r="2" fill="#1E293B"/>
+          <path d="M18 28 Q24 32 30 28" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <g transform="translate(182, 86)">
+          <circle cx="24" cy="22" r="17" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M7 20 Q24 2 41 20 Z" fill="#451A03"/>
+          <rect x="8" y="39" width="32" height="44" rx="9" fill="#EC4899"/>
+          <circle cx="18" cy="22" r="2" fill="#1E293B"/><circle cx="30" cy="22" r="2" fill="#1E293B"/>
+          <path d="M18 30 Q24 34 30 30" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <g transform="translate(242, 89)">
+          <circle cx="22" cy="20" r="15" fill="#FDE2C4" stroke="#1E293B" stroke-width="1.8"/>
+          <path d="M7 18 Q22 3 37 18 Z" fill="#1E293B"/>
+          <rect x="8" y="35" width="28" height="40" rx="8" fill="#8B5CF6"/>
+          <circle cx="17" cy="20" r="2" fill="#1E293B"/><circle cx="27" cy="20" r="2" fill="#1E293B"/>
+          <path d="M17 27 Q22 31 27 27" stroke="#DC2626" stroke-width="2" fill="none"/>
+        </g>
+        <!-- Round dining table -->
+        <ellipse cx="176" cy="184" rx="134" ry="38" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+        <ellipse cx="176" cy="178" rx="126" ry="31" fill="#FDE68A"/>
+        <!-- Home-cooked dishes -->
+        <ellipse cx="136" cy="176" rx="22" ry="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="136" cy="175" r="5" fill="#16A34A"/>
+        <ellipse cx="180" cy="184" rx="24" ry="11" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="180" cy="183" r="6" fill="#F97316"/>
+        <ellipse cx="222" cy="174" rx="20" ry="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="222" cy="173" r="5" fill="#EAB308"/>
+      </svg>`
+  };
+  return scenes[sceneKey] || scenes['mtr-seat'];
+}
+
+function renderRescuePhrases() {
+  const grid = document.getElementById('rescue-phrases-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  RESCUE_PHRASES.forEach(item => {
+    const zhKey = `${item.id}:zh`;
+    const enKey = `${item.id}:en`;
+    const card = document.createElement('article');
+    card.className = 'rescue-card';
+    card.innerHTML = `
+      <div class="rescue-card-head">
+        <span class="badge badge-sky">${escapeHtml(item.badge)}</span>
+        <h3 class="rescue-card-title">${escapeHtml(item.title)}</h3>
+      </div>
+      <div class="rescue-lang-row">
+        <div class="rescue-lang-copy">
+          <span class="rescue-lang-pill">中</span>
+          <p>${escapeHtml(item.zh)}</p>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline btn-sm btn-speak-inline"
+          data-speak-key="${escapeHtml(zhKey)}"
+          data-default-label="🔊"
+          aria-pressed="false"
+          aria-label="朗讀中文救場句"
+          title="朗讀中文救場句"
+        >🔊</button>
+      </div>
+      <div class="rescue-lang-row is-en">
+        <div class="rescue-lang-copy">
+          <span class="rescue-lang-pill is-en">EN</span>
+          <p>${escapeHtml(item.en)}</p>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline btn-sm btn-speak-inline"
+          data-speak-key="${escapeHtml(enKey)}"
+          data-default-label="🔊"
+          aria-pressed="false"
+          aria-label="Read English rescue phrase aloud"
+          title="Read English rescue phrase aloud"
+        >🔊</button>
+      </div>
+      <p class="rescue-tip">💡 ${escapeHtml(item.tip)}</p>
+    `;
+
+    card.querySelector(`[data-speak-key="${zhKey}"]`)?.addEventListener('click', () => {
+      toggleQuestionSpeech(zhKey, item.zh, 'zh');
+    });
+    card.querySelector(`[data-speak-key="${enKey}"]`)?.addEventListener('click', () => {
+      toggleQuestionSpeech(enKey, item.en, 'en');
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function renderAskInterviewerGuide() {
+  const grid = document.getElementById('ask-interviewer-grid');
+  const avoidEl = document.getElementById('ask-interviewer-avoid');
+  if (grid) {
+    grid.innerHTML = '';
+    ASK_INTERVIEWER_GUIDE.themes.forEach(item => {
+      const zhKey = `${item.id}:zh`;
+      const enKey = `${item.id}:en`;
+      const card = document.createElement('article');
+      card.className = 'ask-card';
+      card.innerHTML = `
+        <div class="rescue-card-head">
+          <span class="badge badge-amber">${escapeHtml(item.badge)}</span>
+          <h3 class="rescue-card-title">${escapeHtml(item.title)}</h3>
+        </div>
+        <div class="rescue-lang-row">
+          <div class="rescue-lang-copy">
+            <span class="rescue-lang-pill">中</span>
+            <p>${escapeHtml(item.zh)}</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline btn-sm btn-speak-inline"
+            data-speak-key="${escapeHtml(zhKey)}"
+            data-default-label="🔊"
+            aria-pressed="false"
+            aria-label="朗讀中文提問範例"
+          >🔊</button>
+        </div>
+        <div class="rescue-lang-row is-en">
+          <div class="rescue-lang-copy">
+            <span class="rescue-lang-pill is-en">EN</span>
+            <p>${escapeHtml(item.en)}</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline btn-sm btn-speak-inline"
+            data-speak-key="${escapeHtml(enKey)}"
+            data-default-label="🔊"
+            aria-pressed="false"
+            aria-label="Read English question aloud"
+          >🔊</button>
+        </div>
+        <p class="ask-why-good">✨ 加分原因：${escapeHtml(item.whyGood)}</p>
+      `;
+
+      card.querySelector(`[data-speak-key="${zhKey}"]`)?.addEventListener('click', () => {
+        toggleQuestionSpeech(zhKey, item.zh, 'zh');
+      });
+      card.querySelector(`[data-speak-key="${enKey}"]`)?.addEventListener('click', () => {
+        toggleQuestionSpeech(enKey, item.en, 'en');
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  if (avoidEl) {
+    avoidEl.innerHTML = `
+      <h3 class="ask-avoid-title">⚠️ 提問避雷與「冇問題想問」優雅收尾</h3>
+      <ul>
+        ${ASK_INTERVIEWER_GUIDE.avoidTips.map(tip => `<li>${escapeHtml(tip)}</li>`).join('')}
+      </ul>
+    `;
+  }
+}
+
+function renderReadingPassages() {
+  const grid = document.getElementById('reading-passages-grid');
+  const statsEl = document.getElementById('reading-stats');
+  if (!grid) return;
+
+  const allPassages = Array.isArray(readingPictureData.readingPassages) ? readingPictureData.readingPassages : [];
+  const practicedIds = getPracticedReadingIds();
+  const practicedCount = allPassages.filter(p => practicedIds.includes(p.id)).length;
+
+  if (statsEl) {
+    statsEl.textContent = `共 ${allPassages.length} 篇 · 已練習 ${practicedCount} 篇`;
+  }
+
+  const filtered = allPassages.filter(p => readingFilterLang === 'all' || p.lang === readingFilterLang);
+  grid.innerHTML = '';
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state">找不到符合語言的朗讀短文。</div>';
+    return;
+  }
+
+  filtered.forEach(item => {
+    const practiced = practicedIds.includes(item.id);
+    const expanded = expandedReadingIds.has(item.id);
+    const speakKey = `reading:${item.id}`;
+    const card = document.createElement('article');
+    card.className = `reading-card${practiced ? ' is-practiced' : ''}`;
+    card.dataset.readingId = item.id;
+
+    const pronItems = (item.pronunciationTips || []).map(pt => `
+      <li>
+        <strong>${escapeHtml(pt.word)}</strong>
+        ${pt.phonetic ? `<span class="phonetic-pill">${escapeHtml(pt.phonetic)}</span>` : ''}
+        <span>${escapeHtml(pt.tip)}</span>
+      </li>
+    `).join('');
+
+    const qaItems = (item.comprehensionQA || []).map((qa, idx) => `
+      <div class="comprehension-qa-item">
+        <p class="comprehension-q"><strong>Q${idx + 1}.</strong> ${escapeHtml(qa.q)}</p>
+        <p class="comprehension-a"><strong>參考回答：</strong>${escapeHtml(qa.a)}</p>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="question-card-top">
+        <div class="question-badges">
+          <span class="badge badge-forest">${item.lang === 'en' ? 'English' : '中文／廣東話'}</span>
+          <span class="badge badge-amber">${escapeHtml(item.level || '高頻')}</span>
+          <span class="badge badge-subtopic">${escapeHtml(item.theme || '')}</span>
+        </div>
+        <button type="button" class="btn btn-sm ${practiced ? 'btn-soft' : 'btn-outline'} btn-toggle-reading-practiced">
+          ${practiced ? '✓ 已練習' : '○ 標記已練習'}
+        </button>
+      </div>
+
+      <div class="reading-card-title-row">
+        <h3 class="reading-card-title">${escapeHtml(item.title)}</h3>
+        <button
+          type="button"
+          class="btn btn-soft btn-sm btn-speak-inline"
+          data-speak-key="${escapeHtml(speakKey)}"
+          data-default-label="🔊 領讀全文"
+          aria-pressed="false"
+        >🔊 領讀全文</button>
+      </div>
+
+      <div class="reading-passage-box" lang="${item.lang === 'en' ? 'en' : 'zh-Hant'}">${formatPassageWithPauses(item)}</div>
+
+      ${item.readingTip ? `<p class="tip-callout">🎯 朗讀提示：${escapeHtml(item.readingTip)}</p>` : ''}
+
+      <div class="reading-card-actions">
+        <button type="button" class="btn btn-soft btn-sm btn-toggle-reading-qa" aria-expanded="${expanded ? 'true' : 'false'}">
+          ${expanded ? '🙈 收合發音與理解追問' : `💡 發音提示與理解追問（${(item.comprehensionQA || []).length} 題）`}
+        </button>
+        <button type="button" class="btn btn-primary btn-sm btn-send-reading-practice">
+          🎙️ 帶去實戰中心 2 分鐘計時
+        </button>
+      </div>
+
+      <div class="reading-details-box${expanded ? '' : ' hidden'}">
+        ${pronItems ? `
+          <div class="reading-sub-section">
+            <h4 class="reading-sub-heading">🔤 易讀錯字詞提示</h4>
+            <ul class="pronunciation-list">${pronItems}</ul>
+          </div>
+        ` : ''}
+        ${qaItems ? `
+          <div class="reading-sub-section">
+            <h4 class="reading-sub-heading">💬 朗讀後常見理解追問</h4>
+            <div class="comprehension-qa-list">${qaItems}</div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    card.querySelector(`[data-speak-key="${speakKey}"]`)?.addEventListener('click', () => {
+      // Always speak the clean passage without pause slashes
+      toggleQuestionSpeech(speakKey, item.passage, item.lang);
+    });
+
+    card.querySelector('.btn-toggle-reading-practiced')?.addEventListener('click', () => {
+      const list = getPracticedReadingIds();
+      const idx = list.indexOf(item.id);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(item.id);
+      saveState();
+      renderReadingPassages();
+    });
+
+    const qaBtn = card.querySelector('.btn-toggle-reading-qa');
+    const qaBox = card.querySelector('.reading-details-box');
+    qaBtn?.addEventListener('click', () => {
+      const isHidden = qaBox.classList.toggle('hidden');
+      if (isHidden) expandedReadingIds.delete(item.id);
+      else expandedReadingIds.add(item.id);
+      qaBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      qaBtn.textContent = isHidden
+        ? `💡 發音提示與理解追問（${(item.comprehensionQA || []).length} 題）`
+        : '🙈 收合發音與理解追問';
+    });
+
+    card.querySelector('.btn-send-reading-practice')?.addEventListener('click', () => {
+      const timerSec = item.recommendedSec === 90 ? 120 : (Number(item.recommendedSec) || 120);
+      switchTab('practice', {
+        timerSeconds: timerSec,
+        focusQuestion: {
+          id: item.id,
+          lang: item.lang,
+          category: '朗讀短文',
+          question: `${item.title} — ${item.passage}`,
+          framework: (item.comprehensionQA || []).map(qa => qa.q),
+          tip: item.readingTip || '留意停頓節奏，聲音清晰自然。'
+        },
+        practiceToast: item.lang === 'en'
+          ? '📖 已載入英文朗讀短文與 2 分鐘計時，先微笑再開始朗讀！'
+          : '📖 已載入中文朗讀短文與 2 分鐘計時，放慢速度清晰朗讀！'
+      });
+    });
+
+    grid.appendChild(card);
+  });
+
+  syncSpeakButtonsUI();
+}
+
+function renderPicturePrompts() {
+  const grid = document.getElementById('picture-prompts-grid');
+  const statsEl = document.getElementById('picture-stats');
+  if (!grid) return;
+
+  const allPrompts = Array.isArray(readingPictureData.picturePrompts) ? readingPictureData.picturePrompts : [];
+  const practicedIds = getPracticedReadingIds();
+  const practicedCount = allPrompts.filter(p => practicedIds.includes(p.id)).length;
+
+  if (statsEl) {
+    statsEl.textContent = `共 ${allPrompts.length} 幅 · 已練習 ${practicedCount} 幅`;
+  }
+
+  const filtered = allPrompts.filter(p => pictureFilterLang === 'all' || p.lang === pictureFilterLang);
+  grid.innerHTML = '';
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state">找不到符合語言的看圖說話練習。</div>';
+    return;
+  }
+
+  filtered.forEach(item => {
+    const practiced = practicedIds.includes(item.id);
+    const expanded = expandedPictureIds.has(item.id);
+    const speakKey = `picture:${item.id}:model`;
+    const card = document.createElement('article');
+    card.className = `picture-card${practiced ? ' is-practiced' : ''}`;
+    card.dataset.pictureId = item.id;
+
+    const steps = item.fourSteps || {};
+    const vocabChips = (item.usefulVocab || [])
+      .map(v => `<span class="vocab-chip">${escapeHtml(v)}</span>`)
+      .join('');
+
+    card.innerHTML = `
+      <div class="question-card-top">
+        <div class="question-badges">
+          <span class="badge badge-forest">${item.lang === 'en' ? 'English' : '中文／廣東話'}</span>
+          <span class="badge badge-sky">${escapeHtml(item.theme || '生活情境')}</span>
+        </div>
+        <button type="button" class="btn btn-sm ${practiced ? 'btn-soft' : 'btn-outline'} btn-toggle-pic-practiced">
+          ${practiced ? '✓ 已練習' : '○ 標記已練習'}
+        </button>
+      </div>
+
+      <h3 class="picture-card-title">${escapeHtml(item.title)}</h3>
+
+      <div class="picture-svg-stage" role="img" aria-label="${escapeHtml(item.sceneAlt || item.title)}">
+        ${buildPictureSceneSvg(item.sceneKey)}
+      </div>
+
+      <p class="picture-prompt-text">${escapeHtml(item.prompt)}</p>
+
+      <div class="picture-steps-grid">
+        <div class="picture-step-box"><strong>1. 背景 Setting</strong><span>${escapeHtml(steps.setting || '')}</span></div>
+        <div class="picture-step-box"><strong>2. 動作 Action</strong><span>${escapeHtml(steps.action || '')}</span></div>
+        <div class="picture-step-box"><strong>3. 感受 Feeling</strong><span>${escapeHtml(steps.feeling || '')}</span></div>
+        <div class="picture-step-box"><strong>4. 反思 Reflection</strong><span>${escapeHtml(steps.reflection || '')}</span></div>
+      </div>
+
+      ${vocabChips ? `<div class="vocab-chips" aria-label="有用詞彙">${vocabChips}</div>` : ''}
+
+      <div class="reading-card-actions">
+        <button type="button" class="btn btn-soft btn-sm btn-toggle-pic-model" aria-expanded="${expanded ? 'true' : 'false'}">
+          ${expanded ? '🙈 收合示範與追問' : '💡 查看示範答案與考官追問'}
+        </button>
+        <button type="button" class="btn btn-primary btn-sm btn-send-pic-practice">
+          🎙️ 帶去實戰中心 1 分鐘看圖說話
+        </button>
+      </div>
+
+      <div class="reading-details-box${expanded ? '' : ' hidden'}">
+        <div class="suggested-answer-box">
+          <div class="suggested-answer-head">
+            <span class="suggested-answer-title">⭐ 示範描述</span>
+            <button
+              type="button"
+              class="btn btn-soft btn-sm btn-speak-inline"
+              data-speak-key="${escapeHtml(speakKey)}"
+              data-default-label="🔊 朗讀示範"
+              aria-pressed="false"
+            >🔊 朗讀示範</button>
+          </div>
+          <p class="suggested-answer-text">${escapeHtml(item.modelAnswer || '')}</p>
+        </div>
+        ${item.followupQ ? `
+          <div class="comprehension-qa-item">
+            <p class="comprehension-q"><strong>考官延伸追問：</strong>${escapeHtml(item.followupQ)}</p>
+            ${item.followupTip ? `<p class="comprehension-a"><strong>💡 貼士：</strong>${escapeHtml(item.followupTip)}</p>` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    card.querySelector(`[data-speak-key="${speakKey}"]`)?.addEventListener('click', () => {
+      toggleQuestionSpeech(speakKey, item.modelAnswer || '', item.lang);
+    });
+
+    card.querySelector('.btn-toggle-pic-practiced')?.addEventListener('click', () => {
+      const list = getPracticedReadingIds();
+      const idx = list.indexOf(item.id);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(item.id);
+      saveState();
+      renderPicturePrompts();
+    });
+
+    const modelBtn = card.querySelector('.btn-toggle-pic-model');
+    const modelBox = card.querySelector('.reading-details-box');
+    modelBtn?.addEventListener('click', () => {
+      const isHidden = modelBox.classList.toggle('hidden');
+      if (isHidden) {
+        expandedPictureIds.delete(item.id);
+        if (activeSpeakKey === speakKey) stopQuestionSpeech();
+      } else {
+        expandedPictureIds.add(item.id);
+      }
+      modelBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      modelBtn.textContent = isHidden ? '💡 查看示範答案與考官追問' : '🙈 收合示範與追問';
+    });
+
+    card.querySelector('.btn-send-pic-practice')?.addEventListener('click', () => {
+      switchTab('practice', {
+        timerSeconds: 60,
+        focusQuestion: {
+          id: item.id,
+          lang: item.lang,
+          category: '看圖說故事',
+          question: `${item.title} — ${item.prompt}`,
+          framework: [
+            `背景：${steps.setting || ''}`,
+            `動作：${steps.action || ''}`,
+            `感受：${steps.feeling || ''}`,
+            `反思：${steps.reflection || ''}`
+          ],
+          tip: item.followupTip || '依照「背景 → 動作 → 感受 → 反思」四步說滿 1 分鐘！'
+        },
+        practiceToast: item.lang === 'en'
+          ? '🖼️ 已載入英文看圖說故事與 1 分鐘計時，開始練習吧！'
+          : '🖼️ 已載入中文看圖說故事與 1 分鐘計時，開始練習吧！'
+      });
+    });
+
+    grid.appendChild(card);
+  });
+
+  syncSpeakButtonsUI();
+}
+
 export function setupSkillsTab() {
   setupEtiquetteDemoModal();
 
@@ -1231,6 +2192,13 @@ export function setupSkillsTab() {
 
   document.querySelectorAll('[data-skills-goto]').forEach(btn => {
     btn.addEventListener('click', () => setActiveSkillsSubtab(btn.dataset.skillsGoto));
+  });
+
+  document.getElementById('btn-qbank-jump-rescue')?.addEventListener('click', () => {
+    setActiveSkillsSubtab('overview');
+    setTimeout(() => {
+      document.getElementById('rescue-phrases-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   });
 
   document.getElementById('btn-reset-group-quiz')?.addEventListener('click', () => {
@@ -1257,13 +2225,36 @@ export function setupSkillsTab() {
     });
   });
 
-  document.querySelectorAll('#qbank-rate-group .pill-btn').forEach(btn => {
+  document.querySelectorAll('#qbank-rate-group .pill-btn, #reading-rate-group .pill-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const nextRate = Number(btn.dataset.rate);
       if (!Number.isFinite(nextRate)) return;
       qSpeechRate = nextRate;
-      document.querySelectorAll('#qbank-rate-group .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      syncSpeechRateGroups();
       showToast(`已切換示範朗讀語速：${btn.textContent.trim()}`);
+    });
+  });
+
+  document.querySelectorAll('#reading-lang-filter .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      readingFilterLang = btn.dataset.readingLang || 'all';
+      document.querySelectorAll('#reading-lang-filter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      stopQuestionSpeech();
+      renderReadingPassages();
+    });
+  });
+
+  document.getElementById('chk-reading-pause-marks')?.addEventListener('change', e => {
+    showReadingPauseMarks = Boolean(e.target.checked);
+    renderReadingPassages();
+  });
+
+  document.querySelectorAll('#picture-lang-filter .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pictureFilterLang = btn.dataset.pictureLang || 'all';
+      document.querySelectorAll('#picture-lang-filter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      stopQuestionSpeech();
+      renderPicturePrompts();
     });
   });
 
@@ -1280,15 +2271,34 @@ export function setupSkillsTab() {
 
 export function renderSkillsTab() {
   renderOverviewGuide();
+  renderRescuePhrases();
+  renderAskInterviewerGuide();
   renderEtiquetteGrid();
   renderGroupBasics();
   renderGroupQuiz();
   renderGroupSampleTopics();
   renderQuestionBank();
+  renderReadingPassages();
+  renderPicturePrompts();
+  syncSpeechRateGroups();
 }
 
 export const skillsTab = {
   id: 'skills',
+  async load() {
+    try {
+      const loaded = await fetchJsonSafe('./data/reading-picture.json');
+      if (loaded && typeof loaded === 'object') {
+        readingPictureData = {
+          readingPassages: Array.isArray(loaded.readingPassages) ? loaded.readingPassages : FALLBACK_READING_PICTURE.readingPassages,
+          picturePrompts: Array.isArray(loaded.picturePrompts) ? loaded.picturePrompts : FALLBACK_READING_PICTURE.picturePrompts
+        };
+      }
+    } catch (err) {
+      console.info('reading-picture.json unavailable, using built-in fallback.', err);
+      readingPictureData = structuredClone(FALLBACK_READING_PICTURE);
+    }
+  },
   init: setupSkillsTab,
   render: renderSkillsTab,
   onActivate(params) {
@@ -1302,6 +2312,7 @@ export const skillsTab = {
     closeModal('etiquette-modal');
   }
 };
+
 
 
 
