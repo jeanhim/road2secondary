@@ -41,13 +41,14 @@
 ## 3. 模組介面與依賴方向合約
 
 ### 3.1 嚴格單向無環依賴圖（DAG）
-1. `js/core/utils.js`、`js/core/events.js`、`js/core/fallback-data.js`、`js/core/ui-primitives.js`：**零內部依賴**。
-2. `js/core/store.js`：只可匯入 `./utils.js`、`./fallback-data.js`、`./ui-primitives.js`。
-3. `js/core/ui.js`：只可匯入 `./store.js`、`./ui-primitives.js`。
-4. `js/core/pin-settings.js` 與 `js/core/backup.js`：只可匯入 `./store.js`、`./ui.js`、`./utils.js`。
-5. `js/tabs/*.js`：**只可匯入 `../core/*`**（僅 Tab 5 內部 `prep.js` / `prep-news-service.js` 可互用 `./prep-news-*.js`）。**嚴禁任何分頁直接匯入其他分頁或 `../app.js`**。
-6. `js/core/*` **嚴禁匯入任何 `../tabs/*`**（避免耦合與循環依賴）。
-7. `js/app.js` 負責匯入核心層並依序註冊 8 個 Tab 模組。
+1. `js/core/utils.js`、`js/core/events.js`、`js/core/fallback-data.js`、`js/core/ui-primitives.js`、`js/core/zh-convert.js`、`js/core/i18n-en.js`：**零內部依賴**。
+2. `js/core/i18n.js`：只可匯入 `./zh-convert.js`、`./i18n-en.js`。
+3. `js/core/store.js`：只可匯入 `./utils.js`、`./fallback-data.js`、`./ui-primitives.js`、`./i18n.js`。
+4. `js/core/ui.js`：只可匯入 `./store.js`、`./ui-primitives.js`、`./i18n.js`、`./events.js`。
+5. `js/core/pin-settings.js` 與 `js/core/backup.js`：只可匯入 `./store.js`、`./ui.js`、`./utils.js`、`./i18n.js`。
+6. `js/tabs/*.js`：**只可匯入 `../core/*`**（僅 Tab 5 內部 `prep.js` / `prep-news-service.js` 可互用 `./prep-news-*.js`）。**嚴禁任何分頁直接匯入其他分頁或 `../app.js`**。
+7. `js/core/*` **嚴禁匯入任何 `../tabs/*`**（避免耦合與循環依賴）。
+8. `js/app.js` 負責匯入核心層並依序註冊 8 個 Tab 模組。
 
 ### 3.2 標準 Tab 模組合約（Tab Descriptor Contract）
 每個 `js/tabs/<area>.js` 必須匯出一個具標準欄位的 Tab 描述物件（例如 `dashboardTab`）：
@@ -81,7 +82,7 @@ export const exampleTab = {
 
 | 頂層鍵值 | 負責方 | 說明 |
 |---|---|---|
-| `version`, `settings` (`pinEnabled`, `pin`, `childName`) | `coordinator` | 全站設定與家長鎖密碼 |
+| `version`, `settings` (`pinEnabled`, `pin`, `childName`, `primarySchool`, `locale`) | `coordinator` | 全站設定、家長鎖密碼與介面語言（`zh-Hant`／`zh-Hans`／`en`） |
 | `dashboard` (`targetEvent`, `targetDate`, `milestones`, `checklist`, `dailyQa`) | `area-01-dashboard` | 倒數日程、里程碑、出發清單與「每日一提」中英對照教師提問練習紀錄 |
 | `practicedQuestionIds` | `area-02-skills` | 題庫已練習題目 ID 清單 |
 | `selfIntro` (`zh1`, `zh2`, `en1`, `en2`, `highlights`) | `area-03-profile` | 中英文 1／2 分鐘講稿與 3 項個人亮點 |

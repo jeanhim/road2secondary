@@ -7,6 +7,7 @@ import { getState, getSeedData, saveState } from '../core/store.js';
 import { escapeHtml, getDateOffsetISO } from '../core/utils.js';
 import { showToast } from '../core/ui.js';
 import { on } from '../core/events.js';
+import { tr, tText, tEnum } from '../core/i18n.js';
 
 const DEFAULT_GACHA_ILLUSTRATION = 'assets/encouragements/gacha-cover.webp';
 const DEFAULT_GACHA_ALT = '能量扭蛋機等待抽出老師打氣卡';
@@ -160,7 +161,7 @@ export function updateFavoriteButtonState() {
     btn.disabled = true;
     btn.classList.remove('is-favorited');
     btn.setAttribute('aria-pressed', 'false');
-    btn.textContent = '☆ 收藏這張卡';
+    btn.textContent = tr('☆ 收藏這張卡', '☆ Save Card');
     return;
   }
   const state = getState();
@@ -169,7 +170,7 @@ export function updateFavoriteButtonState() {
   btn.disabled = false;
   btn.classList.toggle('is-favorited', isFav);
   btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
-  btn.textContent = isFav ? '⭐ 已收藏' : '☆ 收藏這張卡';
+  btn.textContent = isFav ? tr('⭐ 已收藏', '⭐ Saved') : tr('☆ 收藏這張卡', '☆ Save Card');
 }
 
 export function resetStageToWelcome() {
@@ -177,14 +178,14 @@ export function resetStageToWelcome() {
   setIllustrationImage(
     document.getElementById('gacha-illustration'),
     DEFAULT_GACHA_ILLUSTRATION,
-    DEFAULT_GACHA_ALT
+    tr(DEFAULT_GACHA_ALT, 'Boost capsule waiting to draw a teacher card')
   );
   const tagEl = document.getElementById('gacha-tag');
   const authorEl = document.getElementById('gacha-author');
   const msgEl = document.getElementById('gacha-message');
-  if (tagEl) tagEl.textContent = DEFAULT_WELCOME_TAG;
-  if (authorEl) authorEl.textContent = DEFAULT_WELCOME_AUTHOR;
-  if (msgEl) msgEl.textContent = DEFAULT_WELCOME_MESSAGE;
+  if (tagEl) tagEl.textContent = tr(DEFAULT_WELCOME_TAG, "Teacher's Blessing");
+  if (authorEl) authorEl.textContent = tr(DEFAULT_WELCOME_AUTHOR, 'From: Class Teacher');
+  if (msgEl) msgEl.textContent = tr(DEFAULT_WELCOME_MESSAGE, 'Tap the button below to draw a special encouragement note from your teachers!');
   updateFavoriteButtonState();
 }
 
@@ -196,14 +197,14 @@ export function displayQuoteInStage(quote, { animate = true, confetti = false, r
   setIllustrationImage(
     document.getElementById('gacha-illustration'),
     snap.illustration,
-    snap.illustrationAlt
+    tText(snap.illustrationAlt)
   );
   const tagEl = document.getElementById('gacha-tag');
   const authorEl = document.getElementById('gacha-author');
   const msgEl = document.getElementById('gacha-message');
-  if (tagEl) tagEl.textContent = snap.tag;
-  if (authorEl) authorEl.textContent = `來自：${snap.author}`;
-  if (msgEl) msgEl.textContent = snap.message;
+  if (tagEl) tagEl.textContent = tText(snap.tag);
+  if (authorEl) authorEl.textContent = tr(`來自：${tText(snap.author)}`, `From: ${tText(snap.author)}`);
+  if (msgEl) msgEl.textContent = tText(snap.message);
 
   const card = document.getElementById('gacha-card-display');
   if (card && animate) {
@@ -243,7 +244,7 @@ export function toggleFavoriteQuote(quoteId) {
   if (existsIdx >= 0) {
     col.favoriteIds.splice(existsIdx, 1);
     saveState();
-    showToast('已從打氣卡收藏簿移除');
+    showToast(tr('已從打氣卡收藏簿移除', 'Removed from your saved cards.'));
   } else {
     col.snapshots[quoteId] = quote;
     col.favoriteIds = [quoteId, ...col.favoriteIds.filter(id => id !== quoteId)];
@@ -251,7 +252,7 @@ export function toggleFavoriteQuote(quoteId) {
       col.seenIds.unshift(quoteId);
     }
     saveState();
-    showToast('⭐ 已收藏這張老師打氣卡！');
+    showToast(tr('⭐ 已收藏這張老師打氣卡！', '⭐ Saved to your collection!'));
   }
 
   updateFavoriteButtonState();
@@ -291,7 +292,10 @@ export function renderQuoteCollection() {
   if (inlineFavCountEl) inlineFavCountEl.textContent = String(validFavItems.length);
   if (seenCountEl) seenCountEl.textContent = String(validSeenItems.length);
   if (badgeEl) {
-    badgeEl.textContent = `已收藏 ${validFavItems.length} 張 · 曾經遇見 ${seenSeedCount} / ${seedQuotes.length} 張`;
+    badgeEl.textContent = tr(
+      `已收藏 ${validFavItems.length} 張 · 曾經遇見 ${seenSeedCount} / ${seedQuotes.length} 張`,
+      `Saved ${validFavItems.length} · Discovered ${seenSeedCount} / ${seedQuotes.length}`
+    );
   }
 
   const group = document.getElementById('collection-filter-group');
@@ -312,16 +316,19 @@ export function renderQuoteCollection() {
     empty.className = 'saved-quote-empty';
     if (collectionView === 'favorites' && validSeenItems.length > 0) {
       empty.innerHTML = `
-        <p>你還未收藏任何打氣卡！剛才曾經顯示過 <strong>${validSeenItems.length}</strong> 張卡，隨時可以去「曾經顯示」補收藏喔。</p>
-        <button type="button" class="btn btn-soft btn-sm" id="btn-empty-to-seen">🕒 查看曾經顯示的卡片</button>
+        <p>${tr(
+          `你還未收藏任何打氣卡！剛才曾經顯示過 <strong>${validSeenItems.length}</strong> 張卡，隨時可以去「曾經顯示」補收藏喔。`,
+          `No favourites saved yet! You’ve seen <strong>${validSeenItems.length}</strong> card(s) — visit "Seen" to save your favourites.`
+        )}</p>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-empty-to-seen">${escapeHtml(tr('🕒 查看曾經顯示的卡片', '🕒 View Seen Cards'))}</button>
       `;
       empty.querySelector('#btn-empty-to-seen')?.addEventListener('click', () => {
         setCollectionView('seen');
       });
     } else if (collectionView === 'seen') {
       empty.innerHTML = `
-        <p>暫時未有抽卡紀錄，按一下上方扭蛋機抽出第一張專屬打氣卡吧！</p>
-        <button type="button" class="btn btn-accent btn-sm" id="btn-empty-draw-seen">✨ 抽第一張打氣卡</button>
+        <p>${escapeHtml(tr('暫時未有抽卡紀錄，按一下上方扭蛋機抽出第一張專屬打氣卡吧！', 'No cards drawn yet — tap the Boost Capsule above to draw your first card!'))}</p>
+        <button type="button" class="btn btn-accent btn-sm" id="btn-empty-draw-seen">${escapeHtml(tr('✨ 抽第一張打氣卡', '✨ Draw First Card'))}</button>
       `;
       empty.querySelector('#btn-empty-draw-seen')?.addEventListener('click', () => {
         drawEncouragementCard();
@@ -329,8 +336,8 @@ export function renderQuoteCollection() {
       });
     } else {
       empty.innerHTML = `
-        <p>收藏簿暫時空空的～抽出喜歡的老師打氣卡後，按「☆ 收藏這張卡」就能永遠留在這裡重溫！</p>
-        <button type="button" class="btn btn-accent btn-sm" id="btn-empty-draw-fav">✨ 立即抽一張打氣卡</button>
+        <p>${escapeHtml(tr('收藏簿暫時空空的～抽出喜歡的老師打氣卡後，按「☆ 收藏這張卡」就能永遠留在這裡重溫！', 'Your collection is empty — draw a card you love and tap "☆ Save Card" to keep it here!'))}</p>
+        <button type="button" class="btn btn-accent btn-sm" id="btn-empty-draw-fav">${escapeHtml(tr('✨ 立即抽一張打氣卡', '✨ Draw a Card Now'))}</button>
       `;
       empty.querySelector('#btn-empty-draw-fav')?.addEventListener('click', () => {
         drawEncouragementCard();
@@ -350,29 +357,29 @@ export function renderQuoteCollection() {
         <img
           class="saved-quote-img"
           src="${escapeHtml(toImgSrc(item.illustration))}"
-          alt="${escapeHtml(item.illustrationAlt)}"
+          alt="${escapeHtml(tText(item.illustrationAlt))}"
           loading="lazy"
           decoding="async"
         >
       </div>
       <div class="saved-quote-body">
         <div class="saved-quote-meta">
-          <span class="badge badge-amber">${escapeHtml(item.tag)}</span>
-          <span class="saved-quote-author">${escapeHtml(item.author)}</span>
+          <span class="badge badge-amber">${escapeHtml(tText(item.tag))}</span>
+          <span class="saved-quote-author">${escapeHtml(tText(item.author))}</span>
         </div>
-        <p class="saved-quote-message">${escapeHtml(item.message)}</p>
+        <p class="saved-quote-message">${escapeHtml(tText(item.message))}</p>
         <div class="saved-quote-actions">
           <button
             type="button"
             class="btn btn-sm ${isFav ? 'btn-fav-active' : 'btn-outline'}"
             data-action="toggle-fav"
             aria-pressed="${isFav ? 'true' : 'false'}"
-          >${isFav ? '⭐ 已收藏' : '☆ 收藏'}</button>
+          >${escapeHtml(isFav ? tr('⭐ 已收藏', '⭐ Saved') : tr('☆ 收藏', '☆ Save'))}</button>
           <button
             type="button"
             class="btn btn-soft btn-sm"
             data-action="replay"
-          >🎁 放回上方重溫</button>
+          >${escapeHtml(tr('🎁 放回上方重溫', '🎁 View on Stage'))}</button>
         </div>
       </div>
     `;
@@ -408,7 +415,7 @@ export function renderCustomQuotes() {
   listEl.innerHTML = '';
 
   if (state.customQuotes.length === 0) {
-    listEl.innerHTML = '<p class="helper-text">暫未新增自訂卡片，老師可以隨時寫張新打氣卡給同學抽！</p>';
+    listEl.innerHTML = `<p class="helper-text">${escapeHtml(tr('暫未新增自訂卡片，老師可以隨時寫張新打氣卡給同學抽！', 'No custom cards yet — teachers can add a warm encouragement card anytime!'))}</p>`;
     return;
   }
 
@@ -417,10 +424,10 @@ export function renderCustomQuotes() {
     row.className = 'custom-quote-item';
     row.innerHTML = `
       <div>
-        <strong>${escapeHtml(q.author)}</strong> · <span class="badge badge-amber">${escapeHtml(q.tag || '加油')}</span>
+        <strong>${escapeHtml(q.author)}</strong> · <span class="badge badge-amber">${escapeHtml(q.tag || tr('加油', 'Boost'))}</span>
         <div style="margin-top:4px;">${escapeHtml(q.message)}</div>
       </div>
-      <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="刪除打氣卡">✕</button>
+      <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="${escapeHtml(tr('刪除打氣卡', 'Delete card'))}">✕</button>
     `;
     row.querySelector('.btn-danger-ghost').addEventListener('click', () => {
       const removed = state.customQuotes[idx];
@@ -458,9 +465,9 @@ export function stopBreathing() {
   const countEl = document.getElementById('breath-countdown');
   const btn = document.getElementById('btn-breath-toggle');
   if (circle) circle.className = 'breath-circle';
-  if (phaseEl) phaseEl.textContent = '準備開始';
+  if (phaseEl) phaseEl.textContent = tr('準備開始', 'Ready');
   if (countEl) countEl.textContent = '4-7-8';
-  if (btn) btn.textContent = '🌬️ 開始深呼吸引導';
+  if (btn) btn.textContent = tr('🌬️ 開始深呼吸引導', '🌬️ Start Breathing');
 }
 
 function runBreathPhase(label, seconds, className) {
@@ -487,22 +494,25 @@ function runBreathCycle() {
   if (!breathRunning) return;
   clearBreathingTimers();
 
-  runBreathPhase('慢慢用鼻吸氣', 4, 'phase-inhale');
+  runBreathPhase(tr('慢慢用鼻吸氣', 'Inhale slowly'), 4, 'phase-inhale');
 
   breathTimeoutIds.push(setTimeout(() => {
     if (!breathRunning) return;
-    runBreathPhase('輕輕閉氣', 7, 'phase-hold');
+    runBreathPhase(tr('輕輕閉氣', 'Hold gently'), 7, 'phase-hold');
   }, 4000));
 
   breathTimeoutIds.push(setTimeout(() => {
     if (!breathRunning) return;
-    runBreathPhase('用口緩緩呼氣', 8, 'phase-exhale');
+    runBreathPhase(tr('用口緩緩呼氣', 'Exhale softly'), 8, 'phase-exhale');
   }, 11000));
 
   breathTimeoutIds.push(setTimeout(() => {
     if (!breathRunning) return;
     breathCycles += 1;
-    document.getElementById('breath-cycle-count').textContent = `已完成 ${breathCycles} 個循環`;
+    document.getElementById('breath-cycle-count').textContent = tr(
+      `已完成 ${breathCycles} 個循環`,
+      `${breathCycles} cycle(s) completed`
+    );
     runBreathCycle();
   }, 19000));
 }
@@ -513,8 +523,8 @@ export function renderRelaxTips() {
   if (!container) return;
   container.innerHTML = (seedData.encouragements.relaxTips || []).map(t => `
     <div class="relax-tip-card">
-      <h4>🌿 ${escapeHtml(t.title)}</h4>
-      <p>${escapeHtml(t.detail)}</p>
+      <h4>🌿 ${escapeHtml(tText(t.title))}</h4>
+      <p>${escapeHtml(tText(t.detail))}</p>
     </div>
   `).join('');
 }
@@ -525,11 +535,11 @@ export function renderAchievements() {
   const badge = document.getElementById('achievements-count-badge');
   if (!wall) return;
 
-  badge.textContent = `已累積 ${state.achievements.length} 個進步`;
+  badge.textContent = tr(`已累積 ${state.achievements.length} 個進步`, `${state.achievements.length} wins logged`);
   wall.innerHTML = '';
 
   if (state.achievements.length === 0) {
-    wall.innerHTML = '<div class="empty-state">尚未記錄成就，每次練習完就在上面記下一個小進步吧！</div>';
+    wall.innerHTML = `<div class="empty-state">${escapeHtml(tr('尚未記錄成就，每次練習完就在上面記下一個小進步吧！', 'No wins logged yet — record a small step after your next practice!'))}</div>`;
     return;
   }
 
@@ -538,13 +548,13 @@ export function renderAchievements() {
     card.className = 'achievement-item';
     card.innerHTML = `
       <div class="achievement-top">
-        <span class="badge badge-mint">${escapeHtml(ach.tag)}</span>
+        <span class="badge badge-mint">${escapeHtml(tEnum('achievementTag', ach.tag))}</span>
         <span class="achievement-date">${escapeHtml(ach.date)}</span>
       </div>
-      <p class="achievement-note">${escapeHtml(ach.note)}</p>
+      <p class="achievement-note">${escapeHtml(tText(ach.note))}</p>
       <div class="achievement-bottom">
         <span>${escapeHtml(ach.stars || '⭐⭐⭐')}</span>
-        <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="刪除紀錄">刪除</button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="${escapeHtml(tr('刪除紀錄', 'Delete win'))}">${escapeHtml(tr('刪除', 'Delete'))}</button>
       </div>
     `;
     card.querySelector('.btn-danger-ghost').addEventListener('click', () => {
@@ -588,7 +598,7 @@ export function setupRelaxZone() {
     e.preventDefault();
     const state = getState();
     const author = document.getElementById('quote-author').value.trim();
-    const tag = document.getElementById('quote-tag').value.trim() || '老師的話';
+    const tag = document.getElementById('quote-tag').value.trim() || tr('老師的話', "Teacher's Note");
     const message = document.getElementById('quote-message').value.trim();
     const illustration = normalizeIllustrationPath(document.getElementById('quote-illustration')?.value);
     if (!author || !message) return;
@@ -608,7 +618,7 @@ export function setupRelaxZone() {
     quoteForm.classList.add('hidden');
 
     displayQuoteInStage(newQuote, { animate: true, confetti: true, recordSeen: true });
-    showToast('💛 老師打氣卡已放入扭蛋機！');
+    showToast(tr('💛 老師打氣卡已放入扭蛋機！', '💛 Custom card added to the Boost Capsule!'));
   });
 
   document.getElementById('btn-breath-toggle')?.addEventListener('click', () => {
@@ -616,7 +626,7 @@ export function setupRelaxZone() {
       stopBreathing();
     } else {
       breathRunning = true;
-      document.getElementById('btn-breath-toggle').textContent = '⏹️ 停止呼吸引導';
+      document.getElementById('btn-breath-toggle').textContent = tr('⏹️ 停止呼吸引導', '⏹️ Stop Breathing');
       runBreathCycle();
     }
   });
@@ -643,7 +653,7 @@ export function setupRelaxZone() {
     document.getElementById('ach-note').value = '';
     saveState();
     renderAchievements();
-    showToast('🏆 已貼上進步成就牆！');
+    showToast(tr('🏆 已貼上進步成就牆！', '🏆 Posted to your Win Wall!'));
   });
 }
 
@@ -651,10 +661,21 @@ export const relaxTab = {
   id: 'relax',
   init: setupRelaxZone,
   render() {
-    if (!currentQuoteId || !resolveQuoteById(currentQuoteId)) {
+    const active = currentQuoteId ? resolveQuoteById(currentQuoteId) : null;
+    if (!active) {
       resetStageToWelcome();
     } else {
-      updateFavoriteButtonState();
+      displayQuoteInStage(active, { animate: false, confetti: false, recordSeen: false });
+    }
+    const cycleEl = document.getElementById('breath-cycle-count');
+    if (cycleEl) {
+      cycleEl.textContent = tr(`已完成 ${breathCycles} 個循環`, `${breathCycles} cycle(s) completed`);
+    }
+    if (!breathRunning) {
+      const phaseEl = document.getElementById('breath-phase-label');
+      const btn = document.getElementById('btn-breath-toggle');
+      if (phaseEl) phaseEl.textContent = tr('準備開始', 'Ready');
+      if (btn) btn.textContent = tr('🌬️ 開始深呼吸引導', '🌬️ Start Breathing');
     }
     renderCustomQuotes();
     renderQuoteCollection();

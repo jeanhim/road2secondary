@@ -12,6 +12,7 @@ import {
   FALLBACK_DATA
 } from './fallback-data.js';
 import { showToast } from './ui-primitives.js';
+import { initLocaleFromCache, normalizeLocale, setLocaleState, tr } from './i18n.js';
 
 export const STORAGE_KEY = 'road2secondary_state_v1';
 export const SCHOOLS_SEED_VERSION = 3;
@@ -36,7 +37,8 @@ export function createDefaultState(loadedSeed) {
       pinEnabled: false, // Unlocked by default on first open per confirmed user plan
       pin: '2026',
       childName: '',
-      primarySchool: ''
+      primarySchool: '',
+      locale: 'zh-Hant'
     },
     dashboard: {
       targetEvent: '下一場模擬 / 正式升中面試',
@@ -106,6 +108,9 @@ export function mergeWithDefaults(parsed, defaults) {
     }
     if (typeof parsed.settings.primarySchool === 'string') {
       merged.settings.primarySchool = parsed.settings.primarySchool;
+    }
+    if (typeof parsed.settings.locale === 'string') {
+      merged.settings.locale = normalizeLocale(parsed.settings.locale);
     }
   }
 
@@ -334,12 +339,22 @@ export function updateGreetingHeader() {
   const name = (state.settings.childName || '').trim();
   const school = (state.settings.primarySchool || '').trim();
   const schoolSuffix = school ? `（${school}）` : '';
+  const schoolSuffixEn = school ? ` (${school})` : '';
   if (name) {
-    el.textContent = `${name}${schoolSuffix}加油！陪伴你走過小六每一步，自信迎接中學新旅程`;
+    el.textContent = tr(
+      `${name}${schoolSuffix}加油！陪伴你走過小六每一步，自信迎接中學新旅程`,
+      `Go ${name}${schoolSuffixEn}! Every P6 step builds confidence for secondary school.`
+    );
   } else if (school) {
-    el.textContent = `陪伴${school}小六每一步成長，用微笑與自信迎接中學新旅程`;
+    el.textContent = tr(
+      `陪伴${school}小六每一步成長，用微笑與自信迎接中學新旅程`,
+      `Walking beside every P6 step at ${school} — smile and welcome secondary school!`
+    );
   } else {
-    el.textContent = '陪伴小六每一步成長，用微笑與自信迎接中學新旅程';
+    el.textContent = tr(
+      '陪伴小六每一步成長，用微笑與自信迎接中學新旅程',
+      'Walking beside every P6 step — smile and welcome secondary school with confidence'
+    );
   }
 }
 
@@ -349,18 +364,23 @@ export function saveState() {
     updateSidebarSummary();
   } catch (err) {
     console.error('Failed to save to localStorage:', err);
-    showToast('本機儲存空間已滿或受限，請使用下方「匯出備份」保留資料。');
+    showToast(tr(
+      '本機儲存空間已滿或受限，請使用下方「匯出備份」保留資料。',
+      'Local storage is full or restricted. Use "Export Data" below to keep a backup.'
+    ));
   }
 }
 
 export function replaceState(parsedData) {
   state = mergeWithDefaults(parsedData, createDefaultState(seedData));
+  setLocaleState(state.settings.locale);
   saveState();
 }
 
 export function resetState() {
   localStorage.removeItem(STORAGE_KEY);
   state = createDefaultState(seedData);
+  setLocaleState(state.settings.locale);
   saveState();
 }
 
@@ -381,4 +401,20 @@ export async function loadInitialCoreData() {
   }
 
   state = loadStateFromStorage();
+  // If user previously switched locale via cache before state had it saved, honour cache
+  const hasSavedLocale = (() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed?.settings?.locale);
+    } catch {
+      return false;
+    }
+  })();
+  if (!hasSavedLocale) {
+    state.settings.locale = initLocaleFromCache();
+  } else {
+    setLocaleState(state.settings.locale);
+  }
 }
