@@ -554,6 +554,310 @@ export function renderDailyTeacherQA() {
   syncDailySpeakButtonsUI();
 }
 
+function getCountdownDiffDays(targetDateStr) {
+  if (!targetDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(targetDateStr)) return null;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const [y, m, d] = targetDateStr.split('-').map(Number);
+  const target = new Date(y, m - 1, d);
+  return Math.round((target.getTime() - today.getTime()) / 86400000);
+}
+
+const DEFAULT_TEACHER_NOTE = {
+  author: '班主任／輔導老師',
+  message: '記住保持真誠微笑、放慢語速，把你最真實的成長故事自然分享出來就已經很棒！',
+  updatedAt: ''
+};
+
+const SPRINT_TASKS = [
+  {
+    id: 'sp-7',
+    day: 7,
+    tag: 'T-7',
+    zh: '定稿中英文 1 分鐘自我介紹，用手機計時順讀 2 次，語速保持自然穩定。',
+    en: 'Finalise your 1-min Chinese & English self-intros and practise reading aloud twice with a timer.'
+  },
+  {
+    id: 'sp-6',
+    day: 6,
+    tag: 'T-6',
+    zh: '打開「目標中學」重溫志願學校的辦學特色、宗教背景與「為何報讀」個人理由。',
+    en: 'Review your starred schools’ features, ethos, and personal “why this school” notes.'
+  },
+  {
+    id: 'sp-5',
+    day: 5,
+    tag: 'T-5',
+    zh: '在「時事好書」溫習 2 則近期時事話題與 1 本最喜歡的好書推介重點。',
+    en: 'Revisit 2 recent news topics and 1 favourite book card in the Prep Hub.'
+  },
+  {
+    id: 'sp-4',
+    day: 4,
+    tag: 'T-4',
+    zh: '前往「實戰練習中心」完成 1 次 8 分鐘全流程模擬面試並填寫 5 維自評量表。',
+    en: 'Complete one 8-minute full mock interview and score yourself with the 5-dimension rubric.'
+  },
+  {
+    id: 'sp-3',
+    day: 3,
+    tag: 'T-3',
+    zh: '在「技巧題庫」加強 3 題不熟的題目，並練習 1 篇朗讀文章＋1 題看圖說話。',
+    en: 'Polish 3 tricky Q-bank questions plus 1 reading-aloud passage and 1 picture prompt.'
+  },
+  {
+    id: 'sp-2',
+    day: 2,
+    tag: 'T-2',
+    zh: '核對並整理個人檔案（Portfolio）與列印「個人面試備忘紙」，檢查所需文件影印本。',
+    en: 'Check your Portfolio pages, print your Interview Cheat Sheet, and gather document copies.'
+  },
+  {
+    id: 'sp-1',
+    day: 1,
+    tag: 'T-1',
+    zh: '對照「出發前清單」執齊書包、熨好校服、確認前往路線，今晚早睡養足精神！',
+    en: 'Pack using the checklist, prepare your uniform, confirm the travel route, and sleep early!'
+  },
+  {
+    id: 'sp-0',
+    day: 0,
+    tag: 'T-0',
+    zh: '做 3 回合 4-7-8 深呼吸，整理儀容微笑出門，把最真實自信的自己帶去面試！',
+    en: 'Take 3 rounds of 4-7-8 breathing, smile warmly, and bring your genuine, confident self!'
+  }
+];
+
+function ensureTeacherNoteState(state) {
+  if (!state.dashboard.teacherNote || typeof state.dashboard.teacherNote !== 'object') {
+    state.dashboard.teacherNote = { ...DEFAULT_TEACHER_NOTE };
+  }
+  return state.dashboard.teacherNote;
+}
+
+function ensureSprintState(state) {
+  if (!Array.isArray(state.dashboard.sprintCheckedIds)) {
+    state.dashboard.sprintCheckedIds = [];
+  }
+  return state.dashboard.sprintCheckedIds;
+}
+
+export function renderTeacherNote() {
+  const authorEl = document.getElementById('teacher-note-author');
+  const updatedEl = document.getElementById('teacher-note-updated');
+  const messageEl = document.getElementById('teacher-note-message');
+  if (!authorEl || !messageEl) return;
+
+  const note = ensureTeacherNoteState(getState());
+  const rawAuthor = note.author || DEFAULT_TEACHER_NOTE.author;
+  const rawMessage = note.message || DEFAULT_TEACHER_NOTE.message;
+  authorEl.textContent = tText(rawAuthor);
+  messageEl.textContent = tText(rawMessage);
+  if (updatedEl) {
+    updatedEl.textContent = note.updatedAt
+      ? tr(`更新於 ${note.updatedAt}`, `Updated ${note.updatedAt}`)
+      : '';
+    updatedEl.classList.toggle('hidden', !note.updatedAt);
+  }
+}
+
+function computeReadinessDimensions(state) {
+  const checkedModules = Array.isArray(state.selfIntro?.checkedModules) ? state.selfIntro.checkedModules.length : 0;
+  const portfolioList = Array.isArray(state.selfIntro?.portfolio) ? state.selfIntro.portfolio : [];
+  const portfolioDone = portfolioList.filter(p => p && p.checked).length;
+  const profileDone = Math.min(checkedModules, 4) + Math.min(portfolioDone, 5);
+  const profileRatio = profileDone / 9;
+
+  const qCount = Array.isArray(state.practicedQuestionIds) ? state.practicedQuestionIds.length : 0;
+  const qRatio = Math.min(qCount, 20) / 20;
+
+  const readingCount = Array.isArray(state.practicedReadingIds) ? state.practicedReadingIds.length : 0;
+  const readingRatio = Math.min(readingCount, 14) / 14;
+
+  const schools = Array.isArray(state.schools) ? state.schools : [];
+  const starredCount = schools.filter(s => s && s.priority).length;
+  const notedCount = schools.filter(s => s && (String(s.whyThisSchool || '').trim() || String(s.interviewNotes || '').trim())).length;
+  const schoolRatio = (Math.min(starredCount, 2) / 2) * 0.5 + (Math.min(notedCount, 3) / 3) * 0.5;
+
+  const readNewsCount = Array.isArray(state.prep?.readNewsIds) ? state.prep.readNewsIds.length : 0;
+  const booksCount = Array.isArray(state.prep?.books) ? state.prep.books.length : 0;
+  const prepRatio = (Math.min(readNewsCount, 6) / 6) * 0.5 + (Math.min(booksCount, 2) / 2) * 0.5;
+
+  const rubricCount = Array.isArray(state.practiceRubrics) ? state.practiceRubrics.length : 0;
+  const achCount = Array.isArray(state.achievements) ? state.achievements.length : 0;
+  const practiceRatio = (Math.min(rubricCount, 2) / 2) * 0.5 + (Math.min(achCount, 3) / 3) * 0.5;
+
+  return [
+    {
+      id: 'profile',
+      icon: '🗣️',
+      title: tr('自我介紹與檔案', 'Self-Intro & Portfolio'),
+      pct: Math.round(profileRatio * 100),
+      detail: tr(`${profileDone} / 9 項完成（4 模組＋5 頁檔案）`, `${profileDone} / 9 done (4 modules + 5 pages)`),
+      advice: tr('勾選自介結構模組與個人檔案規劃清單，再列印一頁面試備忘紙！', 'Complete your 4-module intro guide and portfolio checklist, then print your Cheat Sheet!'),
+      action: () => switchTab('profile')
+    },
+    {
+      id: 'qbank',
+      icon: '📚',
+      title: tr('分類面試題庫', 'Interview Q-Bank'),
+      pct: Math.round(qRatio * 100),
+      detail: tr(`${Math.min(qCount, 20)} / 20 題目標`, `${Math.min(qCount, 20)} / 20 target`),
+      advice: tr('每天練習 2 至 3 題高頻題目並勾選「已練習」，累積答題信心！', 'Practise 2–3 key questions a day and mark them done to build fluency!'),
+      action: () => switchTab('skills', { subtab: 'qbank' })
+    },
+    {
+      id: 'reading',
+      icon: '📖',
+      title: tr('朗讀與看圖說話', 'Reading & Picture'),
+      pct: Math.round(readingRatio * 100),
+      detail: tr(`${Math.min(readingCount, 14)} / 14 篇完成`, `${Math.min(readingCount, 14)} / 14 done`),
+      advice: tr('朗讀中英文短文留意停頓標記，再練 1 題看圖說話訓練即時組織力！', 'Practise pause marks on reading passages and 1 picture-description prompt!'),
+      action: () => switchTab('skills', { subtab: 'reading-picture' })
+    },
+    {
+      id: 'schools',
+      icon: '🏫',
+      title: tr('目標中學志願', 'Target Schools'),
+      pct: Math.round(schoolRatio * 100),
+      detail: tr(`已標記 ${starredCount} 志願・${notedCount} 校筆記`, `${starredCount} starred · ${notedCount} notes`),
+      advice: tr('先標記自行第 1／2 志願，並寫下「為何想報讀」的個人理由！', 'Star your DP #1/#2 choices and jot down genuine “why this school” notes!'),
+      action: () => switchTab('schools')
+    },
+    {
+      id: 'prep',
+      icon: '📰',
+      title: tr('時事與好書卡', 'News & Books'),
+      pct: Math.round(prepRatio * 100),
+      detail: tr(`已讀 ${readNewsCount} 則・${booksCount} 本好書`, `${readNewsCount} news · ${booksCount} books`),
+      advice: tr('閱讀最新時事並標記已讀，整理 2 本好書推介卡備用！', 'Read and check off daily news and polish at least 2 book cards!'),
+      action: () => switchTab('prep')
+    },
+    {
+      id: 'practice',
+      icon: '🎙️',
+      title: tr('模擬評分與成就', 'Mock & Wins'),
+      pct: Math.round(practiceRatio * 100),
+      detail: tr(`${rubricCount} 次自評・${achCount} 項成就`, `${rubricCount} rubrics · ${achCount} wins`),
+      advice: tr('啟動 8 分鐘全流程模擬並填寫 5 維評分，把進步貼上成就牆！', 'Run an 8-min full mock, fill out the 5-dim rubric, and log a win!'),
+      action: () => switchTab('practice')
+    }
+  ];
+}
+
+export function renderReadinessDashboard() {
+  const grid = document.getElementById('readiness-dimensions-grid');
+  const overallBadge = document.getElementById('readiness-overall-badge');
+  const masterBar = document.getElementById('readiness-master-bar');
+  const nextBox = document.getElementById('readiness-next-action');
+  if (!grid) return;
+
+  const dims = computeReadinessDimensions(getState());
+  const overallPct = Math.round(dims.reduce((sum, d) => sum + d.pct, 0) / dims.length);
+
+  if (overallBadge) {
+    overallBadge.textContent = tr(`整體進度 ${overallPct}%`, `Overall ${overallPct}%`);
+    overallBadge.className = `badge ${overallPct >= 80 ? 'badge-mint' : overallPct >= 40 ? 'badge-sky' : 'badge-amber'}`;
+  }
+  if (masterBar) {
+    masterBar.style.width = `${overallPct}%`;
+  }
+
+  grid.innerHTML = '';
+  dims.forEach(dim => {
+    const tone = dim.pct >= 80 ? 'is-strong' : dim.pct >= 40 ? 'is-mid' : 'is-start';
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `readiness-dim-card ${tone}`;
+    card.dataset.dimId = dim.id;
+    card.innerHTML = `
+      <div class="readiness-dim-head">
+        <span class="readiness-dim-title">${dim.icon} ${escapeHtml(dim.title)}</span>
+        <span class="readiness-dim-pct">${dim.pct}%</span>
+      </div>
+      <div class="progress-track readiness-dim-track">
+        <div class="progress-fill" style="width: ${dim.pct}%;"></div>
+      </div>
+      <span class="readiness-dim-detail">${escapeHtml(dim.detail)}</span>
+    `;
+    card.addEventListener('click', () => dim.action());
+    grid.appendChild(card);
+  });
+
+  if (nextBox) {
+    const lowest = [...dims].sort((a, b) => a.pct - b.pct)[0];
+    if (overallPct >= 100) {
+      nextBox.innerHTML = `
+        <div class="readiness-next-copy">
+          <span class="readiness-next-kicker">${escapeHtml(tr('🎉 備戰狀態滿分！', '🎉 100% Ready!'))}</span>
+          <p class="readiness-next-text">${escapeHtml(tr('6 大維度全部達標！記得保持微笑、早點休息，帶著平常心去迎接面試吧。', 'All 6 dimensions are complete! Keep smiling, rest well, and trust your preparation.'))}</p>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" id="btn-readiness-next-cta">${escapeHtml(tr('抽張打氣卡 →', 'Draw Encouragement →'))}</button>
+      `;
+      nextBox.querySelector('#btn-readiness-next-cta')?.addEventListener('click', () => switchTab('relax'));
+    } else {
+      nextBox.innerHTML = `
+        <div class="readiness-next-copy">
+          <span class="readiness-next-kicker">${escapeHtml(tr(`💡 今日最推薦先加強：${lowest.icon} ${lowest.title}（${lowest.pct}%）`, `💡 Recommended Next Step: ${lowest.icon} ${lowest.title} (${lowest.pct}%)`))}</span>
+          <p class="readiness-next-text">${escapeHtml(lowest.advice)}</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-readiness-next-cta">${escapeHtml(tr('立即前往 →', 'Go Now →'))}</button>
+      `;
+      nextBox.querySelector('#btn-readiness-next-cta')?.addEventListener('click', () => lowest.action());
+    }
+  }
+}
+
+export function renderSprintChecklist() {
+  const container = document.getElementById('sprint-checklist-items');
+  const badge = document.getElementById('sprint-progress-badge');
+  const bar = document.getElementById('sprint-progress-bar');
+  if (!container) return;
+
+  const state = getState();
+  const checkedIds = new Set(ensureSprintState(state));
+  const diffDays = getCountdownDiffDays(state.dashboard?.targetDate);
+  const doneCount = SPRINT_TASKS.filter(t => checkedIds.has(t.id)).length;
+  const pct = Math.round((doneCount / SPRINT_TASKS.length) * 100);
+
+  if (badge) {
+    badge.textContent = tr(`已完成 ${doneCount} / ${SPRINT_TASKS.length} 項`, `${doneCount} / ${SPRINT_TASKS.length} Done`);
+    badge.className = `badge ${doneCount === SPRINT_TASKS.length ? 'badge-mint' : 'badge-amber'}`;
+  }
+  if (bar) {
+    bar.style.width = `${pct}%`;
+  }
+
+  container.innerHTML = '';
+  SPRINT_TASKS.forEach(task => {
+    const isChecked = checkedIds.has(task.id);
+    const isToday = diffDays !== null && diffDays >= 0 && diffDays <= 7 && diffDays === task.day;
+    const row = document.createElement('label');
+    row.className = `sprint-item${isChecked ? ' is-done' : ''}${isToday ? ' is-today' : ''}`;
+    row.dataset.sprintId = task.id;
+    row.innerHTML = `
+      <input type="checkbox" class="sprint-checkbox" ${isChecked ? 'checked' : ''} aria-label="${escapeHtml(task.tag)}">
+      <span class="sprint-day-pill">${escapeHtml(task.tag)}</span>
+      <span class="sprint-text">${escapeHtml(tr(task.zh, task.en))}</span>
+      ${isToday ? `<span class="badge badge-amber sprint-today-badge">${escapeHtml(tr('🔥 今日衝刺', '🔥 Today'))}</span>` : ''}
+    `;
+    const cb = row.querySelector('input[type="checkbox"]');
+    cb.addEventListener('change', () => {
+      const curState = getState();
+      const list = new Set(ensureSprintState(curState));
+      if (cb.checked) {
+        list.add(task.id);
+      } else {
+        list.delete(task.id);
+      }
+      curState.dashboard.sprintCheckedIds = SPRINT_TASKS.map(t => t.id).filter(id => list.has(id));
+      saveState();
+      renderSprintChecklist();
+    });
+    container.appendChild(row);
+  });
+}
+
 export function renderCountdown() {
   const state = getState();
   const titleEl = document.getElementById('countdown-event-title');
@@ -570,11 +874,7 @@ export function renderCountdown() {
   if (titleEl) titleEl.textContent = tr(`距離「${targetName}」`, targetName);
   if (dateEl) dateEl.textContent = tr(`目標日期：${targetDateStr}`, `Target date: ${targetDateStr}`);
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const [y, m, d] = targetDateStr.split('-').map(Number);
-  const target = new Date(y, m - 1, d);
-  const diffDays = Math.round((target.getTime() - today.getTime()) / 86400000);
+  const diffDays = getCountdownDiffDays(targetDateStr) ?? 0;
 
   if (diffDays > 0) {
     daysEl.textContent = String(diffDays);
@@ -768,8 +1068,52 @@ export function setupDashboard() {
     state.dashboard.targetDate = document.getElementById('input-target-date').value;
     saveState();
     renderCountdown();
+    renderSprintChecklist();
     editForm.classList.add('hidden');
     showToast(tr('📅 已更新倒數目標日期！', '📅 Target date updated!'));
+  });
+
+  // Pinned Teacher Note edit form
+  const teacherNoteForm = document.getElementById('teacher-note-form');
+  const teacherNoteDisplay = document.getElementById('teacher-note-display');
+  document.getElementById('btn-edit-teacher-note')?.addEventListener('click', () => {
+    const note = ensureTeacherNoteState(getState());
+    document.getElementById('input-teacher-author').value = note.author || DEFAULT_TEACHER_NOTE.author;
+    document.getElementById('input-teacher-message').value = note.message || '';
+    teacherNoteDisplay?.classList.add('hidden');
+    teacherNoteForm?.classList.remove('hidden');
+    document.getElementById('input-teacher-message')?.focus();
+  });
+
+  document.getElementById('btn-cancel-teacher-note')?.addEventListener('click', () => {
+    teacherNoteForm?.classList.add('hidden');
+    teacherNoteDisplay?.classList.remove('hidden');
+  });
+
+  teacherNoteForm?.addEventListener('submit', e => {
+    e.preventDefault();
+    const state = getState();
+    const note = ensureTeacherNoteState(state);
+    const author = document.getElementById('input-teacher-author').value.trim();
+    const message = document.getElementById('input-teacher-message').value.trim();
+    if (!message) return;
+    note.author = (author || DEFAULT_TEACHER_NOTE.author).slice(0, 30);
+    note.message = message.slice(0, 240);
+    note.updatedAt = getHKDateISO();
+    saveState();
+    renderTeacherNote();
+    teacherNoteForm.classList.add('hidden');
+    teacherNoteDisplay?.classList.remove('hidden');
+    showToast(tr('📌 已更新老師重點提醒！', '📌 Teacher note updated!'));
+  });
+
+  // 7-Day Sprint reset
+  document.getElementById('btn-reset-sprint')?.addEventListener('click', () => {
+    const state = getState();
+    state.dashboard.sprintCheckedIds = [];
+    saveState();
+    renderSprintChecklist();
+    showToast(tr('已重設 7 天衝刺清單勾選狀態', 'Sprint checklist reset.'));
   });
 
   // Milestones add form
@@ -829,9 +1173,16 @@ export const dashboardTab = {
   init: setupDashboard,
   render() {
     renderCountdown();
+    renderTeacherNote();
     renderDailyTeacherQA();
+    renderReadinessDashboard();
     renderMilestones();
     renderChecklist();
+    renderSprintChecklist();
+  },
+  onActivate() {
+    renderReadinessDashboard();
+    renderSprintChecklist();
   },
   onDeactivate() {
     stopDailyQaSpeech();

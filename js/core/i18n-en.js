@@ -95,6 +95,22 @@ export const EN_DOM_TEXT = {
   '🎒 面試當日出發前清單': '🎒 Interview Day Departure Checklist',
   '出門前逐項核對，安心不漏帶任何物件':
     'Tick off every item before heading out so nothing gets left behind',
+  '👨‍🏫 老師給你的重點提醒': '👨‍🏫 Pinned Note from Teacher',
+  '✏️ 編輯叮嚀': '✏️ Edit Note',
+  '老師／家長署名': 'Teacher / Parent Name',
+  '例如：班主任 陳老師': 'e.g. Ms. Chan (Class Teacher)',
+  '重點提醒內容': 'Reminder Message',
+  '寫下 1–2 句專屬提醒或鼓勵...': 'Write 1–2 warm reminders or tips...',
+  '儲存提醒': 'Save Note',
+  '📊 升中備戰準備度總覽（6 大維度）': '📊 S1 Readiness Dashboard (6 Dimensions)',
+  '自動整合你在各分頁的練習進度，一眼看清整體底氣與今日最推薦先做的一件事！':
+    'Automatically tracks your progress across all tabs and recommends your best next step.',
+  '整體進度 0%': 'Overall 0%',
+  '🔥 面試前 7 天衝刺清單（T-7 至 T-0）': '🔥 7-Day Pre-Interview Sprint (T-7 to T-0)',
+  '越接近面試日越要放鬆有節奏，每日完成 1 件微任務就已經很足夠！':
+    'Stay calm and steady during interview week — one small task a day is plenty!',
+  '已完成 0 / 8 項': 'Done 0 / 8',
+  '重設衝刺': 'Reset Sprint',
   '重設勾選': 'Reset Checks',
   '已完成 0 / 7 項': 'Completed 0 / 7',
   '新增': 'Add',
@@ -224,6 +240,21 @@ export const EN_DOM_TEXT = {
   '🌟 個人亮點與延伸提問預判（Top 3）': '🌟 Top 3 Personal Highlights & Follow-Up Prep',
   '考官最喜歡從你提到的活動或獎項追問細節！預先和老師或同學模擬答一次更穩陣':
     'Examiners love asking follow-ups on activities or awards you mention — rehearse them ahead!',
+  '🖨️ 預覽／列印面試小抄': '🖨️ Preview / Print Cheat Sheet',
+  '📁 升中個人檔案（Portfolio）精簡整理清單': '📁 S1 Portfolio Planner (4–8 Pages)',
+  '建議精簡在 4–8 頁重點呈現（先核對目標中學指引，部分官津中學不收取厚重個人檔案）':
+    'Keep it concise at 4–8 pages (always check school rules — some aided schools do not accept bulky folders).',
+  '已準備 0 / 5 項': 'Ready 0 / 5',
+  '🖨️ 一鍵列印／匯出 PDF「個人面試備忘小抄」': '🖨️ Print / Export PDF Interview Cheat Sheet',
+  '自動把中英文自介、Top 3 亮點、選校理由、好書摘要、Portfolio 與出發清單濃縮成清晰 A4 備忘紙，方便候場溫習或交給老師批改！':
+    'Automatically compiles your intro, highlights, target schools, book notes, portfolio, and checklist into a clean A4 summary!',
+  '1 分鐘版講稿': '1-Min Intro Drafts',
+  '2 分鐘版講稿': '2-Min Intro Drafts',
+  '選擇小抄自介版本': 'Select cheat sheet intro version',
+  '👁️ 預覽小抄內容': '👁️ Preview Sheet',
+  '🖨️ 立即列印 / 存為 PDF': '🖨️ Print / Save PDF',
+  '小提示：按列印後，於目的地選擇「另存為 PDF」即可離線儲存到手機或平板！':
+    'Tip: In the print dialog, choose "Save as PDF" to keep an offline copy on your phone or tablet!',
 
   // Tab 4: Target Schools
   '🏫 目標中學資訊與選校理由筆記': '🏫 Target Schools & Personal Notes',

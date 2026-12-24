@@ -668,4 +668,305 @@
   }
 }
 
+/* ---------- Pinned Teacher Reminder Note ---------- */
+.teacher-note-card {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 100%);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  border-left: 5px solid #D97706;
+}
+
+.teacher-note-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.teacher-note-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.teacher-note-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.teacher-note-author {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #92400E;
+}
+
+.teacher-note-updated {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.teacher-note-message {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #451A03;
+  line-height: 1.62;
+  word-break: break-word;
+}
+
+/* ---------- 6-Dimension Readiness Dashboard ---------- */
+.readiness-master-wrap {
+  margin-bottom: 14px;
+}
+
+.readiness-master-track {
+  height: 12px;
+}
+
+.readiness-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.readiness-dim-card {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-cream);
+  cursor: pointer;
+  color: var(--forest);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  min-width: 0;
+}
+
+.readiness-dim-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(74, 134, 240, 0.45);
+  box-shadow: 0 6px 14px rgba(30, 58, 95, 0.08);
+}
+
+.readiness-dim-card.is-strong {
+  background: #F0FDF8;
+  border-color: rgba(22, 163, 127, 0.42);
+}
+
+.readiness-dim-card.is-mid {
+  background: #F0F7FF;
+  border-color: rgba(59, 130, 246, 0.34);
+}
+
+.readiness-dim-card.is-start {
+  background: #FFFBF0;
+  border-color: rgba(217, 119, 6, 0.30);
+}
+
+.readiness-dim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.readiness-dim-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--stm-navy);
+  min-width: 0;
+}
+
+.readiness-dim-pct {
+  font-family: 'Nunito', var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--stm-navy);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.readiness-dim-card.is-strong .readiness-dim-pct {
+  color: var(--stm-green-deep);
+}
+
+.readiness-dim-card.is-start .readiness-dim-pct {
+  color: #B45309;
+}
+
+.readiness-dim-track {
+  height: 7px;
+}
+
+.readiness-dim-detail {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.readiness-next-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: #EEF6FF;
+  border: 1px solid rgba(37, 99, 235, 0.24);
+}
+
+.readiness-next-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.readiness-next-kicker {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--stm-navy);
+}
+
+.readiness-next-text {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--forest);
+  line-height: 1.5;
+}
+
+/* ---------- 7-Day Pre-Interview Sprint Checklist ---------- */
+.sprint-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sprint-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-cream);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  min-width: 0;
+}
+
+.sprint-item:hover {
+  border-color: rgba(74, 134, 240, 0.45);
+}
+
+.sprint-item.is-done {
+  background: #F0FDF8;
+  border-color: rgba(22, 163, 127, 0.42);
+}
+
+.sprint-item.is-done .sprint-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.sprint-item.is-today {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 2px solid #D97706;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.14);
+}
+
+.sprint-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--stm-green);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.sprint-day-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--stm-navy);
+  color: #FFFFFF;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sprint-item.is-today .sprint-day-pill {
+  background: #D97706;
+}
+
+.sprint-item.is-done .sprint-day-pill {
+  background: var(--stm-green);
+}
+
+.sprint-text {
+  font-size: 0.86rem;
+  color: var(--forest);
+  line-height: 1.48;
+  flex: 1;
+  min-width: 0;
+}
+
+.sprint-today-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .readiness-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sprint-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .readiness-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-note-display,
+  .readiness-next-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .teacher-note-display .btn,
+  .readiness-next-box .btn {
+    width: 100%;
+  }
+
+  .sprint-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .sprint-text {
+    flex-basis: calc(100% - 86px);
+  }
+}
+
+
 

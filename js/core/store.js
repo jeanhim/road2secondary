@@ -48,7 +48,13 @@ export function createDefaultState(loadedSeed) {
       dailyQa: {
         completedByDate: {},
         loggedAchievementDates: []
-      }
+      },
+      teacherNote: {
+        author: '班主任／輔導老師',
+        message: '記住保持真誠微笑、放慢語速，把你最真實的成長故事自然分享出來就已經很棒！',
+        updatedAt: ''
+      },
+      sprintCheckedIds: []
     },
     practicedQuestionIds: [],
     practicedReadingIds: [],
@@ -59,7 +65,14 @@ export function createDefaultState(loadedSeed) {
       en1: DEFAULT_INTRO_TEMPLATES.en1,
       en2: DEFAULT_INTRO_TEMPLATES.en2,
       highlights: structuredClone(DEFAULT_HIGHLIGHTS),
-      checkedModules: []
+      checkedModules: [],
+      portfolio: [
+        { id: 'pf-cover', checked: false, note: '' },
+        { id: 'pf-academic', checked: false, note: '' },
+        { id: 'pf-service', checked: false, note: '' },
+        { id: 'pf-awards', checked: false, note: '' },
+        { id: 'pf-community', checked: false, note: '' }
+      ]
     },
     schools: structuredClone(loadedSeed.schools.schools || []),
     prep: {
@@ -153,6 +166,24 @@ export function mergeWithDefaults(parsed, defaults) {
         ];
       }
     }
+    if (parsed.dashboard.teacherNote && typeof parsed.dashboard.teacherNote === 'object') {
+      const tn = parsed.dashboard.teacherNote;
+      if (typeof tn.author === 'string') {
+        merged.dashboard.teacherNote.author = tn.author.trim().slice(0, 30) || merged.dashboard.teacherNote.author;
+      }
+      if (typeof tn.message === 'string' && tn.message.trim()) {
+        merged.dashboard.teacherNote.message = tn.message.trim().slice(0, 240);
+      }
+      if (typeof tn.updatedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(tn.updatedAt.trim())) {
+        merged.dashboard.teacherNote.updatedAt = tn.updatedAt.trim();
+      }
+    }
+    if (Array.isArray(parsed.dashboard.sprintCheckedIds)) {
+      const validSprintIds = new Set(['sp-7', 'sp-6', 'sp-5', 'sp-4', 'sp-3', 'sp-2', 'sp-1', 'sp-0']);
+      merged.dashboard.sprintCheckedIds = [
+        ...new Set(parsed.dashboard.sprintCheckedIds.filter(id => typeof id === 'string' && validSprintIds.has(id)))
+      ];
+    }
   }
 
   if (Array.isArray(parsed.practicedQuestionIds)) {
@@ -183,6 +214,23 @@ export function mergeWithDefaults(parsed, defaults) {
       merged.selfIntro.checkedModules = [...new Set(
         parsed.selfIntro.checkedModules.filter(k => typeof k === 'string' && validKeys.has(k))
       )];
+    }
+    if (Array.isArray(parsed.selfIntro.portfolio)) {
+      const byId = new Map();
+      parsed.selfIntro.portfolio.forEach(item => {
+        if (item && typeof item === 'object' && typeof item.id === 'string') {
+          byId.set(item.id.trim(), item);
+        }
+      });
+      merged.selfIntro.portfolio = defaults.selfIntro.portfolio.map(defItem => {
+        const saved = byId.get(defItem.id);
+        if (!saved) return { ...defItem };
+        return {
+          id: defItem.id,
+          checked: Boolean(saved.checked),
+          note: typeof saved.note === 'string' ? saved.note.trim().slice(0, 120) : ''
+        };
+      });
     }
   }
 
