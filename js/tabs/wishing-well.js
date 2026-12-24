@@ -5,6 +5,7 @@
 import { getState, saveState } from '../core/store.js';
 import { escapeHtml, fetchJsonSafe, getDateOffsetISO, safeHttpUrl } from '../core/utils.js';
 import { showToast } from '../core/ui.js';
+import { tr, tText, tEnum, isEnglish } from '../core/i18n.js';
 
 const DEFAULT_CONFIG = {
   adminEmail: 'nch@stmatthew.edu.hk',
@@ -20,47 +21,86 @@ const DEFAULT_CONFIG = {
 };
 
 const VERSES = [
-  { text: '你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。', ref: '馬太福音 7:7' },
-  { text: '應當一無掛慮，只要凡事藉著禱告、祈求，和感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。', ref: '腓立比書 4:6–7' },
-  { text: '你當剛強壯膽！不要懼怕，也不要驚惶；因為你無論往哪裡去，耶和華你的神必與你同在。', ref: '約書亞記 1:9' },
-  { text: '人心籌算自己的道路；惟耶和華指引他的腳步。', ref: '箴言 16:9' },
-  { text: '你出你入，耶和華要保護你，從今時直到永遠。', ref: '詩篇 121:8' }
+  {
+    text: '你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。',
+    ref: '馬太福音 7:7',
+    textEn: 'Ask and it will be given to you; seek and you will find; knock and the door will be opened.',
+    refEn: 'Matthew 7:7'
+  },
+  {
+    text: '應當一無掛慮，只要凡事藉著禱告、祈求，和感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。',
+    ref: '腓立比書 4:6–7',
+    textEn: 'Do not worry about anything — bring every request to God with prayer and thanks, and His peace will guard your heart.',
+    refEn: 'Philippians 4:6–7'
+  },
+  {
+    text: '你當剛強壯膽！不要懼怕，也不要驚惶；因為你無論往哪裡去，耶和華你的神必與你同在。',
+    ref: '約書亞記 1:9',
+    textEn: 'Be strong and courageous! Do not be afraid, for God goes with you wherever you go.',
+    refEn: 'Joshua 1:9'
+  },
+  {
+    text: '人心籌算自己的道路；惟耶和華指引他的腳步。',
+    ref: '箴言 16:9',
+    textEn: 'We plan our path in our hearts, and God guides every step we take.',
+    refEn: 'Proverbs 16:9'
+  },
+  {
+    text: '你出你入，耶和華要保護你，從今時直到永遠。',
+    ref: '詩篇 121:8',
+    textEn: 'God watches over your going out and coming in, now and always.',
+    refEn: 'Psalm 121:8'
+  }
 ];
 
 const PRAYER_TEMPLATES = [
   {
     label: '🙏 求平安與自信',
-    text: '天父，祈求祢在我準備升中面試的日子賜我平靜的心與自信，讓我放鬆微笑、真誠發揮所長！阿們。'
+    labelEn: '🙏 Peace & Confidence',
+    text: '天父，祈求祢在我準備升中面試的日子賜我平靜的心與自信，讓我放鬆微笑、真誠發揮所長！阿們。',
+    textEn: 'Heavenly Father, please grant me a calm heart and confidence as I prepare for my S1 interviews, so I can smile and do my best. Amen.'
   },
   {
     label: '🏫 期盼升上心儀中學',
-    text: '天父，我把升中選校交託在祢手裡，期盼可以升上心儀的中學，在那裡遇見好老師與好朋友，快樂成長！阿們。'
+    labelEn: '🏫 Dream Secondary School',
+    text: '天父，我把升中選校交託在祢手裡，期盼可以升上心儀的中學，在那裡遇見好老師與好朋友，快樂成長！阿們。',
+    textEn: 'Heavenly Father, I place my school choices in Your hands. I hope to join my dream school, meet kind teachers and friends, and grow happily. Amen.'
   },
   {
     label: '🗣️ 英文對答更流暢',
-    text: '天父，求祢賜我智慧與勇氣，讓我在英文面試和小組討論時能夠清楚表達想法、不怕講錯，愈講愈自然！阿們。'
+    labelEn: '🗣️ Fluent English Speaking',
+    text: '天父，求祢賜我智慧與勇氣，讓我在英文面試和小組討論時能夠清楚表達想法、不怕講錯，愈講愈自然！阿們。',
+    textEn: 'Heavenly Father, give me wisdom and courage to speak English clearly and naturally in interviews without fearing mistakes. Amen.'
   },
   {
     label: '💛 感恩家人師長',
-    text: '天父，感謝爸爸媽媽和聖馬太小學老師一直用心陪伴與鼓勵我。無論派位結果如何，我都相信祢會為我安排最好的道路！阿們。'
+    labelEn: '💛 Thanks for Family & Teachers',
+    text: '天父，感謝爸爸媽媽和聖馬太小學老師一直用心陪伴與鼓勵我。無論派位結果如何，我都相信祢會為我安排最好的道路！阿們。',
+    textEn: 'Heavenly Father, thank You for my parents and teachers who support me. Whatever the result, I trust You have the best path for me. Amen.'
   }
 ];
 
 const ADMIN_TEMPLATES = [
   {
     label: '🏫 新增中學資訊',
+    labelEn: '🏫 Add School Info',
     topic: '新增目標中學資料',
-    text: '希望管理員可以加入更多九龍區／港島區目標中學的面試形式、校風及常見問題參考。'
+    text: '希望管理員可以加入更多九龍區／港島區目標中學的面試形式、校風及常見問題參考。',
+    textEn: 'Please add more info on interview formats, ethos, and common questions for target Kowloon / HK Island schools.'
   },
   {
     label: '🎯 補充中英面試題',
+    labelEn: '🎯 More Bilingual Questions',
     topic: '補充面試題庫／答題示範',
-    text: '希望管理員可以補充更多處境解難題及中英文雙語答題示範，方便我們在家跟讀練習！'
+    text: '希望管理員可以補充更多處境解難題及中英文雙語答題示範，方便我們在家跟讀練習！',
+    textEn: 'Please add more situational prompts and bilingual sample answers for home practice!'
   },
   {
     label: '✨ 建議網站新功能',
+    labelEn: '✨ Suggest New Feature',
     topic: '網站新功能許願',
-    text: '希望網站可以加入更多互動小工具，例如升中派位問答懶人包或面試前 7 日溫習清單。'
+    text: '希望網站可以加入更多互動小工具，例如升中派位問答懶人包或面試前 7 日溫習清單。',
+    textEn: 'It would be great to have more interactive tools like an S1 allocation FAQ or a 7-day countdown checklist.'
   }
 ];
 
@@ -220,14 +260,14 @@ function renderTemplates() {
   const prayerWrap = document.getElementById('wish-prayer-templates');
   if (prayerWrap) {
     prayerWrap.innerHTML = PRAYER_TEMPLATES.map((tpl, idx) => (
-      `<button type="button" class="wish-tpl-chip is-prayer" data-tpl-cat="prayer_school" data-tpl-idx="${idx}">${escapeHtml(tpl.label)}</button>`
+      `<button type="button" class="wish-tpl-chip is-prayer" data-tpl-cat="prayer_school" data-tpl-idx="${idx}">${escapeHtml(tr(tpl.label, tpl.labelEn))}</button>`
     )).join('');
   }
 
   const adminWrap = document.getElementById('wish-admin-templates');
   if (adminWrap) {
     adminWrap.innerHTML = ADMIN_TEMPLATES.map((tpl, idx) => (
-      `<button type="button" class="wish-tpl-chip is-admin" data-tpl-cat="admin_info" data-tpl-idx="${idx}">${escapeHtml(tpl.label)}</button>`
+      `<button type="button" class="wish-tpl-chip is-admin" data-tpl-cat="admin_info" data-tpl-idx="${idx}">${escapeHtml(tr(tpl.label, tpl.labelEn))}</button>`
     )).join('');
   }
 }
@@ -236,8 +276,8 @@ function renderVerse() {
   const verse = VERSES[verseIndex % VERSES.length];
   const textEl = document.getElementById('wish-verse-text');
   const refEl = document.getElementById('wish-verse-ref');
-  if (textEl) textEl.textContent = verse.text;
-  if (refEl) refEl.textContent = `—— ${verse.ref}`;
+  if (textEl) textEl.textContent = tr(verse.text, verse.textEn);
+  if (refEl) refEl.textContent = tr(`—— ${verse.ref}`, `— ${verse.refEn}`);
 }
 
 function populateSchoolSelect() {
@@ -245,9 +285,10 @@ function populateSchoolSelect() {
   if (!select) return;
   const previous = select.value || '__none__';
   const schools = Array.isArray(getState()?.schools) ? getState().schools : [];
+  const enMode = isEnglish();
 
   const options = [
-    '<option value="__none__">交託天父安排（不指定特定中學）</option>'
+    `<option value="__none__">${escapeHtml(tr('交託天父安排（不指定特定中學）', "Leave in God's hands (no specific school)"))}</option>`
   ];
 
   const seenNames = new Set();
@@ -256,11 +297,15 @@ function populateSchoolSelect() {
     if (!name || seenNames.has(name)) return;
     seenNames.add(name);
     const district = String(s?.district || '').trim();
-    const label = district ? `${name}（${district}）` : name;
+    const displayName = enMode ? (String(s?.englishName || '').trim() || name) : tText(name);
+    const displayDistrict = district ? tEnum('district', district) : '';
+    const label = displayDistrict
+      ? (enMode ? `${displayName} (${displayDistrict})` : `${displayName}（${displayDistrict}）`)
+      : displayName;
     options.push(`<option value="${escapeHtml(name)}">${escapeHtml(label)}</option>`);
   });
 
-  options.push('<option value="__custom__">✍️ 自行輸入其他中學…</option>');
+  options.push(`<option value="__custom__">${escapeHtml(tr('✍️ 自行輸入其他中學…', '✍️ Enter another school…'))}</option>`);
   select.innerHTML = options.join('');
 
   const exists = Array.from(select.options).some(opt => opt.value === previous);
@@ -280,8 +325,8 @@ function syncAuthorPlaceholder() {
   if (!authorInput) return;
   const childName = String(getState()?.settings?.childName || '').trim();
   authorInput.placeholder = childName
-    ? `留空預設署名：${childName}`
-    : '可留空或填寫暱稱，例如：小六同學 / Chloe';
+    ? tr(`留空預設署名：${childName}`, `Default name if blank: ${childName}`)
+    : tr('可留空或填寫暱稱，例如：小六同學 / Chloe', 'Optional nickname, e.g. P6 Student / Chloe');
 }
 
 function updateCharCounter() {
@@ -314,20 +359,27 @@ function syncCategoryUI() {
   if (adminFields) adminFields.classList.toggle('hidden', isPrayer);
 
   if (contentLabel) {
-    contentLabel.textContent = isPrayer ? '禱告內容 *' : '想加入的升中資訊內容 *';
+    contentLabel.textContent = isPrayer
+      ? tr('禱告內容 *', 'Prayer *')
+      : tr('想加入的升中資訊內容 *', 'Info or Feature Request *');
   }
   if (textarea) {
     textarea.placeholder = isPrayer
-      ? '寫下你想向天父祈求的心意，例如希望面試平安順利、升上最適合的中學...'
-      : '寫下你希望網站管理員加入的升中資訊，例如某間中學的介紹、題庫類型或小工具...';
+      ? tr('寫下你想向天父祈求的心意，例如希望面試平安順利、升上最適合的中學...', 'Share your prayer — e.g. peace, confidence, and entering the best-fit secondary school...')
+      : tr('寫下你希望網站管理員加入的升中資訊，例如某間中學的介紹、題庫類型或小工具...', 'Share the S1 info, school profile, question type, or tool you would like us to add...');
   }
   if (submitHint) {
     submitHint.textContent = isPrayer
-      ? '溫馨提示：每一份真誠的禱告都值得被記下與珍惜。'
-      : '提示：投下後可按卡片上的「📮 提交許願單」直傳至管理員 Google 表單，或用「✉️ 電郵」／「📋 複製」轉交。';
+      ? tr('溫馨提示：每一份真誠的禱告都值得被記下與珍惜。', 'Reminder: Every sincere prayer is worth keeping and cherishing.')
+      : tr(
+          '提示：投下後可按卡片上的「📮 提交許願單」直傳至管理員 Google 表單，或用「✉️ 電郵」／「📋 複製」轉交。',
+          'Tip: After posting, use "📮 Submit to Admin", "✉️ Email", or "📋 Copy" on your card to send it.'
+        );
   }
   if (submitBtn) {
-    submitBtn.textContent = isPrayer ? '✨ 誠心投入許願池' : '📮 投下資訊許願卡';
+    submitBtn.textContent = isPrayer
+      ? tr('✨ 誠心投入許願池', '✨ Drop Wish into Pool')
+      : tr('📮 投下資訊許願卡', '📮 Post Admin Wish');
   }
 }
 
@@ -432,13 +484,16 @@ function renderWishesGrid() {
   const list = getFilteredSortedWishes();
 
   if (countBadge) {
-    countBadge.textContent = `顯示 ${list.length} / ${allWishes.length} 個願望`;
+    countBadge.textContent = tr(
+      `顯示 ${list.length} / ${allWishes.length} 個願望`,
+      `Showing ${list.length} / ${allWishes.length} wishes`
+    );
   }
 
   if (list.length === 0) {
     const emptyMsg = allWishes.length === 0
-      ? '許願池暫時清澈安靜，快到上方投下你的第一個願望吧！'
-      : '找不到符合目前篩選條件的願望，試試切換分類或清除搜尋關鍵字。';
+      ? tr('許願池暫時清澈安靜，快到上方投下你的第一個願望吧！', 'The wishing pool is calm and quiet — toss in your first wish above!')
+      : tr('找不到符合目前篩選條件的願望，試試切換分類或清除搜尋關鍵字。', 'No wishes match your filter — try another tab or clear your search.');
     grid.innerHTML = `
       <div class="wish-empty-state">
         <div class="wish-empty-icon" aria-hidden="true">💧</div>
@@ -459,25 +514,34 @@ function renderWishesGrid() {
     ].filter(Boolean).join(' ');
 
     const catBadge = isPrayer
-      ? '<span class="badge wish-badge-prayer">🙏 向天父祈禱</span>'
-      : '<span class="badge wish-badge-admin">📮 向管理員許願</span>';
+      ? `<span class="badge wish-badge-prayer">${escapeHtml(tr('🙏 向天父祈禱', '🙏 Prayer'))}</span>`
+      : `<span class="badge wish-badge-admin">${escapeHtml(tr('📮 向管理員許願', '📮 Info Request'))}</span>`;
 
     const statusBadge = isFulfilled
-      ? `<span class="badge badge-mint">${isPrayer ? '🎉 感恩已應允' : '✅ 已加入網站資訊'}</span>`
-      : `<span class="badge wish-badge-open">${isPrayer ? '🕊️ 祈禱交託中' : '📬 等待管理員查看'}</span>`;
+      ? `<span class="badge badge-mint">${escapeHtml(isPrayer ? tr('🎉 感恩已應允', '🎉 Answered') : tr('✅ 已加入網站資訊', '✅ Added to Hub'))}</span>`
+      : `<span class="badge wish-badge-open">${escapeHtml(isPrayer ? tr('🕊️ 祈禱交託中', '🕊️ Praying') : tr('📬 等待管理員查看', '📬 Pending Review'))}</span>`;
+
+    const schoolObj = isPrayer && wish.targetSchool
+      ? (Array.isArray(getState()?.schools) ? getState().schools.find(s => s.name === wish.targetSchool) : null)
+      : null;
+    const schoolLabel = isPrayer
+      ? (wish.targetSchool
+          ? (isEnglish() ? (schoolObj?.englishName || wish.targetSchool) : tText(wish.targetSchool))
+          : tr('交託天父安排', "In God's hands"))
+      : tEnum('wishTopic', wish.infoTopic || '其他升中資訊');
 
     const contextPill = isPrayer
-      ? `<div class="wish-context-tag">🏫 ${escapeHtml(wish.targetSchool || '交託天父安排')}</div>`
-      : `<div class="wish-context-tag is-admin">🗂️ ${escapeHtml(wish.infoTopic || '其他升中資訊')}</div>`;
+      ? `<div class="wish-context-tag">🏫 ${escapeHtml(schoolLabel)}</div>`
+      : `<div class="wish-context-tag is-admin">🗂️ ${escapeHtml(schoolLabel)}</div>`;
 
-    const safeContent = escapeHtml(wish.content).replace(/\n/g, '<br>');
+    const safeContent = escapeHtml(tText(wish.content)).replace(/\n/g, '<br>');
     const amenCount = Math.max(0, Math.floor(Number(wish.amenCount) || 0));
     const amenLabel = isPrayer
-      ? `🙏 阿們 / 一起祈禱 (${amenCount})`
-      : `👍 同求＋1 (${amenCount})`;
+      ? tr(`🙏 阿們 / 一起祈禱 (${amenCount})`, `🙏 Amen / Pray (${amenCount})`)
+      : tr(`👍 同求＋1 (${amenCount})`, `👍 +1 Me Too (${amenCount})`);
     const statusToggleLabel = isFulfilled
-      ? '↩ 設回進行中'
-      : (isPrayer ? '🎉 標記已應允' : '✅ 標記已加入');
+      ? tr('↩ 設回進行中', '↩ Reopen')
+      : (isPrayer ? tr('🎉 標記已應允', '🎉 Mark Answered') : tr('✅ 標記已加入', '✅ Mark Added'));
 
     let adminActions = '';
     if (!isPrayer) {
@@ -485,27 +549,28 @@ function renderWishesGrid() {
       const isSubmitting = submittingWishIds.has(wish.id);
       let submitBtnHtml = '';
       if (submittedAt) {
-        submitBtnHtml = `<button type="button" class="btn btn-sm wish-action-btn wish-submit-admin-btn is-submitted" disabled aria-disabled="true">✅ 已提交給管理員（${escapeHtml(submittedAt)}）</button>`;
+        submitBtnHtml = `<button type="button" class="btn btn-sm wish-action-btn wish-submit-admin-btn is-submitted" disabled aria-disabled="true">${escapeHtml(tr(`✅ 已提交給管理員（${submittedAt}）`, `✅ Submitted (${submittedAt})`))}</button>`;
       } else if (isSubmitting) {
-        submitBtnHtml = '<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" disabled aria-disabled="true">⏳ 傳送中…</button>';
+        submitBtnHtml = `<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" disabled aria-disabled="true">${escapeHtml(tr('⏳ 傳送中…', '⏳ Sending…'))}</button>`;
       } else {
-        submitBtnHtml = `<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" data-action="submit-admin" data-id="${escapeHtml(wish.id)}">📮 提交許願單</button>`;
+        submitBtnHtml = `<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" data-action="submit-admin" data-id="${escapeHtml(wish.id)}">${escapeHtml(tr('📮 提交許願單', '📮 Submit to Admin'))}</button>`;
       }
 
       const mailtoUrl = buildMailtoUrl(wish);
       const emailLinkHtml = mailtoUrl
-        ? `<a class="btn btn-soft btn-sm wish-action-btn" href="${escapeHtml(mailtoUrl)}" data-action="email-admin">✉️ 電郵給管理員</a>`
+        ? `<a class="btn btn-soft btn-sm wish-action-btn" href="${escapeHtml(mailtoUrl)}" data-action="email-admin">${escapeHtml(tr('✉️ 電郵給管理員', '✉️ Email Admin'))}</a>`
         : '';
 
       adminActions = `
         <div class="wish-admin-handoff">
           ${submitBtnHtml}
-          <button type="button" class="btn btn-outline btn-sm wish-action-btn" data-action="copy-admin" data-id="${escapeHtml(wish.id)}">📋 複製給管理員</button>
+          <button type="button" class="btn btn-outline btn-sm wish-action-btn" data-action="copy-admin" data-id="${escapeHtml(wish.id)}">${escapeHtml(tr('📋 複製給管理員', '📋 Copy for Admin'))}</button>
           ${emailLinkHtml}
         </div>
       `;
     }
 
+    const authorText = wish.author ? tText(wish.author) : tr('匿名同學', 'Anonymous');
     return `
       <article class="${cardClasses}" data-wish-id="${escapeHtml(wish.id)}">
         <div class="wish-card-top">
@@ -513,7 +578,7 @@ function renderWishesGrid() {
             ${catBadge}
             ${statusBadge}
           </div>
-          <button type="button" class="btn btn-danger-ghost btn-sm wish-delete-btn" data-action="delete" data-id="${escapeHtml(wish.id)}" aria-label="刪除這個願望">🗑️</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm wish-delete-btn" data-action="delete" data-id="${escapeHtml(wish.id)}" aria-label="${escapeHtml(tr('刪除這個願望', 'Delete wish'))}">🗑️</button>
         </div>
 
         ${contextPill}
@@ -521,15 +586,15 @@ function renderWishesGrid() {
         <p class="wish-card-content">${safeContent}</p>
 
         <div class="wish-card-meta">
-          <span class="wish-meta-author">✍️ ${escapeHtml(wish.author || '匿名同學')}</span>
+          <span class="wish-meta-author">✍️ ${escapeHtml(authorText)}</span>
           <span class="wish-meta-date">📅 ${escapeHtml(wish.createdAt || '')}</span>
         </div>
 
         ${adminActions}
 
         <div class="wish-card-footer">
-          <button type="button" class="btn btn-sm wish-amen-btn ${isPrayer ? 'is-prayer' : 'is-admin'}" data-action="amen" data-id="${escapeHtml(wish.id)}">${amenLabel}</button>
-          <button type="button" class="btn btn-ghost btn-sm wish-status-btn" data-action="toggle-status" data-id="${escapeHtml(wish.id)}">${statusToggleLabel}</button>
+          <button type="button" class="btn btn-sm wish-amen-btn ${isPrayer ? 'is-prayer' : 'is-admin'}" data-action="amen" data-id="${escapeHtml(wish.id)}">${escapeHtml(amenLabel)}</button>
+          <button type="button" class="btn btn-ghost btn-sm wish-status-btn" data-action="toggle-status" data-id="${escapeHtml(wish.id)}">${escapeHtml(statusToggleLabel)}</button>
         </div>
       </article>
     `;
@@ -552,7 +617,7 @@ function handleFormSubmit(e) {
 
   const content = (contentEl?.value || '').trim().slice(0, 300);
   if (content.length < 2) {
-    showToast('請輸入至少 2 個字的願望內容。');
+    showToast(tr('請輸入至少 2 個字的願望內容。', 'Please enter at least 2 characters for your wish.'));
     contentEl?.focus();
     return;
   }
@@ -565,7 +630,7 @@ function handleFormSubmit(e) {
     if (val === '__custom__') {
       targetSchool = (schoolCustom?.value || '').trim().slice(0, 60);
       if (!targetSchool) {
-        showToast('請輸入心儀中學名稱，或改選「交託天父安排」。');
+        showToast(tr('請輸入心儀中學名稱，或改選「交託天父安排」。', 'Please enter a school name or pick "Leave in God\'s hands".'));
         schoolCustom?.focus();
         return;
       }
@@ -615,9 +680,9 @@ function handleFormSubmit(e) {
   render();
 
   if (activeCategory === 'prayer_school') {
-    showToast('🙏 你的升中禱告已投入許願池，願天父賜你平安與力量！');
+    showToast(tr('🙏 你的升中禱告已投入許願池，願天父賜你平安與力量！', '🙏 Your prayer is in the pool — may God grant you peace and strength!'));
   } else {
-    showToast('📮 資訊許願已記錄！可點選卡片上的「提交許願單」、「✉️ 電郵」或「📋 複製」通知管理員。');
+    showToast(tr('📮 資訊許願已記錄！可點選卡片上的「提交許願單」、「✉️ 電郵」或「📋 複製」通知管理員。', '📮 Wish saved! Use Submit, Email, or Copy on the card to share with admin.'));
   }
 }
 
@@ -627,7 +692,7 @@ async function handleSubmitAdmin(wish) {
 
   if (isGoogleFormDirectReady()) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      showToast('目前處於離線狀態，未能傳送至 Google 表單；請稍後重試，或改用「✉️ 電郵給管理員」／「📋 複製給管理員」。');
+      showToast(tr('目前處於離線狀態，未能傳送至 Google 表單；請稍後重試，或改用「✉️ 電郵給管理員」／「📋 複製給管理員」。', 'Offline right now — try again later, or use Email / Copy for Admin.'));
       return;
     }
 
@@ -657,10 +722,10 @@ async function handleSubmitAdmin(wish) {
       wish.submittedToAdminAt = getDateOffsetISO(0);
       saveState();
       pulsingWishId = wish.id;
-      showToast('✅ 許願單已提交給管理員（已寫入 Google 表單並發送通知）！');
+      showToast(tr('✅ 許願單已提交給管理員（已寫入 Google 表單並發送通知）！', '✅ Wish submitted to the admin Google Form!'));
     } catch (err) {
       console.warn('Google Form background submit failed:', err);
-      showToast('傳送失敗，請檢查網絡連線後重試，或改用「✉️ 電郵給管理員」／「📋 複製給管理員」。');
+      showToast(tr('傳送失敗，請檢查網絡連線後重試，或改用「✉️ 電郵給管理員」／「📋 複製給管理員」。', 'Submission failed — check your connection, or use Email / Copy for Admin.'));
     } finally {
       submittingWishIds.delete(wish.id);
       render();
@@ -674,7 +739,7 @@ async function handleSubmitAdmin(wish) {
   if (fallbackUrl) {
     window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
   }
-  showToast('📋 已複製許願內容並開啟 Google 表單，可直接貼上送出（或按「✉️ 電郵給管理員」寄至管理員信箱）！');
+  showToast(tr('📋 已複製許願內容並開啟 Google 表單，可直接貼上送出（或按「✉️ 電郵給管理員」寄至管理員信箱）！', '📋 Wish copied and Google Form opened — paste to send, or use Email Admin!'));
 }
 
 async function handleGridClick(e) {
@@ -704,7 +769,9 @@ async function handleGridClick(e) {
     pulsingWishId = wish.id;
     saveState();
     render();
-    showToast(wish.category === 'prayer_school' ? '🙏 阿們！已為這個升中禱告一同祈求。' : '👍 同求＋1！希望管理員快點看到這個許願。');
+    showToast(wish.category === 'prayer_school'
+      ? tr('🙏 阿們！已為這個升中禱告一同祈求。', '🙏 Amen! Praying along with this wish.')
+      : tr('👍 同求＋1！希望管理員快點看到這個許願。', '👍 +1 added! Hope the admin sees it soon.'));
     return;
   }
 
@@ -714,9 +781,11 @@ async function handleGridClick(e) {
     saveState();
     render();
     if (wish.status === 'fulfilled') {
-      showToast(wish.category === 'prayer_school' ? '🎉 感謝讚美！願望已標記為已應允。' : '✅ 已標記為管理員已加入資訊。');
+      showToast(wish.category === 'prayer_school'
+        ? tr('🎉 感謝讚美！願望已標記為已應允。', '🎉 Marked as answered!')
+        : tr('✅ 已標記為管理員已加入資訊。', '✅ Marked as added to the hub!'));
     } else {
-      showToast('↩ 已將願望設回進行中。');
+      showToast(tr('↩ 已將願望設回進行中。', '↩ Wish reopened.'));
     }
     return;
   }
@@ -725,19 +794,19 @@ async function handleGridClick(e) {
     const text = buildAdminShareText(wish);
     const copied = await copyTextSafe(text);
     if (copied) {
-      showToast('📋 已複製許願內容，可直接貼上發送給管理員！');
+      showToast(tr('📋 已複製許願內容，可直接貼上發送給管理員！', '📋 Wish copied — ready to send to admin!'));
     } else {
-      showToast('未能自動複製，請手動選取願望內容複製。');
+      showToast(tr('未能自動複製，請手動選取願望內容複製。', 'Could not copy automatically — please select and copy manually.'));
     }
     return;
   }
 
   if (action === 'delete') {
-    if (!confirm('確定要從本機許願池刪除這個願望嗎？')) return;
+    if (!confirm(tr('確定要從本機許願池刪除這個願望嗎？', 'Delete this wish from your local pool?'))) return;
     store.wishes.splice(idx, 1);
     saveState();
     render();
-    showToast('已從許願池移除該願望。');
+    showToast(tr('已從許願池移除該願望。', 'Wish removed.'));
   }
 }
 
@@ -750,10 +819,10 @@ function handleTemplateClick(e) {
   if (!textarea) return;
 
   if (cat === 'prayer_school' && PRAYER_TEMPLATES[idx]) {
-    textarea.value = PRAYER_TEMPLATES[idx].text;
+    textarea.value = tr(PRAYER_TEMPLATES[idx].text, PRAYER_TEMPLATES[idx].textEn);
   } else if (cat === 'admin_info' && ADMIN_TEMPLATES[idx]) {
     const tpl = ADMIN_TEMPLATES[idx];
-    textarea.value = tpl.text;
+    textarea.value = tr(tpl.text, tpl.textEn);
     const topicSelect = document.getElementById('wish-topic-select');
     if (topicSelect && tpl.topic) topicSelect.value = tpl.topic;
   }
@@ -807,6 +876,8 @@ function init() {
 }
 
 function render() {
+  renderTemplates();
+  renderVerse();
   populateSchoolSelect();
   syncAuthorPlaceholder();
   syncCategoryUI();

@@ -2,8 +2,10 @@
    Core UI Shell — Tab Registry, Navigation, Modals & Global Events
    ========================================================================== */
 
-import { updateGreetingHeader, updateSidebarSummary } from './store.js';
+import { getState, saveState, updateGreetingHeader, updateSidebarSummary } from './store.js';
 import { showToast, openModal, closeModal } from './ui-primitives.js';
+import { applyDomI18n, normalizeLocale, setLocaleState } from './i18n.js';
+import { emit } from './events.js';
 
 export { showToast, openModal, closeModal };
 
@@ -21,6 +23,18 @@ export function registerTabs(tabs) {
 
 export function getActiveTab() {
   return activeTab;
+}
+
+export function changeLocale(locale) {
+  const next = normalizeLocale(locale);
+  const state = getState();
+  setLocaleState(next);
+  if (state && state.settings) {
+    state.settings.locale = next;
+    saveState();
+  }
+  renderAllViews();
+  emit('locale:changed', next);
 }
 
 export function switchTab(tabName, params) {
@@ -46,6 +60,7 @@ export function switchTab(tabName, params) {
 }
 
 export function renderAllViews() {
+  applyDomI18n();
   updateGreetingHeader();
   updateSidebarSummary();
   tabRegistry.forEach(tab => {
@@ -60,6 +75,10 @@ export function setupGlobalEvents() {
 
   document.querySelectorAll('[data-jump]').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+  });
+
+  document.querySelectorAll('.lang-btn[data-locale]').forEach(btn => {
+    btn.addEventListener('click', () => changeLocale(btn.dataset.locale));
   });
 
   document.getElementById('topbar-countdown-pill')?.addEventListener('click', () => switchTab('dashboard'));

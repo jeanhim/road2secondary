@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23EEF6FF'/%3E%3Cpath d='M10 10 H38 V24 C38 33.5 31.2 39.2 24 41.8 C16.8 39.2 10 33.5 10 24 Z' fill='%23D92638' stroke='%231D3B8B' stroke-width='2.2'/%3E%3Cpath d='M10 10 H38 V19 H10 Z' fill='%231D3B8B'/%3E%3Crect x='21.5' y='21.5' width='5' height='15.5' rx='0.8' fill='%23FFFFFF'/%3E%3Crect x='16.5' y='26' width='15' height='4.6' rx='0.8' fill='%23FFFFFF'/%3E%3Cpath d='M8.5 36.5 Q24 41.5 39.5 36.5 L38 40.5 Q24 45 10 40.5 Z' fill='%23FFFFFF' stroke='%231D3B8B' stroke-width='1.4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -102,6 +102,11 @@
           <p class="app-subtitle" id="greeting-subtitle">陪伴小六每一步成長，用微笑與自信迎接中學新旅程</p>
         </div>
         <div class="topbar-actions">
+          <div class="lang-switcher" id="lang-switcher" role="group" aria-label="語言切換">
+            <button type="button" class="lang-btn active" data-locale="zh-Hant" aria-pressed="true">繁</button>
+            <button type="button" class="lang-btn" data-locale="zh-Hans" aria-pressed="false">簡</button>
+            <button type="button" class="lang-btn" data-locale="en" aria-pressed="false">ENG</button>
+          </div>
           <button type="button" class="countdown-pill" id="topbar-countdown-pill" title="點擊查看日程與倒數">
             <span>📅</span>
             <span id="topbar-countdown-text">距離面試 30 天</span>
@@ -1183,6 +1188,11 @@
   <!-- ================= PIN GATE OVERLAY ================= -->
   <div id="pin-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title">
     <div class="pin-card">
+      <div class="lang-switcher lang-switcher-pin" role="group" aria-label="語言切換">
+        <button type="button" class="lang-btn active" data-locale="zh-Hant" aria-pressed="true">繁</button>
+        <button type="button" class="lang-btn" data-locale="zh-Hans" aria-pressed="false">簡</button>
+        <button type="button" class="lang-btn" data-locale="en" aria-pressed="false">ENG</button>
+      </div>
       <div class="pin-icon" aria-hidden="true">🔐</div>
       <h2 id="pin-title" class="modal-title">輸入平台密碼鎖</h2>
       <p class="modal-desc">保護個人自我介紹筆記與心儀學校紀錄</p>

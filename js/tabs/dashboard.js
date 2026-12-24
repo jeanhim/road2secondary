@@ -6,6 +6,7 @@ import { getState, saveState } from '../core/store.js';
 import { escapeHtml, fetchJsonSafe, getHKDateISO, shiftDateISO } from '../core/utils.js';
 import { showToast, switchTab } from '../core/ui.js';
 import { emit } from '../core/events.js';
+import { tr, tText, tEnum, isEnglish } from '../core/i18n.js';
 
 const FALLBACK_DAILY_TEACHER_QA = [
   {
@@ -135,10 +136,10 @@ function syncDailySpeakButtonsUI() {
   document.querySelectorAll('#daily-qa-grid .btn-daily-speak').forEach(btn => {
     const key = btn.dataset.speakKey;
     const isSpeaking = Boolean(activeDailySpeakKey && key === activeDailySpeakKey);
-    const defaultLabel = btn.dataset.defaultLabel || '🔊 朗讀';
+    const defaultLabel = btn.dataset.defaultLabel || tr('🔊 朗讀', '🔊 Listen');
     btn.classList.toggle('is-speaking', isSpeaking);
     btn.setAttribute('aria-pressed', isSpeaking ? 'true' : 'false');
-    btn.textContent = isSpeaking ? '⏹ 停止' : defaultLabel;
+    btn.textContent = isSpeaking ? tr('⏹ 停止', '⏹ Stop') : defaultLabel;
   });
 }
 
@@ -152,7 +153,7 @@ function stopDailyQaSpeech() {
 
 function toggleDailyQaSpeech(key, rawText, lang) {
   if (!isSpeechSupported()) {
-    showToast('此瀏覽器暫不支援語音朗讀功能');
+    showToast(tr('此瀏覽器暫不支援語音朗讀功能', 'Speech synthesis is not supported in this browser.'));
     return;
   }
 
@@ -307,17 +308,18 @@ function buildSpeakButton(key, label, ariaLabel, variant = 'btn-outline') {
 function buildQuestionColumn(q, lang) {
   const block = q[lang];
   const isEn = lang === 'en';
+  const txt = s => (isEn ? s : tText(s));
   return `
     <div class="daily-qa-lang-col daily-qa-lang-col--${lang}" lang="${isEn ? 'en-GB' : 'zh-HK'}">
-      <div class="daily-qa-lang-label">${isEn ? '🇬🇧 English' : '🇭🇰 中文／廣東話'}</div>
+      <div class="daily-qa-lang-label">${isEn ? '🇬🇧 English' : escapeHtml(tr('🇭🇰 中文／廣東話', '🇭🇰 Chinese / Cantonese'))}</div>
       <div class="daily-qa-question-row">
-        <p class="daily-qa-question">${escapeHtml(block.question)}</p>
-        ${buildSpeakButton(`${q.id}:${lang}:q`, isEn ? '🔊 Listen' : '🔊 朗讀', isEn ? 'Read the question aloud in English' : '以廣東話朗讀中文提問')}
+        <p class="daily-qa-question">${escapeHtml(txt(block.question))}</p>
+        ${buildSpeakButton(`${q.id}:${lang}:q`, isEn ? '🔊 Listen' : tr('🔊 朗讀', '🔊 Listen'), isEn ? 'Read the question aloud in English' : tr('以廣東話朗讀中文提問', 'Read Chinese question in Cantonese'))}
       </div>
       ${q.intent[lang] ? `
       <div class="daily-qa-intent">
-        <span class="daily-qa-intent-label">${isEn ? '🎯 What the teacher looks for: ' : '🎯 考官考核重點：'}</span>
-        <span>${escapeHtml(q.intent[lang])}</span>
+        <span class="daily-qa-intent-label">${isEn ? '🎯 What the teacher looks for: ' : escapeHtml(tr('🎯 考官考核重點：', '🎯 Focus: '))}</span>
+        <span>${escapeHtml(txt(q.intent[lang]))}</span>
       </div>` : ''}
     </div>`;
 }
@@ -325,23 +327,24 @@ function buildQuestionColumn(q, lang) {
 function buildAnswerColumn(q, lang) {
   const block = q[lang];
   const isEn = lang === 'en';
-  const keyPointsHtml = block.keyPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join('');
+  const txt = s => (isEn ? s : tText(s));
+  const keyPointsHtml = block.keyPoints.map(pt => `<li>${escapeHtml(txt(pt))}</li>`).join('');
   return `
     <div class="daily-qa-lang-col daily-qa-lang-col--${lang}" lang="${isEn ? 'en-GB' : 'zh-HK'}">
       <div class="daily-qa-suggested">
         <div class="daily-qa-suggested-head">
-          <span class="daily-qa-suggested-title">${isEn ? '⭐ Suggested answer' : '⭐ 建議應對回答'}</span>
-          ${buildSpeakButton(`${q.id}:${lang}:a`, isEn ? '🔊 Listen' : '🔊 朗讀', isEn ? 'Read the suggested answer aloud in English' : '以廣東話朗讀中文建議回答', 'btn-soft')}
+          <span class="daily-qa-suggested-title">${isEn ? '⭐ Suggested answer' : escapeHtml(tr('⭐ 建議應對回答', '⭐ Suggested Answer'))}</span>
+          ${buildSpeakButton(`${q.id}:${lang}:a`, isEn ? '🔊 Listen' : tr('🔊 朗讀', '🔊 Listen'), isEn ? 'Read the suggested answer aloud in English' : tr('以廣東話朗讀中文建議回答', 'Read Chinese answer in Cantonese'), 'btn-soft')}
         </div>
-        <p class="daily-qa-suggested-text">${escapeHtml(block.suggestedAnswer)}</p>
+        <p class="daily-qa-suggested-text">${escapeHtml(txt(block.suggestedAnswer))}</p>
       </div>
       ${keyPointsHtml ? `
       <div class="daily-qa-framework">
-        <div class="daily-qa-subhead">${isEn ? '📋 3-step answer plan' : '📋 3 步答題思路'}</div>
+        <div class="daily-qa-subhead">${isEn ? '📋 3-step answer plan' : escapeHtml(tr('📋 3 步答題思路', '📋 3-Step Plan'))}</div>
         <ul class="daily-qa-points">${keyPointsHtml}</ul>
       </div>` : ''}
-      ${block.avoid ? `<p class="daily-qa-avoid">${isEn ? '⚠️ Avoid: ' : '⚠️ 切忌回答：'}${escapeHtml(block.avoid)}</p>` : ''}
-      ${block.followUp ? `<p class="daily-qa-followup">${isEn ? '🔁 Possible follow-up: ' : '🔁 老師常見追問：'}${escapeHtml(block.followUp)}</p>` : ''}
+      ${block.avoid ? `<p class="daily-qa-avoid">${isEn ? '⚠️ Avoid: ' : escapeHtml(tr('⚠️ 切忌回答：', '⚠️ Avoid: '))}${escapeHtml(txt(block.avoid))}</p>` : ''}
+      ${block.followUp ? `<p class="daily-qa-followup">${isEn ? '🔁 Possible follow-up: ' : escapeHtml(tr('🔁 老師常見追問：', '🔁 Follow-up: '))}${escapeHtml(txt(block.followUp))}</p>` : ''}
     </div>`;
 }
 
@@ -357,6 +360,8 @@ export function renderDailyTeacherQA() {
   const streak = computeDailyQaStreak(dailyQa.completedByDate, todayHK);
   const q = getActiveDailyItem(todayHK);
   const hasLoggedToday = dailyQa.loggedAchievementDates.includes(todayHK);
+  const enMode = isEnglish();
+  const orderedLangs = enMode ? ['en', 'zh'] : DAILY_QA_LANGS;
 
   const dateBadge = document.getElementById('daily-qa-date-badge');
   const progressBadge = document.getElementById('daily-qa-progress-badge');
@@ -367,18 +372,20 @@ export function renderDailyTeacherQA() {
 
   if (dateBadge) {
     dateBadge.textContent = dailyQaOffset === 0
-      ? `📅 ${todayHK} 每日一提`
-      : `🔀 額外練習題 #${dailyQaOffset}`;
+      ? tr(`📅 ${todayHK} 每日一提`, `📅 ${todayHK} Daily Q&A`)
+      : tr(`🔀 額外練習題 #${dailyQaOffset}`, `🔀 Bonus Prompt #${dailyQaOffset}`);
   }
 
   if (progressBadge) {
     progressBadge.textContent = todayDoneCount >= 1
-      ? (todayDoneCount > 1 ? `✓ 今日已完成 ${todayDoneCount} 題` : '✓ 今日一提已完成')
-      : '今日進度 0 / 1';
+      ? (todayDoneCount > 1
+          ? tr(`✓ 今日已完成 ${todayDoneCount} 題`, `✓ Completed ${todayDoneCount} Today`)
+          : tr('✓ 今日一提已完成', '✓ Daily Q&A Done'))
+      : tr('今日進度 0 / 1', "Today's Progress 0 / 1");
   }
 
   if (streakBadge) {
-    streakBadge.textContent = `🔥 連續 ${streak} 天`;
+    streakBadge.textContent = tr(`🔥 連續 ${streak} 天`, `🔥 ${streak}-day Streak`);
   }
 
   if (resetBtn) {
@@ -389,17 +396,26 @@ export function renderDailyTeacherQA() {
     logWinBtn.classList.toggle('hidden', todayDoneCount < 1);
     logWinBtn.disabled = hasLoggedToday;
     logWinBtn.textContent = hasLoggedToday
-      ? '✓ 今日已記錄至成就牆'
-      : '🌟 記錄今日練習到成就牆';
+      ? tr('✓ 今日已記錄至成就牆', '✓ Logged to Win Wall')
+      : tr('🌟 記錄今日練習到成就牆', '🌟 Log Today to Win Wall');
   }
 
   if (footerNote) {
     if (todayDoneCount >= 1 && hasLoggedToday) {
-      footerNote.textContent = '太棒了！今日一提已完成並貼上成就牆，明天香港時間 00:00 自動換上新題目！';
+      footerNote.textContent = tr(
+        '太棒了！今日一提已完成並貼上成就牆，明天香港時間 00:00 自動換上新題目！',
+        'Awesome! Today’s prompt is logged to your Win Wall. A new one refreshes at 00:00 HKT!'
+      );
     } else if (todayDoneCount >= 1) {
-      footerNote.textContent = '做得好！今日中英雙語一提已完成，按右邊按鈕記錄到成就牆吧！';
+      footerNote.textContent = tr(
+        '做得好！今日中英雙語一提已完成，按右邊按鈕記錄到成就牆吧！',
+        'Well done! Tap the button on the right to log today’s bilingual practice!'
+      );
     } else {
-      footerNote.textContent = '建議每日花 5 分鐘：先聽題自己試答，再用中英文各講一次建議回答，完成即可記錄成就！';
+      footerNote.textContent = tr(
+        '建議每日花 5 分鐘：先聽題自己試答，再用中英文各講一次建議回答，完成即可記錄成就！',
+        'Tip: Spend 5 minutes daily — listen, try answering yourself, read both languages aloud, then log your win!'
+      );
     }
   }
 
@@ -412,6 +428,10 @@ export function renderDailyTeacherQA() {
   const isDone = completedToday.includes(q.id);
   const isExpanded = expandedDailyQaIds.has(q.id);
   const isNews = q.type === 'current-affairs';
+  const roleLabel = enMode ? q.teacherRole.en : `${tText(q.teacherRole.zh)} · ${q.teacherRole.en}`;
+  const typeLabel = isNews
+    ? tr('📰 時事題 Current Affairs', '📰 Current Affairs')
+    : tr('🎯 入學高頻題 Classic Question', '🎯 Classic Question');
 
   const article = document.createElement('article');
   article.className = `daily-qa-item daily-qa-item--bilingual${isDone ? ' is-done' : ''}`;
@@ -420,19 +440,19 @@ export function renderDailyTeacherQA() {
   article.innerHTML = `
     <div class="daily-qa-item-top">
       <div class="daily-qa-badges">
-        <span class="daily-qa-type-badge ${isNews ? 'daily-qa-type-badge--news' : 'daily-qa-type-badge--general'}">${isNews ? '📰 時事題 Current Affairs' : '🎯 入學高頻題 Classic Question'}</span>
-        <span class="badge badge-amber">${escapeHtml(q.category)}</span>
-        <span class="daily-qa-role-chip">👩‍🏫 ${escapeHtml(q.teacherRole.zh)} · ${escapeHtml(q.teacherRole.en)}</span>
+        <span class="daily-qa-type-badge ${isNews ? 'daily-qa-type-badge--news' : 'daily-qa-type-badge--general'}">${escapeHtml(typeLabel)}</span>
+        <span class="badge badge-amber">${escapeHtml(tEnum('questionCategory', q.category))}</span>
+        <span class="daily-qa-role-chip">👩‍🏫 ${escapeHtml(roleLabel)}</span>
       </div>
       <button
         type="button"
         class="btn btn-sm ${isDone ? 'btn-soft' : 'btn-outline'} btn-daily-qa-done"
         aria-pressed="${isDone ? 'true' : 'false'}"
-      >${isDone ? '✓ 今日已練習' : '○ 標記今日已練習'}</button>
+      >${escapeHtml(isDone ? tr('✓ 今日已練習', '✓ Practised Today') : tr('○ 標記今日已練習', '○ Mark Practised'))}</button>
     </div>
 
     <div class="daily-qa-bilingual daily-qa-bilingual--questions">
-      ${DAILY_QA_LANGS.map(lang => buildQuestionColumn(q, lang)).join('')}
+      ${orderedLangs.map(lang => buildQuestionColumn(q, lang)).join('')}
     </div>
 
     <div class="daily-qa-actions">
@@ -440,13 +460,13 @@ export function renderDailyTeacherQA() {
         type="button"
         class="btn btn-soft btn-sm btn-daily-qa-toggle"
         aria-expanded="${isExpanded ? 'true' : 'false'}"
-      >${isExpanded ? '🙈 收合中英建議回答' : '💡 查看中英對照建議回答與攻略'}</button>
-      <button type="button" class="btn btn-outline btn-sm btn-daily-qa-practice" data-practice-lang="zh">🎙️ 用中文計時試答</button>
+      >${escapeHtml(isExpanded ? tr('🙈 收合中英建議回答', '🙈 Hide Bilingual Answers') : tr('💡 查看中英對照建議回答與攻略', '💡 Show Bilingual Answers & Tips'))}</button>
+      <button type="button" class="btn btn-outline btn-sm btn-daily-qa-practice" data-practice-lang="zh">${escapeHtml(tr('🎙️ 用中文計時試答', '🎙️ Practise in Chinese'))}</button>
       <button type="button" class="btn btn-outline btn-sm btn-daily-qa-practice" data-practice-lang="en">🎙️ Practise in English</button>
     </div>
 
     <div class="daily-qa-answer-panel daily-qa-bilingual daily-qa-bilingual--answers${isExpanded ? '' : ' hidden'}">
-      ${DAILY_QA_LANGS.map(lang => buildAnswerColumn(q, lang)).join('')}
+      ${orderedLangs.map(lang => buildAnswerColumn(q, lang)).join('')}
     </div>
   `;
 
@@ -469,7 +489,9 @@ export function renderDailyTeacherQA() {
       expandedDailyQaIds.add(q.id);
     }
     toggleBtn.setAttribute('aria-expanded', nowHidden ? 'false' : 'true');
-    toggleBtn.textContent = nowHidden ? '💡 查看中英對照建議回答與攻略' : '🙈 收合中英建議回答';
+    toggleBtn.textContent = nowHidden
+      ? tr('💡 查看中英對照建議回答與攻略', '💡 Show Bilingual Answers & Tips')
+      : tr('🙈 收合中英建議回答', '🙈 Hide Bilingual Answers');
   });
 
   article.querySelector('.btn-daily-qa-done')?.addEventListener('click', () => {
@@ -499,9 +521,9 @@ export function renderDailyTeacherQA() {
     renderDailyTeacherQA();
 
     if (justCompletedFirst) {
-      showToast('🎉 今日一提已完成，可以把成果貼上成就牆啦！');
+      showToast(tr('🎉 今日一提已完成，可以把成果貼上成就牆啦！', '🎉 Daily Q&A done! Log it to your Win Wall!'));
     } else if (existingIdx < 0) {
-      showToast('✓ 已標記這題練習完成！');
+      showToast(tr('✓ 已標記這題練習完成！', '✓ Marked as practised!'));
     }
   });
 
@@ -541,11 +563,12 @@ export function renderCountdown() {
   const unitEl = document.getElementById('countdown-unit');
   const topPillEl = document.getElementById('topbar-countdown-text');
 
-  const targetName = state.dashboard.targetEvent || '下一場升中面試';
+  const rawTarget = state.dashboard.targetEvent || '下一場升中面試';
+  const targetName = tText(rawTarget);
   const targetDateStr = state.dashboard.targetDate;
 
-  if (titleEl) titleEl.textContent = `距離「${targetName}」`;
-  if (dateEl) dateEl.textContent = `目標日期：${targetDateStr}`;
+  if (titleEl) titleEl.textContent = tr(`距離「${targetName}」`, targetName);
+  if (dateEl) dateEl.textContent = tr(`目標日期：${targetDateStr}`, `Target date: ${targetDateStr}`);
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -555,21 +578,22 @@ export function renderCountdown() {
 
   if (diffDays > 0) {
     daysEl.textContent = String(diffDays);
-    unitEl.textContent = '天';
+    unitEl.textContent = tr('天', diffDays === 1 ? 'Day' : 'Days');
     noteEl.textContent = diffDays <= 7
-      ? '最後衝刺週：保持作息規律、睡夠精神好，自信已經準備就緒！'
-      : '每日穩步練習 15 分鐘，心裡就會越來越踏實！';
-    topPillEl.textContent = `距離面試 ${diffDays} 天`;
+      ? tr('最後衝刺週：保持作息規律、睡夠精神好，自信已經準備就緒！', 'Final week: keep a steady routine, sleep well, and trust your preparation!')
+      : tr('每日穩步練習 15 分鐘，心裡就會越來越踏實！', 'Practise steadily for 15 minutes a day and confidence grows naturally!');
+    topPillEl.textContent = tr(`距離面試 ${diffDays} 天`, `${diffDays}d to interview`);
   } else if (diffDays === 0) {
     daysEl.textContent = '0';
-    unitEl.textContent = '就是今天';
-    noteEl.textContent = '深呼吸、帶上微笑，把平常的自己表現出來就最棒！';
-    topPillEl.textContent = '🌟 今天面試加油！';
+    unitEl.textContent = tr('就是今天', 'Today!');
+    noteEl.textContent = tr('深呼吸、帶上微笑，把平常的自己表現出來就最棒！', 'Take a deep breath, smile warmly, and just be your wonderful self!');
+    topPillEl.textContent = tr('🌟 今天面試加油！', '🌟 Interview Day — You got this!');
   } else {
-    daysEl.textContent = String(Math.abs(diffDays));
-    unitEl.textContent = '天前完成';
-    noteEl.textContent = '這場經歷已經完成啦！可以更新下一個目標日期，並到成就牆記錄收穫。';
-    topPillEl.textContent = '可更新下一個面試日';
+    const absDays = Math.abs(diffDays);
+    daysEl.textContent = String(absDays);
+    unitEl.textContent = tr('天前完成', absDays === 1 ? 'Day Ago' : 'Days Ago');
+    noteEl.textContent = tr('這場經歷已經完成啦！可以更新下一個目標日期，並到成就牆記錄收穫。', 'All done! Set your next target date and log your reflections on the Win Wall.');
+    topPillEl.textContent = tr('可更新下一個面試日', 'Update next interview date');
   }
 }
 
@@ -583,16 +607,16 @@ export function renderMilestones() {
     const item = document.createElement('div');
     item.className = `timeline-item${ms.done ? ' is-done' : ''}`;
     item.innerHTML = `
-      <button type="button" class="timeline-check" aria-label="標記完成狀態" title="切換完成狀態">${ms.done ? '✓' : ''}</button>
+      <button type="button" class="timeline-check" aria-label="${escapeHtml(tr('標記完成狀態', 'Toggle completed'))}" title="${escapeHtml(tr('切換完成狀態', 'Toggle done'))}">${ms.done ? '✓' : ''}</button>
       <div class="timeline-body">
         <div class="timeline-top">
-          <span class="timeline-title">${escapeHtml(ms.title)}</span>
+          <span class="timeline-title">${escapeHtml(tText(ms.title))}</span>
           <div class="form-actions">
-            <input type="text" class="timeline-date-input" value="${escapeHtml(ms.date)}" aria-label="編輯日期">
-            <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="刪除此里程碑" title="刪除">✕</button>
+            <input type="text" class="timeline-date-input" value="${escapeHtml(tText(ms.date))}" aria-label="${escapeHtml(tr('編輯日期', 'Edit date'))}">
+            <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="${escapeHtml(tr('刪除此里程碑', 'Delete milestone'))}" title="${escapeHtml(tr('刪除', 'Delete'))}">✕</button>
           </div>
         </div>
-        <p class="timeline-desc">${escapeHtml(ms.desc || '')}</p>
+        <p class="timeline-desc">${escapeHtml(tText(ms.desc || ''))}</p>
       </div>
     `;
 
@@ -603,9 +627,9 @@ export function renderMilestones() {
     });
 
     item.querySelector('.timeline-date-input').addEventListener('change', e => {
-      state.dashboard.milestones[index].date = e.target.value.trim() || '待定';
+      state.dashboard.milestones[index].date = e.target.value.trim() || tr('待定', 'TBD');
       saveState();
-      showToast('已更新里程碑日期');
+      showToast(tr('已更新里程碑日期', 'Milestone date updated.'));
     });
 
     item.querySelector('.btn-danger-ghost').addEventListener('click', () => {
@@ -631,7 +655,7 @@ export function renderChecklist() {
   const done = items.filter(i => i.checked).length;
   const pct = total ? Math.round((done / total) * 100) : 0;
 
-  textEl.textContent = `已完成 ${done} / ${total} 項`;
+  textEl.textContent = tr(`已完成 ${done} / ${total} 項`, `Completed ${done} / ${total}`);
   pctEl.textContent = `${pct}%`;
   barEl.style.width = `${pct}%`;
 
@@ -642,9 +666,9 @@ export function renderChecklist() {
     li.innerHTML = `
       <label>
         <input type="checkbox" ${chk.checked ? 'checked' : ''}>
-        <span>${escapeHtml(chk.text)}</span>
+        <span>${escapeHtml(tText(chk.text))}</span>
       </label>
-      <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="刪除清單項目" title="刪除">✕</button>
+      <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="${escapeHtml(tr('刪除清單項目', 'Delete checklist item'))}" title="${escapeHtml(tr('刪除', 'Delete'))}">✕</button>
     `;
 
     li.querySelector('input[type="checkbox"]').addEventListener('change', e => {
@@ -676,7 +700,7 @@ export function setupDashboard() {
       if (!Number.isFinite(nextRate)) return;
       dailyQaSpeechRate = nextRate;
       document.querySelectorAll('#daily-qa-rate-group .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
-      showToast(`已切換教師朗讀語速：${btn.textContent.trim()}`);
+      showToast(tr(`已切換教師朗讀語速：${btn.textContent.trim()}`, `Speech rate set to: ${btn.textContent.trim()}`));
     });
   });
 
@@ -685,7 +709,7 @@ export function setupDashboard() {
     expandedDailyQaIds.clear();
     dailyQaOffset += 1;
     renderDailyTeacherQA();
-    showToast('🔀 已為你換上另一題中英對照練習題！');
+    showToast(tr('🔀 已為你換上另一題中英對照練習題！', '🔀 Loaded another bilingual prompt!'));
   });
 
   document.getElementById('btn-daily-qa-reset-today')?.addEventListener('click', () => {
@@ -693,7 +717,7 @@ export function setupDashboard() {
     expandedDailyQaIds.clear();
     dailyQaOffset = 0;
     renderDailyTeacherQA();
-    showToast('📅 已回到今日一提！');
+    showToast(tr('📅 已回到今日一提！', "📅 Back to today's prompt!"));
   });
 
   document.getElementById('btn-daily-qa-log-win')?.addEventListener('click', () => {
@@ -702,11 +726,11 @@ export function setupDashboard() {
     const todayHK = getHKDateISO();
     const doneToday = Array.isArray(dailyQa.completedByDate[todayHK]) ? dailyQa.completedByDate[todayHK] : [];
     if (doneToday.length < 1) {
-      showToast('先完成今日一提練習再記錄成就吧！');
+      showToast(tr('先完成今日一提練習再記錄成就吧！', "Complete today's prompt before logging!"));
       return;
     }
     if (dailyQa.loggedAchievementDates.includes(todayHK)) {
-      showToast('今日一提練習已經記錄至成就牆啦！');
+      showToast(tr('今日一提練習已經記錄至成就牆啦！', "Today's practice is already on your Win Wall!"));
       return;
     }
 
@@ -722,7 +746,7 @@ export function setupDashboard() {
     saveState();
     emit('achievements:changed');
     renderDailyTeacherQA();
-    showToast('🌟 已把今日一提練習貼到「成就牆」啦！');
+    showToast(tr('🌟 已把今日一提練習貼到「成就牆」啦！', "🌟 Today's prompt logged to your Win Wall!"));
   });
 
   const editForm = document.getElementById('countdown-edit-form');
@@ -745,7 +769,7 @@ export function setupDashboard() {
     saveState();
     renderCountdown();
     editForm.classList.add('hidden');
-    showToast('📅 已更新倒數目標日期！');
+    showToast(tr('📅 已更新倒數目標日期！', '📅 Target date updated!'));
   });
 
   // Milestones add form
@@ -774,7 +798,7 @@ export function setupDashboard() {
     msForm.classList.add('hidden');
     saveState();
     renderMilestones();
-    showToast('已加入新的里程碑！');
+    showToast(tr('已加入新的里程碑！', 'New milestone added!'));
   });
 
   // Checklist add & reset
@@ -795,7 +819,7 @@ export function setupDashboard() {
     state.dashboard.checklist.forEach(item => { item.checked = false; });
     saveState();
     renderChecklist();
-    showToast('已重設出發前清單勾選狀態');
+    showToast(tr('已重設出發前清單勾選狀態', 'Checklist reset.'));
   });
 }
 
