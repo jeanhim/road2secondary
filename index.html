@@ -359,6 +359,18 @@
               <div id="ask-interviewer-grid" class="ask-grid"></div>
               <div id="ask-interviewer-avoid" class="ask-avoid-box"></div>
             </div>
+
+            <div class="card" id="parent-interview-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="section-title">👨‍👩‍👧 家長面談常見問題與師生陪練錦囊</h2>
+                  <p class="section-desc">部分直資及教會中學設有家長面談；掌握常見提問與陪練守則，一家同心輕鬆應對！</p>
+                </div>
+                <span class="badge badge-mint">家長必讀</span>
+              </div>
+              <div id="parent-interview-grid" class="parent-qa-grid"></div>
+              <div id="parent-coaching-tips" class="parent-coaching-grid"></div>
+            </div>
           </div>
 
           <!-- Subpanel 2: Etiquette Video Guide -->
@@ -686,6 +698,23 @@
               </div>
             </div>
 
+            <div class="school-controls-tertiary">
+              <div class="pill-group" id="school-priority-filter" role="group" aria-label="志願篩選">
+                <button type="button" class="pill-btn active" data-priority="all">全部學校</button>
+                <button type="button" class="pill-btn" data-priority="starred">⭐ 僅看已標星志願</button>
+              </div>
+            </div>
+
+            <div id="school-compare-tray" class="school-compare-tray hidden" role="region" aria-label="已選對比學校"></div>
+
+            <div id="school-compare-panel" class="school-compare-panel hidden" role="region" aria-label="目標中學並排對比">
+              <div class="compare-panel-head">
+                <h3 class="subsection-title compare-panel-title">⚖️ 目標中學並排對比（最多 3 間）</h3>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-close-compare">關閉對比</button>
+              </div>
+              <div id="school-compare-content" class="table-scroll-wrap"></div>
+            </div>
+
             <div id="schools-cards-container" class="schools-grid"></div>
             <div id="schools-table-container" class="table-scroll-wrap hidden"></div>
           </div>
@@ -784,6 +813,27 @@
 
         <!-- ================= TAB 6: PRACTICE & MOCK SIMULATOR ================= -->
         <section id="tab-practice" class="tab-panel hidden" role="tabpanel" aria-label="實戰練習中心">
+          <!-- 8-Minute Full Mock Interview Mode -->
+          <div class="card full-mock-card" id="full-mock-card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">🎬 8 分鐘全真連貫模擬面試模式</h2>
+                <p class="section-desc">一鍵串聯「自介 → 英文問答 → 中文處境 → 時事總結」，貼近真實中學面試節奏！</p>
+              </div>
+              <span class="badge badge-sky" id="mock-mode-badge">4 階段連貫模擬</span>
+            </div>
+
+            <div id="full-mock-stepper" class="mock-stepper" role="list" aria-label="全真模擬階段"></div>
+            <div id="full-mock-stage-box" class="mock-stage-box" aria-live="polite"></div>
+
+            <div class="mock-controls">
+              <button type="button" class="btn btn-primary" id="btn-mock-start">▶ 開始 8 分鐘模擬</button>
+              <button type="button" class="btn btn-accent hidden" id="btn-mock-next">→ 下一階段</button>
+              <button type="button" class="btn btn-outline hidden" id="btn-mock-swap">🔀 換一題</button>
+              <button type="button" class="btn btn-ghost hidden" id="btn-mock-stop">⏹ 結束模擬</button>
+            </div>
+          </div>
+
           <!-- Random Prompt Generator -->
           <div class="card">
             <div class="card-header">
@@ -901,6 +951,54 @@
               <div class="recorder-footer">
                 <button type="button" class="btn btn-soft btn-sm" id="btn-log-practice-win">🌟 把這次練習記錄到成就牆</button>
               </div>
+            </div>
+          </div>
+
+          <!-- 5-Dimension Evaluation Rubric -->
+          <div class="card rubric-card" id="practice-rubric-card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">📋 模擬面試 5 維度評分表（自評／老師／家長回饋）</h2>
+                <p class="section-desc">每次練習後快速打分，系統即時找出強項與下次最值得改進的一點，並可一鍵貼上成就牆！</p>
+              </div>
+              <span class="badge badge-mint" id="rubric-avg-badge">尚無評分紀錄</span>
+            </div>
+
+            <form id="rubric-form" class="rubric-form">
+              <div class="form-grid-2">
+                <label class="field">
+                  <span class="field-label">評分者</span>
+                  <select id="rubric-evaluator" class="input">
+                    <option value="self">自評</option>
+                    <option value="teacher">老師評分</option>
+                    <option value="parent">家長評分</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">練習主題／備註（選填）</span>
+                  <input type="text" id="rubric-context" class="input" maxlength="80" placeholder="例如：8 分鐘全真模擬面試 / 英文朗讀練習">
+                </label>
+              </div>
+
+              <div id="rubric-dimensions" class="rubric-dim-grid"></div>
+
+              <div class="rubric-submit-row">
+                <label class="field rubric-note-field">
+                  <span class="field-label">一句點評／下次改進目標（選填）</span>
+                  <input type="text" id="rubric-note" class="input" maxlength="200" placeholder="例如：眼神自然，下次可減少「呃」並加快收尾">
+                </label>
+                <div class="rubric-score-submit">
+                  <div class="rubric-live-total" id="rubric-live-total">20 / 25</div>
+                  <button type="submit" class="btn btn-primary">💾 儲存評分並產生建議</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="rubric-latest-feedback" class="rubric-feedback-box hidden" role="status" aria-live="polite"></div>
+
+            <div class="rubric-history-wrap">
+              <h3 class="subsection-title">歷史評分紀錄</h3>
+              <div id="rubric-history-list" class="rubric-history-list"></div>
             </div>
           </div>
         </section>
@@ -1419,6 +1517,38 @@
         <label class="field">
           <span class="field-label">面試注意事項</span>
           <input type="text" id="sch-interview-notes" class="input" placeholder="例如：重視英文朗讀及主動舉手發言">
+        </label>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span class="field-label">志願優先次序</span>
+            <select id="sch-priority" class="input">
+              <option value="">未標記</option>
+              <option value="dp1">🥇 自行第 1 志願</option>
+              <option value="dp2">🥈 自行第 2 志願</option>
+              <option value="wishlist">⭐ 心儀備選</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">官方網站網址（選填）</span>
+            <input type="url" id="sch-website" class="input" placeholder="https://www.example.edu.hk/">
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span class="field-label">交通與港鐵站（選填）</span>
+            <input type="text" id="sch-transport" class="input" placeholder="例如：港鐵西營盤站 C 出口步行約 6 分鐘">
+          </label>
+          <label class="field">
+            <span class="field-label">學費參考（選填）</span>
+            <input type="text" id="sch-tuition" class="input" placeholder="例如：資助中學・免學費 / 直資參考學費約 HK$44,200/年">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">自行收生評分比重參考（選填）</span>
+          <input type="text" id="sch-admission-weights" class="input" placeholder="例如：學業 40% · 面試 30% · 操行 15% · 課外活動 15%">
         </label>
 
         <details class="school-research-fieldset" open>
