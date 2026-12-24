@@ -6,9 +6,12 @@ import { getState, getSeedData, saveState } from '../core/store.js';
 import { escapeHtml, formatSecondsMMSS, getDateOffsetISO } from '../core/utils.js';
 import { showToast } from '../core/ui.js';
 import { emit } from '../core/events.js';
+import { tr, tText, tEnum } from '../core/i18n.js';
 
 let lastRandomZhId = null;
 let lastRandomEnId = null;
+let lastRandomZh = null;
+let lastRandomEn = null;
 
 // Timer variables
 let timerTotalSec = 30;
@@ -33,7 +36,7 @@ function pickRandomFromList(list, lastId) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-function applyQuestionToFlipCard(lang, q) {
+function applyQuestionToFlipCard(lang, q, { resetFlip = true } = {}) {
   if (!q || !q.question) return;
   const isEn = lang === 'en';
   const card = document.getElementById(isEn ? 'flip-card-en' : 'flip-card-zh');
@@ -43,19 +46,24 @@ function applyQuestionToFlipCard(lang, q) {
   const tipEl = document.getElementById(isEn ? 'random-en-tip' : 'random-zh-tip');
 
   if (q.id) {
-    if (isEn) lastRandomEnId = q.id;
-    else lastRandomZhId = q.id;
+    if (isEn) {
+      lastRandomEnId = q.id;
+      lastRandomEn = q;
+    } else {
+      lastRandomZhId = q.id;
+      lastRandomZh = q;
+    }
   }
 
-  card?.classList.remove('is-flipped');
-  if (catEl) catEl.textContent = q.category || (isEn ? 'General' : '綜合');
-  if (qEl) qEl.textContent = q.question;
+  if (resetFlip) card?.classList.remove('is-flipped');
+  if (catEl) catEl.textContent = q.category ? tEnum('questionCategory', q.category) : (isEn ? 'General' : tr('綜合', 'General'));
+  if (qEl) qEl.textContent = isEn ? q.question : tText(q.question);
   if (fwEl) {
     fwEl.innerHTML = (Array.isArray(q.framework) ? q.framework : [])
-      .map(f => `<li>${escapeHtml(f)}</li>`)
+      .map(f => `<li>${escapeHtml(isEn ? f : tText(f))}</li>`)
       .join('');
   }
-  if (tipEl) tipEl.textContent = q.tip ? `🌟 ${q.tip}` : '';
+  if (tipEl) tipEl.textContent = q.tip ? `🌟 ${isEn ? q.tip : tText(q.tip)}` : '';
 }
 
 export function drawRandomQuestions() {
@@ -140,16 +148,20 @@ export function updateTimerUI() {
   barEl.style.width = `${pct}%`;
 
   if (timerRunning) {
-    startBtn.textContent = '⏸ 暫停計時';
-    statusEl.textContent = timerRemainingSec <= 10 ? '⏳ 最後 10 秒，準備簡潔收尾！' : '計時進行中，保持自然從容節奏...';
+    startBtn.textContent = tr('⏸ 暫停計時', '⏸ Pause');
+    statusEl.textContent = timerRemainingSec <= 10
+      ? tr('⏳ 最後 10 秒，準備簡潔收尾！', '⏳ Final 10 seconds — wrap up cleanly!')
+      : tr('計時進行中，保持自然從容節奏...', 'Timer running — keep a calm, natural pace...');
   } else {
-    startBtn.textContent = timerRemainingSec === 0 ? '▶ 重新開始' : (timerRemainingSec < timerTotalSec ? '▶ 繼續計時' : '▶ 開始計時');
+    startBtn.textContent = timerRemainingSec === 0
+      ? tr('▶ 重新開始', '▶ Restart')
+      : (timerRemainingSec < timerTotalSec ? tr('▶ 繼續計時', '▶ Resume') : tr('▶ 開始計時', '▶ Start Timer'));
     if (timerRemainingSec === 0) {
-      statusEl.textContent = '🔔 時間到！做得非常好！';
+      statusEl.textContent = tr('🔔 時間到！做得非常好！', '🔔 Time is up! Great job!');
     } else if (timerRemainingSec < timerTotalSec) {
-      statusEl.textContent = '已暫停';
+      statusEl.textContent = tr('已暫停', 'Paused');
     } else {
-      statusEl.textContent = '準備好就按開始計時';
+      statusEl.textContent = tr('準備好就按開始計時', 'Press Start when ready');
     }
   }
 }
@@ -229,10 +241,10 @@ function renderRecordings() {
     item.className = 'recording-item';
     item.innerHTML = `
       <div class="recording-item-top">
-        <span>🎧 練習錄音 #${sessionRecordings.length - index}（${escapeHtml(rec.durationStr)}）</span>
+        <span>${escapeHtml(tr(`🎧 練習錄音 #${sessionRecordings.length - index}（${rec.durationStr}）`, `🎧 Recording #${sessionRecordings.length - index} (${rec.durationStr})`))}</span>
         <div class="form-actions">
-          <a href="${rec.url}" download="${escapeHtml(rec.filename)}" class="btn btn-outline btn-sm">⬇️ 下載</a>
-          <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="刪除錄音">✕</button>
+          <a href="${rec.url}" download="${escapeHtml(rec.filename)}" class="btn btn-outline btn-sm">${escapeHtml(tr('⬇️ 下載', '⬇️ Download'))}</a>
+          <button type="button" class="btn btn-danger-ghost btn-sm" aria-label="${escapeHtml(tr('刪除錄音', 'Delete recording'))}">✕</button>
         </div>
       </div>
       <audio controls src="${rec.url}"></audio>
@@ -261,8 +273,11 @@ async function toggleRecording() {
   }
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-    noteEl.textContent = '⚠️ 目前瀏覽環境不支援網頁錄音（請確認使用 HTTPS 或 localhost 並允許麥克風權限）。';
-    showToast('無法啟動錄音，請檢查瀏覽器安全環境與權限');
+    noteEl.textContent = tr(
+      '⚠️ 目前瀏覽環境不支援網頁錄音（請確認使用 HTTPS 或 localhost 並允許麥克風權限）。',
+      '⚠️ Web audio recording is not supported here (use HTTPS or localhost with mic permission).'
+    );
+    showToast(tr('無法啟動錄音，請檢查瀏覽器安全環境與權限', 'Cannot start recording — check browser HTTPS & mic permissions.'));
     return;
   }
 
@@ -301,23 +316,23 @@ async function toggleRecording() {
         activeStream = null;
       }
 
-      btn.textContent = '🎙️ 開始錄音';
+      btn.textContent = tr('🎙️ 開始錄音', '🎙️ Start Recording');
       btn.classList.remove('btn-primary');
       btn.classList.add('btn-accent');
       badge.classList.remove('recording');
-      statusText.textContent = '已完成錄音';
+      statusText.textContent = tr('已完成錄音', 'Recording saved');
       recDurEl.textContent = '00:00';
       renderRecordings();
-      showToast('🎧 錄音完成，現在可以按播放鍵重聽啦！');
+      showToast(tr('🎧 錄音完成，現在可以按播放鍵重聽啦！', '🎧 Recording complete — press Play to review!'));
     };
 
     mediaRecorder.start();
     recStartEpoch = Date.now();
-    btn.textContent = '⏹️ 停止錄音';
+    btn.textContent = tr('⏹️ 停止錄音', '⏹️ Stop Recording');
     btn.classList.remove('btn-accent');
     btn.classList.add('btn-primary');
     badge.classList.add('recording');
-    statusText.textContent = '錄音中...';
+    statusText.textContent = tr('錄音中...', 'Recording...');
 
     recIntervalId = setInterval(() => {
       const sec = Math.floor((Date.now() - recStartEpoch) / 1000);
@@ -325,8 +340,11 @@ async function toggleRecording() {
     }, 250);
   } catch (err) {
     console.warn('Microphone access error:', err);
-    noteEl.textContent = '⚠️ 未能存取麥克風：請於瀏覽器網址列允許麥克風權限後再試。';
-    showToast('請先允許瀏覽器存取麥克風權限');
+    noteEl.textContent = tr(
+      '⚠️ 未能存取麥克風：請於瀏覽器網址列允許麥克風權限後再試。',
+      '⚠️ Could not access microphone — please allow mic permission in your browser.'
+    );
+    showToast(tr('請先允許瀏覽器存取麥克風權限', 'Please allow microphone access first.'));
   }
 }
 
@@ -367,14 +385,27 @@ export function setupPracticeCenter() {
     });
     saveState();
     emit('achievements:changed');
-    showToast('🌟 已把這次練習貼到「成就牆」啦！');
+    showToast(tr('🌟 已把這次練習貼到「成就牆」啦！', '🌟 Practice logged to your Win Wall!'));
   });
+}
+
+function renderPracticeView() {
+  updateTimerUI();
+  renderRecordings();
+  if (lastRandomZh) applyQuestionToFlipCard('zh', lastRandomZh, { resetFlip: false });
+  if (lastRandomEn) applyQuestionToFlipCard('en', lastRandomEn, { resetFlip: false });
+  const statusText = document.getElementById('rec-status-text');
+  if (statusText && (!mediaRecorder || mediaRecorder.state !== 'recording')) {
+    statusText.textContent = sessionRecordings.length
+      ? tr('已完成錄音', 'Recording saved')
+      : tr('待命中', 'Standby');
+  }
 }
 
 export const practiceTab = {
   id: 'practice',
   init: setupPracticeCenter,
-  render: updateTimerUI,
+  render: renderPracticeView,
   onActivate(params) {
     if (params && typeof params.timerSeconds === 'number') {
       setTimerDuration(params.timerSeconds);
@@ -384,13 +415,13 @@ export const practiceTab = {
       const lang = fq.lang === 'en' ? 'en' : 'zh';
       applyQuestionToFlipCard(lang, fq);
       if (typeof params.practiceToast === 'string' && params.practiceToast.trim()) {
-        showToast(params.practiceToast.trim());
+        showToast(tText(params.practiceToast.trim()));
       } else if (params.timerSeconds === 300) {
-        showToast('🎯 已載入小組討論題目與 5 分鐘模擬計時，準備好就開始！');
+        showToast(tr('🎯 已載入小組討論題目與 5 分鐘模擬計時，準備好就開始！', '🎯 Loaded group prompt with 5-minute timer — ready when you are!'));
       } else {
         showToast(lang === 'en'
-          ? '🎯 已載入今日英文教師提問與 1 分鐘計時，開始練習吧！'
-          : '🎯 已載入今日中文教師提問與 1 分鐘計時，開始練習吧！');
+          ? tr('🎯 已載入今日英文教師提問與 1 分鐘計時，開始練習吧！', '🎯 Loaded English teacher prompt with 1-minute timer!')
+          : tr('🎯 已載入今日中文教師提問與 1 分鐘計時，開始練習吧！', '🎯 Loaded Chinese teacher prompt with 1-minute timer!'));
       }
     }
   }

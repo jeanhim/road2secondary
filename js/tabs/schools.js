@@ -5,6 +5,7 @@
 import { getState, getSeedData, saveState, SCHOOLS_SEED_VERSION } from '../core/store.js';
 import { escapeHtml } from '../core/utils.js';
 import { openModal, closeModal, showToast } from '../core/ui.js';
+import { tr, tText, tEnum, tSchoolType, isEnglish } from '../core/i18n.js';
 
 let schoolViewMode = 'cards';
 let schoolMoiFilter = 'all';
@@ -46,77 +47,86 @@ export function renderSchools() {
   });
 
   if (countEl) {
-    countEl.textContent = `顯示 ${filtered.length} / ${state.schools.length} 間`;
+    countEl.textContent = tr(
+      `顯示 ${filtered.length} / ${state.schools.length} 間`,
+      `Showing ${filtered.length} / ${state.schools.length}`
+    );
   }
 
   cardsContainer.classList.toggle('hidden', schoolViewMode !== 'cards');
   tableContainer.classList.toggle('hidden', schoolViewMode !== 'table');
 
+  const enMode = isEnglish();
+
   if (schoolViewMode === 'cards') {
     cardsContainer.innerHTML = '';
     if (filtered.length === 0) {
-      cardsContainer.innerHTML = '<div class="empty-state">此篩選條件下未有學校，點擊上方「+ 新增目標中學」加入心儀學校！</div>';
+      cardsContainer.innerHTML = `<div class="empty-state">${escapeHtml(tr('此篩選條件下未有學校，點擊上方「+ 新增目標中學」加入心儀學校！', 'No schools match these filters. Tap "+ Add Target School" above to add one!'))}</div>`;
       return;
     }
 
     filtered.forEach(sch => {
-      const formatsHtml = (sch.interviewFormat || []).map(f => `<span class="badge badge-mint">${escapeHtml(f)}</span>`).join('');
+      const primaryTitle = enMode ? (sch.englishName || sch.name) : tText(sch.name);
+      const secondaryTitle = enMode ? (sch.englishName ? sch.name : '') : (sch.englishName || '');
+      const formatsHtml = (sch.interviewFormat || [])
+        .map(f => `<span class="badge badge-mint">${escapeHtml(tEnum('interviewFormat', f))}</span>`)
+        .join('');
       const card = document.createElement('article');
       card.className = 'school-card';
       const researchFields = [
-        { label: '申請中學原因', value: sch.whyThisSchool },
-        { label: '蒐集途徑', value: sch.researchSources },
-        { label: '辦學理念與校訓', value: sch.mottoVision },
-        { label: '課程特色', value: sch.features },
-        { label: '課外活動與校隊', value: sch.extracurriculars },
-        { label: '校園設施', value: sch.facilities },
-        { label: '師生關係', value: sch.teacherStudentRelation },
-        { label: '校風與宗教背景', value: sch.ethosReligion }
+        { label: tr('申請中學原因', 'Why Apply'), value: sch.whyThisSchool },
+        { label: tr('蒐集途徑', 'Research Sources'), value: sch.researchSources },
+        { label: tr('辦學理念與校訓', 'Motto & Vision'), value: sch.mottoVision },
+        { label: tr('課程特色', 'Programme Highlights'), value: sch.features },
+        { label: tr('課外活動與校隊', 'Clubs & Teams'), value: sch.extracurriculars },
+        { label: tr('校園設施', 'Campus Facilities'), value: sch.facilities },
+        { label: tr('師生關係', 'Teacher-Student Bond'), value: sch.teacherStudentRelation },
+        { label: tr('校風與宗教背景', 'Ethos & Religion'), value: sch.ethosReligion }
       ];
       const filledCount = researchFields.filter(f => String(f.value || '').trim()).length;
       const researchItemsHtml = researchFields.map(f => `
         <div class="school-research-item">
           <span class="school-research-lbl">${escapeHtml(f.label)}</span>
-          <span class="school-research-val">${escapeHtml(String(f.value || '').trim() || '待補填')}</span>
+          <span class="school-research-val">${escapeHtml(tText(String(f.value || '').trim()) || tr('待補填', 'Not filled'))}</span>
         </div>
       `).join('');
 
       card.innerHTML = `
         <div class="school-card-head">
           <div>
-            <h3 class="school-name">${escapeHtml(sch.name)}</h3>
-            ${sch.englishName ? `<div class="school-en-name">${escapeHtml(sch.englishName)}</div>` : ''}
+            <h3 class="school-name">${escapeHtml(primaryTitle)}</h3>
+            ${secondaryTitle ? `<div class="school-en-name">${escapeHtml(secondaryTitle)}</div>` : ''}
           </div>
-          <span class="badge badge-forest">${escapeHtml(sch.moi)}</span>
+          <span class="badge badge-forest">${escapeHtml(sch.moi === '中英並重' ? tr('中英並重', 'Bilingual') : sch.moi)}</span>
         </div>
         <div class="school-meta-row">
-          ${sch.district ? `<span class="badge badge-amber">📍 ${escapeHtml(sch.district)}</span>` : ''}
-          ${sch.schoolType ? `<span class="badge badge-mint">${escapeHtml(sch.schoolType)}</span>` : ''}
+          ${sch.district ? `<span class="badge badge-amber">📍 ${escapeHtml(tEnum('district', sch.district))}</span>` : ''}
+          ${sch.schoolType ? `<span class="badge badge-mint">${escapeHtml(tSchoolType(sch.schoolType))}</span>` : ''}
           ${formatsHtml}
         </div>
         <div class="school-detail-block">
-          <strong>辦學特色與課程亮點</strong>
-          <span>${escapeHtml(sch.features || '暫未填寫')}</span>
+          <strong>${escapeHtml(tr('辦學特色與課程亮點', 'Programme Highlights'))}</strong>
+          <span>${escapeHtml(tText(sch.features) || tr('暫未填寫', 'Not provided'))}</span>
         </div>
         ${sch.interviewNotes ? `
         <div class="school-detail-block">
-          <strong>面試觀察重點</strong>
-          <span>${escapeHtml(sch.interviewNotes)}</span>
+          <strong>${escapeHtml(tr('面試觀察重點', 'Interview Notes'))}</strong>
+          <span>${escapeHtml(tText(sch.interviewNotes))}</span>
         </div>` : ''}
         <details class="school-research-drawer">
-          <summary>🔎 目標中學 8 項深度資料蒐集表（已填 ${filledCount} / 8 項）</summary>
+          <summary>${escapeHtml(tr(`🔎 目標中學 8 項深度資料蒐集表（已填 ${filledCount} / 8 項）`, `🔎 8-Point Research Checklist (${filledCount} / 8 filled)`))}</summary>
           <div class="school-research-grid">${researchItemsHtml}</div>
           <div class="school-research-actions">
-            <button type="button" class="btn btn-soft btn-sm btn-fill-research">✏️ 補填／編輯 8 項資料</button>
+            <button type="button" class="btn btn-soft btn-sm btn-fill-research">${escapeHtml(tr('✏️ 補填／編輯 8 項資料', '✏️ Edit 8-Point Notes'))}</button>
           </div>
         </details>
         <div class="school-why-box">
-          <label>💬 為什麼選讀本校（可直接編輯筆記）</label>
-          <textarea class="textarea school-why-textarea">${escapeHtml(sch.whyThisSchool || '')}</textarea>
+          <label>${escapeHtml(tr('💬 為什麼選讀本校（可直接編輯筆記）', '💬 Why This School? (editable note)'))}</label>
+          <textarea class="textarea school-why-textarea">${escapeHtml(tText(sch.whyThisSchool || ''))}</textarea>
         </div>
         <div class="school-card-footer">
-          <button type="button" class="btn btn-outline btn-sm btn-edit-school">✏️ 編輯資料</button>
-          <button type="button" class="btn btn-danger-ghost btn-sm btn-delete-school">刪除</button>
+          <button type="button" class="btn btn-outline btn-sm btn-edit-school">${escapeHtml(tr('✏️ 編輯資料', '✏️ Edit'))}</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm btn-delete-school">${escapeHtml(tr('刪除', 'Delete'))}</button>
         </div>
       `;
 
@@ -131,48 +141,53 @@ export function renderSchools() {
       card.querySelector('.btn-fill-research')?.addEventListener('click', () => openSchoolModal(sch));
       card.querySelector('.btn-edit-school').addEventListener('click', () => openSchoolModal(sch));
       card.querySelector('.btn-delete-school').addEventListener('click', () => {
-        if (!confirm(`確定要從清單移除「${sch.name}」嗎？`)) return;
+        if (!confirm(tr(`確定要從清單移除「${sch.name}」嗎？`, `Remove "${sch.englishName || sch.name}" from your list?`))) return;
         state.schools = state.schools.filter(s => s.id !== sch.id);
         saveState();
         renderSchools();
-        showToast('已移除該學校紀錄');
+        showToast(tr('已移除該學校紀錄', 'School removed.'));
       });
 
       cardsContainer.appendChild(card);
     });
   } else {
     if (filtered.length === 0) {
-      tableContainer.innerHTML = '<div class="empty-state">此篩選條件下未有學校。</div>';
+      tableContainer.innerHTML = `<div class="empty-state">${escapeHtml(tr('此篩選條件下未有學校。', 'No schools match these filters.'))}</div>`;
       return;
     }
-    const rowsHtml = filtered.map(sch => `
+    const rowsHtml = filtered.map(sch => {
+      const primaryTitle = enMode ? (sch.englishName || sch.name) : tText(sch.name);
+      const secondaryTitle = enMode ? (sch.englishName ? sch.name : '') : (sch.englishName || '');
+      const moiLabel = sch.moi === '中英並重' ? tr('中英並重', 'Bilingual') : sch.moi;
+      return `
       <tr>
         <td>
-          <strong>${escapeHtml(sch.name)}</strong>
-          ${sch.englishName ? `<div class="helper-text">${escapeHtml(sch.englishName)}</div>` : ''}
+          <strong>${escapeHtml(primaryTitle)}</strong>
+          ${secondaryTitle ? `<div class="helper-text">${escapeHtml(secondaryTitle)}</div>` : ''}
         </td>
-        <td>${escapeHtml(sch.district || '-')}<br><span class="helper-text">${escapeHtml(sch.schoolType || '')}</span></td>
-        <td><span class="badge badge-forest">${escapeHtml(sch.moi)}</span></td>
-        <td>${escapeHtml(sch.features || '-')}</td>
-        <td>${(sch.interviewFormat || []).map(f => `<span class="badge badge-mint">${escapeHtml(f)}</span>`).join(' ')}</td>
-        <td>${escapeHtml(sch.whyThisSchool || '-')}</td>
+        <td>${escapeHtml(tEnum('district', sch.district) || '-')}<br><span class="helper-text">${escapeHtml(tSchoolType(sch.schoolType || ''))}</span></td>
+        <td><span class="badge badge-forest">${escapeHtml(moiLabel)}</span></td>
+        <td>${escapeHtml(tText(sch.features) || '-')}</td>
+        <td>${(sch.interviewFormat || []).map(f => `<span class="badge badge-mint">${escapeHtml(tEnum('interviewFormat', f))}</span>`).join(' ')}</td>
+        <td>${escapeHtml(tText(sch.whyThisSchool) || '-')}</td>
         <td>
-          <button type="button" class="btn btn-outline btn-sm table-edit-btn" data-sch-id="${escapeHtml(sch.id)}">編輯</button>
+          <button type="button" class="btn btn-outline btn-sm table-edit-btn" data-sch-id="${escapeHtml(sch.id)}">${escapeHtml(tr('編輯', 'Edit'))}</button>
         </td>
       </tr>
-    `).join('');
+    `;
+    }).join('');
 
     tableContainer.innerHTML = `
       <table class="schools-table">
         <thead>
           <tr>
-            <th>學校名稱</th>
-            <th>地區 / 類別</th>
-            <th>教學語言</th>
-            <th>辦學特色</th>
-            <th>面試形式</th>
-            <th>為什麼選讀本校筆記</th>
-            <th>操作</th>
+            <th>${escapeHtml(tr('學校名稱', 'School'))}</th>
+            <th>${escapeHtml(tr('地區 / 類別', 'District / Type'))}</th>
+            <th>${escapeHtml(tr('教學語言', 'MOI'))}</th>
+            <th>${escapeHtml(tr('辦學特色', 'Highlights'))}</th>
+            <th>${escapeHtml(tr('面試形式', 'Formats'))}</th>
+            <th>${escapeHtml(tr('為什麼選讀本校筆記', 'Why This School'))}</th>
+            <th>${escapeHtml(tr('操作', 'Action'))}</th>
           </tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
@@ -190,7 +205,9 @@ export function renderSchools() {
 
 export function openSchoolModal(school = null) {
   document.getElementById('school-edit-id').value = school ? school.id : '';
-  document.getElementById('school-modal-title').textContent = school ? `✏️ 編輯：${school.name}` : '🏫 新增目標中學';
+  document.getElementById('school-modal-title').textContent = school
+    ? tr(`✏️ 編輯：${school.name}`, `✏️ Edit: ${school.englishName || school.name}`)
+    : tr('🏫 新增目標中學', '🏫 Add Target School');
   document.getElementById('sch-name').value = school ? school.name : '';
   document.getElementById('sch-en-name').value = school ? (school.englishName || '') : '';
   document.getElementById('sch-district').value = school ? (school.district || '') : '';
@@ -250,7 +267,7 @@ export function setupSchools() {
     const seedData = getSeedData();
     const defaultSchools = seedData.schools.schools || [];
     const count = defaultSchools.length;
-    if (!confirm(`確定要還原預設的 ${count} 間目標中學資料嗎？（自訂新增的學校將會被預設清單取代）`)) return;
+    if (!confirm(tr(`確定要還原預設的 ${count} 間目標中學資料嗎？（自訂新增的學校將會被預設清單取代）`, `Restore the ${count} default target schools? Custom added schools will be replaced.`))) return;
     const state = getState();
     state.schools = structuredClone(defaultSchools);
     state.schoolsSeedVersion = SCHOOLS_SEED_VERSION;
@@ -263,7 +280,7 @@ export function setupSchools() {
     if (searchInput) searchInput.value = '';
     saveState();
     renderSchools();
-    showToast(`已還原預設 ${count} 間目標中學！`);
+    showToast(tr(`已還原預設 ${count} 間目標中學！`, `Restored ${count} default schools!`));
   });
 
   document.getElementById('school-form')?.addEventListener('submit', e => {
@@ -305,7 +322,7 @@ export function setupSchools() {
     saveState();
     renderSchools();
     closeModal('school-modal');
-    showToast(editId ? '已更新學校資料！' : '已新增目標中學！');
+    showToast(editId ? tr('已更新學校資料！', 'School updated!') : tr('已新增目標中學！', 'Target school added!'));
   });
 }
 

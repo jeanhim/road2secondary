@@ -5,6 +5,7 @@
 import { getState, replaceState, resetState } from './store.js';
 import { getDateOffsetISO } from './utils.js';
 import { renderAllViews, showToast } from './ui.js';
+import { tr } from './i18n.js';
 
 export function setupBackupFooter() {
   document.getElementById('btn-export-data')?.addEventListener('click', () => {
@@ -23,7 +24,7 @@ export function setupBackupFooter() {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('📤 已匯出 JSON 備份檔案！');
+    showToast(tr('📤 已匯出 JSON 備份檔案！', '📤 JSON backup exported!'));
   });
 
   const fileInput = document.getElementById('import-file-input');
@@ -40,25 +41,25 @@ export function setupBackupFooter() {
       if (!parsed || (parsed.app !== 'road2secondary' && parsed.app !== 'go2secondary') || !parsed.data) {
         throw new Error('Invalid backup format');
       }
-      if (!confirm('確定要匯入這個備份檔案嗎？目前瀏覽器內的個人編輯將會被備份內容覆蓋。')) {
+      if (!confirm(tr('確定要匯入這個備份檔案嗎？目前瀏覽器內的個人編輯將會被備份內容覆蓋。', 'Import this backup file? Current local edits in this browser will be overwritten.'))) {
         fileInput.value = '';
         return;
       }
       replaceState(parsed.data);
       renderAllViews();
-      showToast('📥 成功還原備份資料！');
+      showToast(tr('📥 成功還原備份資料！', '📥 Backup restored successfully!'));
     } catch (err) {
       console.error('Import error:', err);
-      showToast('匯入失敗：請確認選擇的是有效的 road2secondary 備份 .json 檔案。');
+      showToast(tr('匯入失敗：請確認選擇的是有效的 road2secondary 備份 .json 檔案。', 'Import failed: please select a valid road2secondary .json backup file.'));
     } finally {
       fileInput.value = '';
     }
   });
 
   document.getElementById('btn-reset-all-data')?.addEventListener('click', () => {
-    if (!confirm('確定要重設本機所有資料回到初始預設狀態嗎？建議先匯出備份！')) return;
+    if (!confirm(tr('確定要重設本機所有資料回到初始預設狀態嗎？建議先匯出備份！', 'Reset all local data back to default? Consider exporting a backup first!'))) return;
     resetState();
     renderAllViews();
-    showToast('🔄 已重設本機資料至初始狀態');
+    showToast(tr('🔄 已重設本機資料至初始狀態', '🔄 Local data reset to default.'));
   });
 }
