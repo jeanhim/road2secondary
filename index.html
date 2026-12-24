@@ -186,6 +186,38 @@
             </form>
           </div>
 
+          <!-- Pinned Teacher Reminder Note -->
+          <div class="card teacher-note-card" id="teacher-note-card">
+            <div class="teacher-note-display" id="teacher-note-display">
+              <div class="teacher-note-body">
+                <div class="teacher-note-meta">
+                  <span class="badge badge-amber">👨‍🏫 老師給你的重點提醒</span>
+                  <span class="teacher-note-author" id="teacher-note-author">班主任／輔導老師</span>
+                  <span class="teacher-note-updated" id="teacher-note-updated"></span>
+                </div>
+                <p class="teacher-note-message" id="teacher-note-message"></p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-edit-teacher-note">✏️ 編輯叮嚀</button>
+            </div>
+
+            <form id="teacher-note-form" class="inline-edit-panel hidden">
+              <div class="form-grid-2">
+                <label class="field">
+                  <span class="field-label">老師／家長署名</span>
+                  <input type="text" id="input-teacher-author" class="input" maxlength="30" placeholder="例如：班主任 陳老師">
+                </label>
+                <label class="field">
+                  <span class="field-label">重點提醒內容</span>
+                  <input type="text" id="input-teacher-message" class="input" maxlength="240" placeholder="寫下 1–2 句專屬提醒或鼓勵..." required>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">儲存提醒</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-teacher-note">取消</button>
+              </div>
+            </form>
+          </div>
+
           <!-- Daily Secondary Teacher Interview Q&A -->
           <div class="card daily-teacher-card" id="daily-teacher-qa-card">
             <div class="card-header daily-teacher-header">
@@ -217,6 +249,26 @@
                 <button type="button" class="btn btn-soft btn-sm" data-jump="skills">📚 瀏覽完整面試題庫</button>
               </div>
             </div>
+          </div>
+
+          <!-- 6-Dimension Readiness Dashboard -->
+          <div class="card readiness-card" id="readiness-dashboard-card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">📊 升中備戰準備度總覽（6 大維度）</h2>
+                <p class="section-desc">自動整合你在各分頁的練習進度，一眼看清整體底氣與今日最推薦先做的一件事！</p>
+              </div>
+              <span class="badge badge-sky" id="readiness-overall-badge">整體進度 0%</span>
+            </div>
+
+            <div class="progress-wrap readiness-master-wrap">
+              <div class="progress-track readiness-master-track">
+                <div class="progress-fill" id="readiness-master-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div id="readiness-dimensions-grid" class="readiness-grid"></div>
+            <div id="readiness-next-action" class="readiness-next-box" aria-live="polite"></div>
           </div>
 
           <div class="grid-2-uneven">
@@ -281,6 +333,26 @@
                 <button type="submit" class="btn btn-soft">新增</button>
               </form>
             </div>
+          </div>
+
+          <!-- 7-Day Pre-Interview Sprint Checklist -->
+          <div class="card" id="sprint-checklist-card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">🔥 面試前 7 天衝刺清單（T-7 至 T-0）</h2>
+                <p class="section-desc">越接近面試日越要放鬆有節奏，每日完成 1 件微任務就已經很足夠！</p>
+              </div>
+              <div class="form-actions">
+                <span class="badge badge-amber" id="sprint-progress-badge">已完成 0 / 8 項</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sprint">重設衝刺</button>
+              </div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="sprint-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div id="sprint-checklist-items" class="sprint-list"></div>
           </div>
         </section>
 
@@ -639,7 +711,10 @@
 
             <div class="card-actions-between">
               <button type="button" class="btn btn-outline btn-sm" id="btn-reset-intro-template">↺ 還原此版本參考範本</button>
-              <button type="button" class="btn btn-primary" id="btn-practice-intro-timer">🎙️ 帶去實戰中心計時朗讀</button>
+              <div class="form-actions">
+                <button type="button" class="btn btn-soft btn-sm" id="btn-jump-cheat-sheet">🖨️ 預覽／列印面試小抄</button>
+                <button type="button" class="btn btn-primary" id="btn-practice-intro-timer">🎙️ 帶去實戰中心計時朗讀</button>
+              </div>
             </div>
           </div>
 
@@ -652,6 +727,42 @@
               </div>
             </div>
             <div id="highlights-list" class="highlights-grid"></div>
+          </div>
+
+          <!-- Portfolio 4-8 Page Planner -->
+          <div class="card" id="portfolio-planner-card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">📁 升中個人檔案（Portfolio）精簡整理清單</h2>
+                <p class="section-desc">建議精簡在 4–8 頁重點呈現（先核對目標中學指引，部分官津中學不收取厚重個人檔案）</p>
+              </div>
+              <span class="badge badge-mint" id="portfolio-progress-badge">已準備 0 / 5 項</span>
+            </div>
+            <div id="portfolio-items-list" class="portfolio-list"></div>
+          </div>
+
+          <!-- Print / PDF Interview Cheat Sheet -->
+          <div class="card" id="cheat-sheet-card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">🖨️ 一鍵列印／匯出 PDF「個人面試備忘小抄」</h2>
+                <p class="section-desc">自動把中英文自介、Top 3 亮點、選校理由、好書摘要、Portfolio 與出發清單濃縮成清晰 A4 備忘紙，方便候場溫習或交給老師批改！</p>
+              </div>
+            </div>
+
+            <div class="cheat-sheet-toolbar">
+              <div class="pill-group" id="cheat-sheet-intro-mode" role="group" aria-label="選擇小抄自介版本">
+                <button type="button" class="pill-btn active" data-intro-mode="1min">1 分鐘版講稿</button>
+                <button type="button" class="pill-btn" data-intro-mode="2min">2 分鐘版講稿</button>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-soft btn-sm" id="btn-preview-cheat-sheet">👁️ 預覽小抄內容</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-print-cheat-sheet">🖨️ 立即列印 / 存為 PDF</button>
+              </div>
+            </div>
+            <p class="helper-text cheat-sheet-tip">小提示：按列印後，於目的地選擇「另存為 PDF」即可離線儲存到手機或平板！</p>
+
+            <div id="cheat-sheet-preview" class="cheat-sheet-preview hidden" aria-live="polite"></div>
           </div>
         </section>
 
@@ -1377,6 +1488,9 @@
       </footer>
     </div>
   </div>
+
+  <!-- ================= PRINT-ONLY CHEAT SHEET ================= -->
+  <section id="print-cheat-sheet" class="print-cheat-sheet" aria-hidden="true"></section>
 
   <!-- ================= PIN GATE OVERLAY ================= -->
   <div id="pin-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title">
