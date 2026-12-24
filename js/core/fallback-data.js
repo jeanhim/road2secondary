@@ -60,7 +60,8 @@ export const DEFAULT_WISHES = [
     content: '天父，感謝祢一路陪伴我準備升中面試。祈求祢賜我平安、信心與智慧，讓我在面試當日保持真誠微笑，好好發揮所長，順利升上最適合我的中學！阿們。',
     amenCount: 3,
     status: 'open',
-    createdAt: ''
+    createdAt: '',
+    submittedToAdminAt: ''
   },
   {
     id: 'wish-seed-admin-1',
@@ -71,7 +72,8 @@ export const DEFAULT_WISHES = [
     content: '希望管理員可以加入更多英文小組討論（Group Discussion）的實用開場句及禮貌回應範例，方便我們和老師一起練習！',
     amenCount: 2,
     status: 'open',
-    createdAt: ''
+    createdAt: '',
+    submittedToAdminAt: ''
   }
 ];
 

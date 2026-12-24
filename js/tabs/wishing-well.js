@@ -3,10 +3,21 @@
    ========================================================================== */
 
 import { getState, saveState } from '../core/store.js';
-import { escapeHtml, getDateOffsetISO, safeHttpUrl } from '../core/utils.js';
+import { escapeHtml, fetchJsonSafe, getDateOffsetISO, safeHttpUrl } from '../core/utils.js';
 import { showToast } from '../core/ui.js';
 
-const GITHUB_ISSUES_NEW_URL = 'https://github.com/jeanhim/road2secondary/issues/new';
+const DEFAULT_CONFIG = {
+  adminEmail: 'nch@stmatthew.edu.hk',
+  formFallbackUrl: 'https://forms.gle/WwpbN6cgs5Xq4mf86',
+  formResponseUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfNbAOa5AKOvXnzFfPR6z2SzBWwQe4AWLs7saWvs7xzhWmDHQ/formResponse',
+  formPrefillUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfNbAOa5AKOvXnzFfPR6z2SzBWwQe4AWLs7saWvs7xzhWmDHQ/viewform?usp=pp_url',
+  fields: {
+    infoTopic: 'entry.416520573',
+    content: 'entry.14056457',
+    author: 'entry.2070028663',
+    createdAt: 'entry.920057809'
+  }
+};
 
 const VERSES = [
   { text: '你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。', ref: '馬太福音 7:7' },
@@ -53,6 +64,9 @@ const ADMIN_TEMPLATES = [
   }
 ];
 
+let wishConfig = structuredClone(DEFAULT_CONFIG);
+const submittingWishIds = new Set();
+
 let activeCategory = 'prayer_school';
 let activeFilter = 'all';
 let searchKeyword = '';
@@ -60,6 +74,42 @@ let sortMode = 'newest';
 let verseIndex = 0;
 let splashTimerId = null;
 let pulsingWishId = null;
+
+function sanitizeConfig(raw) {
+  const next = structuredClone(DEFAULT_CONFIG);
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return next;
+
+  if (typeof raw.adminEmail === 'string' && raw.adminEmail.trim()) {
+    next.adminEmail = raw.adminEmail.trim();
+  }
+  if (typeof raw.formFallbackUrl === 'string') {
+    next.formFallbackUrl = raw.formFallbackUrl.trim();
+  }
+  if (typeof raw.formResponseUrl === 'string') {
+    next.formResponseUrl = raw.formResponseUrl.trim();
+  }
+  if (typeof raw.formPrefillUrl === 'string') {
+    next.formPrefillUrl = raw.formPrefillUrl.trim();
+  }
+  if (raw.fields && typeof raw.fields === 'object' && !Array.isArray(raw.fields)) {
+    ['infoTopic', 'content', 'author', 'createdAt'].forEach(key => {
+      if (typeof raw.fields[key] === 'string') {
+        next.fields[key] = raw.fields[key].trim();
+      }
+    });
+  }
+  return next;
+}
+
+async function load() {
+  try {
+    const raw = await fetchJsonSafe('./data/wishing-well-config.json');
+    wishConfig = sanitizeConfig(raw);
+  } catch (err) {
+    console.info('Wishing pool config unavailable, using built-in defaults.', err);
+    wishConfig = structuredClone(DEFAULT_CONFIG);
+  }
+}
 
 function ensureWishingWellState() {
   const state = getState();
@@ -96,12 +146,48 @@ function buildAdminShareText(wish) {
   ].join('\n');
 }
 
-function buildGitHubIssueUrl(wish) {
+function isGoogleFormDirectReady() {
+  const responseUrl = safeHttpUrl(wishConfig.formResponseUrl);
+  if (!responseUrl) return false;
+  if (!responseUrl.includes('docs.google.com/forms/') || !responseUrl.includes('formResponse')) {
+    return false;
+  }
+  return /^entry\.\d+$/.test(String(wishConfig.fields?.content || '').trim());
+}
+
+function buildMailtoUrl(wish) {
+  const email = String(wishConfig.adminEmail || '').trim();
+  if (!email || !email.includes('@') || /\s/.test(email)) return '';
   const topic = wish.infoTopic || '升中資訊許願';
-  const title = `[許願池] ${topic}：${wish.content.replace(/\s+/g, ' ').slice(0, 32)}`;
-  const body = buildAdminShareText(wish) + '\n\n---\n（由 road2secondary 網站「許願池」產生）';
-  const rawUrl = `${GITHUB_ISSUES_NEW_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-  return safeHttpUrl(rawUrl);
+  const snippet = wish.content.replace(/\s+/g, ' ').slice(0, 32);
+  const subject = `[road2secondary 許願池] ${topic}：${snippet}`;
+  const body = buildAdminShareText(wish);
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function buildFallbackFormUrl(wish) {
+  const prefillBase = safeHttpUrl(wishConfig.formPrefillUrl);
+  if (prefillBase) {
+    try {
+      const url = new URL(prefillBase);
+      const map = {
+        infoTopic: wish.infoTopic || '其他升中資訊',
+        content: wish.content || '',
+        author: wish.author || '匿名同學',
+        createdAt: wish.createdAt || getDateOffsetISO(0)
+      };
+      Object.entries(map).forEach(([key, value]) => {
+        const entryId = String(wishConfig.fields?.[key] || '').trim();
+        if (/^entry\.\d+$/.test(entryId)) {
+          url.searchParams.set(entryId, value);
+        }
+      });
+      return safeHttpUrl(url.toString());
+    } catch {
+      return prefillBase;
+    }
+  }
+  return safeHttpUrl(wishConfig.formFallbackUrl);
 }
 
 async function copyTextSafe(text) {
@@ -238,7 +324,7 @@ function syncCategoryUI() {
   if (submitHint) {
     submitHint.textContent = isPrayer
       ? '溫馨提示：每一份真誠的禱告都值得被記下與珍惜。'
-      : '提示：投下後可在卡片按「📋 複製給管理員」或「📮 提交許願單」轉交網站管理員。';
+      : '提示：投下後可按卡片上的「📮 提交許願單」直傳至管理員 Google 表單，或用「✉️ 電郵」／「📋 複製」轉交。';
   }
   if (submitBtn) {
     submitBtn.textContent = isPrayer ? '✨ 誠心投入許願池' : '📮 投下資訊許願卡';
@@ -393,15 +479,32 @@ function renderWishesGrid() {
       ? '↩ 設回進行中'
       : (isPrayer ? '🎉 標記已應允' : '✅ 標記已加入');
 
-    const issueUrl = !isPrayer ? buildGitHubIssueUrl(wish) : '';
-    const adminActions = !isPrayer
-      ? `
+    let adminActions = '';
+    if (!isPrayer) {
+      const submittedAt = typeof wish.submittedToAdminAt === 'string' ? wish.submittedToAdminAt.trim() : '';
+      const isSubmitting = submittingWishIds.has(wish.id);
+      let submitBtnHtml = '';
+      if (submittedAt) {
+        submitBtnHtml = `<button type="button" class="btn btn-sm wish-action-btn wish-submit-admin-btn is-submitted" disabled aria-disabled="true">✅ 已提交給管理員（${escapeHtml(submittedAt)}）</button>`;
+      } else if (isSubmitting) {
+        submitBtnHtml = '<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" disabled aria-disabled="true">⏳ 傳送中…</button>';
+      } else {
+        submitBtnHtml = `<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" data-action="submit-admin" data-id="${escapeHtml(wish.id)}">📮 提交許願單</button>`;
+      }
+
+      const mailtoUrl = buildMailtoUrl(wish);
+      const emailLinkHtml = mailtoUrl
+        ? `<a class="btn btn-soft btn-sm wish-action-btn" href="${escapeHtml(mailtoUrl)}" data-action="email-admin">✉️ 電郵給管理員</a>`
+        : '';
+
+      adminActions = `
         <div class="wish-admin-handoff">
+          ${submitBtnHtml}
           <button type="button" class="btn btn-outline btn-sm wish-action-btn" data-action="copy-admin" data-id="${escapeHtml(wish.id)}">📋 複製給管理員</button>
-          ${issueUrl ? `<a class="btn btn-soft btn-sm wish-action-btn" href="${escapeHtml(issueUrl)}" target="_blank" rel="noopener noreferrer" data-action="github-issue">📮 提交許願單</a>` : ''}
+          ${emailLinkHtml}
         </div>
-      `
-      : '';
+      `;
+    }
 
     return `
       <article class="${cardClasses}" data-wish-id="${escapeHtml(wish.id)}">
@@ -485,7 +588,8 @@ function handleFormSubmit(e) {
     content,
     amenCount: 1,
     status: 'open',
-    createdAt: getDateOffsetISO(0)
+    createdAt: getDateOffsetISO(0),
+    submittedToAdminAt: ''
   };
 
   const store = ensureWishingWellState();
@@ -513,16 +617,72 @@ function handleFormSubmit(e) {
   if (activeCategory === 'prayer_school') {
     showToast('🙏 你的升中禱告已投入許願池，願天父賜你平安與力量！');
   } else {
-    showToast('📮 資訊許願已記錄！可點選卡片上的「複製給管理員」或「提交許願單」轉交網站管理員。');
+    showToast('📮 資訊許願已記錄！可點選卡片上的「提交許願單」、「✉️ 電郵」或「📋 複製」通知管理員。');
   }
+}
+
+async function handleSubmitAdmin(wish) {
+  if (!wish || wish.category !== 'admin_info') return;
+  if (wish.submittedToAdminAt || submittingWishIds.has(wish.id)) return;
+
+  if (isGoogleFormDirectReady()) {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      showToast('目前處於離線狀態，未能傳送至 Google 表單；請稍後重試，或改用「✉️ 電郵給管理員」／「📋 複製給管理員」。');
+      return;
+    }
+
+    submittingWishIds.add(wish.id);
+    render();
+
+    const fd = new FormData();
+    const payloadMap = {
+      infoTopic: wish.infoTopic || '其他升中資訊',
+      content: wish.content || '',
+      author: wish.author || '匿名同學',
+      createdAt: wish.createdAt || getDateOffsetISO(0)
+    };
+    Object.entries(payloadMap).forEach(([key, value]) => {
+      const entryId = String(wishConfig.fields?.[key] || '').trim();
+      if (/^entry\.\d+$/.test(entryId)) {
+        fd.append(entryId, value);
+      }
+    });
+
+    try {
+      await fetch(safeHttpUrl(wishConfig.formResponseUrl), {
+        method: 'POST',
+        mode: 'no-cors',
+        body: fd
+      });
+      wish.submittedToAdminAt = getDateOffsetISO(0);
+      saveState();
+      pulsingWishId = wish.id;
+      showToast('✅ 許願單已提交給管理員（已寫入 Google 表單並發送通知）！');
+    } catch (err) {
+      console.warn('Google Form background submit failed:', err);
+      showToast('傳送失敗，請檢查網絡連線後重試，或改用「✉️ 電郵給管理員」／「📋 複製給管理員」。');
+    } finally {
+      submittingWishIds.delete(wish.id);
+      render();
+    }
+    return;
+  }
+
+  // Fallback when Google Form entry.* IDs are not configured yet
+  await copyTextSafe(buildAdminShareText(wish));
+  const fallbackUrl = buildFallbackFormUrl(wish);
+  if (fallbackUrl) {
+    window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+  }
+  showToast('📋 已複製許願內容並開啟 Google 表單，可直接貼上送出（或按「✉️ 電郵給管理員」寄至管理員信箱）！');
 }
 
 async function handleGridClick(e) {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
   const action = btn.dataset.action;
-  if (action === 'github-issue') {
-    // Allow native <a> link opening in a new tab
+  if (action === 'email-admin') {
+    // Allow native mailto: link opening
     return;
   }
 
@@ -533,6 +693,11 @@ async function handleGridClick(e) {
   const idx = store.wishes.findIndex(w => w.id === wishId);
   if (idx === -1) return;
   const wish = store.wishes[idx];
+
+  if (action === 'submit-admin') {
+    await handleSubmitAdmin(wish);
+    return;
+  }
 
   if (action === 'amen') {
     wish.amenCount = Math.max(0, Math.floor(Number(wish.amenCount) || 0)) + 1;
@@ -666,6 +831,7 @@ function onDeactivate() {
 
 export const wishingWellTab = {
   id: 'wishing-well',
+  load,
   init,
   render,
   onActivate,
