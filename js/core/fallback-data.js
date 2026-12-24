@@ -54,6 +54,7 @@ export const DEFAULT_WISHES = [
   {
     id: 'wish-seed-prayer-1',
     category: 'prayer_school',
+    submode: '',
     author: '小六同學',
     targetSchool: '',
     infoTopic: '',
@@ -61,11 +62,14 @@ export const DEFAULT_WISHES = [
     amenCount: 3,
     status: 'open',
     createdAt: '',
-    submittedToAdminAt: ''
+    submittedToAdminAt: '',
+    interviewMeta: null,
+    achievementLogged: false
   },
   {
     id: 'wish-seed-admin-1',
     category: 'admin_info',
+    submode: '',
     author: '小六同學',
     targetSchool: '',
     infoTopic: '補充面試題庫／答題示範',
@@ -73,7 +77,9 @@ export const DEFAULT_WISHES = [
     amenCount: 2,
     status: 'open',
     createdAt: '',
-    submittedToAdminAt: ''
+    submittedToAdminAt: '',
+    interviewMeta: null,
+    achievementLogged: false
   }
 ];
 

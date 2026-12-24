@@ -5,6 +5,7 @@
 import { getState, saveState } from '../core/store.js';
 import { escapeHtml, fetchJsonSafe, getDateOffsetISO, safeHttpUrl } from '../core/utils.js';
 import { showToast } from '../core/ui.js';
+import { emit } from '../core/events.js';
 import { tr, tText, tEnum, isEnglish } from '../core/i18n.js';
 
 const DEFAULT_CONFIG = {
@@ -104,10 +105,34 @@ const ADMIN_TEMPLATES = [
   }
 ];
 
+const REPORT_TEMPLATES = [
+  {
+    label: '🗣️ 個人中英問答',
+    labelEn: '🗣️ Individual Q&A',
+    text: '1. 為什麼想報讀本校？\n2. 你覺得自己有什麼優點和缺點？\n3. Tell me about your favourite hobby or book.',
+    textEn: '1. Why do you want to join our school?\n2. What is one strength and one area to improve?\n3. Tell me about your favourite hobby or book.'
+  },
+  {
+    label: '🤝 小組討論',
+    labelEn: '🤝 Group Discussion',
+    text: '討論題目：\n1. （請填寫題目）\n準備時間：＿ 分鐘\n討論時間：＿ 分鐘\n考官提示：',
+    textEn: 'Discussion Topic:\n1. (Enter topic)\nPrep time: _ min\nDiscussion time: _ min\nTeacher notes:'
+  },
+  {
+    label: '📖 朗讀＋時事追問',
+    labelEn: '📖 Reading + Current Affairs',
+    text: '1. 英文／中文文章朗讀（主題：＿＿）\n2. 文章理解提問：\n3. 相關時事或日常生活意見題：',
+    textEn: '1. Reading aloud passage (Topic: __)\n2. Comprehension question:\n3. Current affairs / daily life opinion question:'
+  }
+];
+
+const REPORT_TOPIC_LABEL = '面試完回報中學真題';
+
 let wishConfig = structuredClone(DEFAULT_CONFIG);
 const submittingWishIds = new Set();
 
 let activeCategory = 'prayer_school';
+let adminSubmode = 'general';
 let activeFilter = 'all';
 let searchKeyword = '';
 let sortMode = 'newest';
@@ -171,11 +196,47 @@ function generateWishId() {
   return `wish-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
+function isInterviewReport(wish) {
+  return Boolean(wish && wish.category === 'admin_info' && wish.submode === 'interview_report');
+}
+
+function buildGoogleFormContent(wish) {
+  if (!isInterviewReport(wish)) return String(wish?.content || '');
+  const meta = wish.interviewMeta || {};
+  const lines = [
+    `【面試中學】${wish.targetSchool || '未指定'}`,
+    `【面試日期】${meta.interviewDate || '未填'}`,
+    `【面試形式】${Array.isArray(meta.formats) && meta.formats.length ? meta.formats.join('、') : '未填'}`,
+    `【面試語言】${Array.isArray(meta.languages) && meta.languages.length ? meta.languages.join('、') : '未填'}`,
+    '【面試真題】',
+    String(wish.content || '').trim()
+  ];
+  if (meta.tips && String(meta.tips).trim()) {
+    lines.push('【給師弟妹貼士】', String(meta.tips).trim());
+  }
+  return lines.join('\n');
+}
+
 function buildAdminShareText(wish) {
-  const topic = wish.infoTopic || '其他升中資訊';
+  const isReport = isInterviewReport(wish);
+  const topic = wish.infoTopic || (isReport ? REPORT_TOPIC_LABEL : '其他升中資訊');
   const author = wish.author || '匿名同學';
   const date = wish.createdAt || getDateOffsetISO(0);
-  const statusText = wish.status === 'fulfilled' ? '已加入網站資訊' : '等待管理員查看';
+  const statusText = wish.status === 'fulfilled'
+    ? (isReport ? '已更新至題目庫' : '已加入網站資訊')
+    : (isReport ? '待管理員更新題庫' : '等待管理員查看');
+
+  if (isReport) {
+    return [
+      '【road2secondary 面試完回報中學真題】',
+      `分類：${topic}`,
+      `回報者：${author}`,
+      `回報日期：${date}`,
+      `狀態：${statusText}`,
+      buildGoogleFormContent(wish)
+    ].join('\n');
+  }
+
   return [
     '【road2secondary 升中資訊許願】',
     `分類：${topic}`,
@@ -198,9 +259,10 @@ function isGoogleFormDirectReady() {
 function buildMailtoUrl(wish) {
   const email = String(wishConfig.adminEmail || '').trim();
   if (!email || !email.includes('@') || /\s/.test(email)) return '';
-  const topic = wish.infoTopic || '升中資訊許願';
-  const snippet = wish.content.replace(/\s+/g, ' ').slice(0, 32);
-  const subject = `[road2secondary 許願池] ${topic}：${snippet}`;
+  const isReport = isInterviewReport(wish);
+  const subject = isReport
+    ? `[road2secondary 真題回報] ${wish.targetSchool || '目標中學'}面試題目更新`
+    : `[road2secondary 許願池] ${wish.infoTopic || '升中資訊許願'}：${wish.content.replace(/\s+/g, ' ').slice(0, 32)}`;
   const body = buildAdminShareText(wish);
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -211,8 +273,8 @@ function buildFallbackFormUrl(wish) {
     try {
       const url = new URL(prefillBase);
       const map = {
-        infoTopic: wish.infoTopic || '其他升中資訊',
-        content: wish.content || '',
+        infoTopic: wish.infoTopic || (isInterviewReport(wish) ? REPORT_TOPIC_LABEL : '其他升中資訊'),
+        content: buildGoogleFormContent(wish),
         author: wish.author || '匿名同學',
         createdAt: wish.createdAt || getDateOffsetISO(0)
       };
@@ -270,6 +332,13 @@ function renderTemplates() {
       `<button type="button" class="wish-tpl-chip is-admin" data-tpl-cat="admin_info" data-tpl-idx="${idx}">${escapeHtml(tr(tpl.label, tpl.labelEn))}</button>`
     )).join('');
   }
+
+  const reportWrap = document.getElementById('wish-report-templates');
+  if (reportWrap) {
+    reportWrap.innerHTML = REPORT_TEMPLATES.map((tpl, idx) => (
+      `<button type="button" class="wish-tpl-chip is-report" data-tpl-cat="interview_report" data-tpl-idx="${idx}">${escapeHtml(tr(tpl.label, tpl.labelEn))}</button>`
+    )).join('');
+  }
 }
 
 function renderVerse() {
@@ -280,16 +349,10 @@ function renderVerse() {
   if (refEl) refEl.textContent = tr(`—— ${verse.ref}`, `— ${verse.refEn}`);
 }
 
-function populateSchoolSelect() {
-  const select = document.getElementById('wish-school-select');
-  if (!select) return;
-  const previous = select.value || '__none__';
+function buildSchoolOptionsHtml(placeholderText) {
   const schools = Array.isArray(getState()?.schools) ? getState().schools : [];
   const enMode = isEnglish();
-
-  const options = [
-    `<option value="__none__">${escapeHtml(tr('交託天父安排（不指定特定中學）', "Leave in God's hands (no specific school)"))}</option>`
-  ];
+  const options = [placeholderText];
 
   const seenNames = new Set();
   schools.forEach(s => {
@@ -306,16 +369,48 @@ function populateSchoolSelect() {
   });
 
   options.push(`<option value="__custom__">${escapeHtml(tr('✍️ 自行輸入其他中學…', '✍️ Enter another school…'))}</option>`);
-  select.innerHTML = options.join('');
+  return options.join('');
+}
 
+function populateSchoolSelect() {
+  const select = document.getElementById('wish-school-select');
+  if (!select) return;
+  const previous = select.value || '__none__';
+  select.innerHTML = buildSchoolOptionsHtml(
+    `<option value="__none__">${escapeHtml(tr('交託天父安排（不指定特定中學）', "Leave in God's hands (no specific school)"))}</option>`
+  );
   const exists = Array.from(select.options).some(opt => opt.value === previous);
   select.value = exists ? previous : '__none__';
   syncCustomSchoolVisibility();
 }
 
+function populateReportSchoolSelect() {
+  const select = document.getElementById('wish-report-school-select');
+  if (!select) return;
+  const previous = select.value || '';
+  select.innerHTML = buildSchoolOptionsHtml(
+    `<option value="">${escapeHtml(tr('請選擇剛完成面試的中學…', 'Select the school you interviewed at…'))}</option>`
+  );
+  const exists = Array.from(select.options).some(opt => opt.value === previous);
+  select.value = exists ? previous : '';
+  syncReportCustomSchoolVisibility();
+
+  const dateInput = document.getElementById('wish-report-date');
+  if (dateInput && !dateInput.value) {
+    dateInput.value = getDateOffsetISO(0);
+  }
+}
+
 function syncCustomSchoolVisibility() {
   const select = document.getElementById('wish-school-select');
   const customWrap = document.getElementById('wish-school-custom-wrap');
+  if (!select || !customWrap) return;
+  customWrap.classList.toggle('hidden', select.value !== '__custom__');
+}
+
+function syncReportCustomSchoolVisibility() {
+  const select = document.getElementById('wish-report-school-select');
+  const customWrap = document.getElementById('wish-report-school-custom-wrap');
   if (!select || !customWrap) return;
   customWrap.classList.toggle('hidden', select.value !== '__custom__');
 }
@@ -333,15 +428,18 @@ function updateCharCounter() {
   const textarea = document.getElementById('wish-content');
   const counter = document.getElementById('wish-char-count');
   if (!textarea || !counter) return;
-  counter.textContent = `${textarea.value.length} / 300`;
+  counter.textContent = `${textarea.value.length} / 600`;
 }
 
 function syncCategoryUI() {
   const isPrayer = activeCategory === 'prayer_school';
+  const isReport = !isPrayer && adminSubmode === 'interview_report';
   const prayerBtn = document.getElementById('wish-cat-prayer');
   const adminBtn = document.getElementById('wish-cat-admin');
   const prayerFields = document.getElementById('wish-prayer-fields');
   const adminFields = document.getElementById('wish-admin-fields');
+  const generalPanel = document.getElementById('wish-admin-general-panel');
+  const reportPanel = document.getElementById('wish-admin-report-panel');
   const contentLabel = document.getElementById('wish-content-label');
   const textarea = document.getElementById('wish-content');
   const submitHint = document.getElementById('wish-submit-hint');
@@ -358,28 +456,58 @@ function syncCategoryUI() {
   if (prayerFields) prayerFields.classList.toggle('hidden', !isPrayer);
   if (adminFields) adminFields.classList.toggle('hidden', isPrayer);
 
+  document.querySelectorAll('#wish-admin-submode-bar [data-admin-submode]').forEach(btn => {
+    const match = btn.dataset.adminSubmode === adminSubmode;
+    btn.classList.toggle('active', match);
+    btn.setAttribute('aria-selected', match ? 'true' : 'false');
+  });
+  if (generalPanel) generalPanel.classList.toggle('hidden', isReport);
+  if (reportPanel) reportPanel.classList.toggle('hidden', !isReport);
+
   if (contentLabel) {
-    contentLabel.textContent = isPrayer
-      ? tr('禱告內容 *', 'Prayer *')
-      : tr('想加入的升中資訊內容 *', 'Info or Feature Request *');
+    if (isPrayer) {
+      contentLabel.textContent = tr('禱告內容 *', 'Prayer *');
+    } else if (isReport) {
+      contentLabel.textContent = tr('剛被問到的面試題目 *', 'Questions Asked in Your Interview *');
+    } else {
+      contentLabel.textContent = tr('想加入的升中資訊內容 *', 'Info or Feature Request *');
+    }
   }
   if (textarea) {
-    textarea.placeholder = isPrayer
-      ? tr('寫下你想向天父祈求的心意，例如希望面試平安順利、升上最適合的中學...', 'Share your prayer — e.g. peace, confidence, and entering the best-fit secondary school...')
-      : tr('寫下你希望網站管理員加入的升中資訊，例如某間中學的介紹、題庫類型或小工具...', 'Share the S1 info, school profile, question type, or tool you would like us to add...');
+    if (isPrayer) {
+      textarea.placeholder = tr('寫下你想向天父祈求的心意，例如希望面試平安順利、升上最適合的中學...', 'Share your prayer — e.g. peace, confidence, and entering the best-fit secondary school...');
+    } else if (isReport) {
+      textarea.placeholder = tr(
+        '例如：\n1. 為什麼想報讀本校？\n2. Tell me about your favourite hobby.',
+        'e.g.\n1. Why do you want to join our school?\n2. Tell me about your favourite hobby.'
+      );
+    } else {
+      textarea.placeholder = tr('寫下你希望網站管理員加入的升中資訊，例如某間中學的介紹、題庫類型或小工具...', 'Share the S1 info, school profile, question type, or tool you would like us to add...');
+    }
   }
   if (submitHint) {
-    submitHint.textContent = isPrayer
-      ? tr('溫馨提示：每一份真誠的禱告都值得被記下與珍惜。', 'Reminder: Every sincere prayer is worth keeping and cherishing.')
-      : tr(
-          '提示：投下後可按卡片上的「📮 提交許願單」直傳至管理員 Google 表單，或用「✉️ 電郵」／「📋 複製」轉交。',
-          'Tip: After posting, use "📮 Submit to Admin", "✉️ Email", or "📋 Copy" on your card to send it.'
-        );
+    if (isPrayer) {
+      submitHint.textContent = tr('溫馨提示：每一份真誠的禱告都值得被記下與珍惜。', 'Reminder: Every sincere prayer is worth keeping and cherishing.');
+    } else if (isReport) {
+      submitHint.textContent = tr(
+        '提示：儲存後可按卡片上的「📮 通知管理員更新題庫」直傳至管理員 Google 表單，並可一鍵「🌟 記進成就牆」慶祝完成面試！',
+        'Tip: After saving, click "📮 Notify Admin to Update Bank" to send via Google Form, and celebrate on your Achievement Wall!'
+      );
+    } else {
+      submitHint.textContent = tr(
+        '提示：投下後可按卡片上的「📮 提交許願單」直傳至管理員 Google 表單，或用「✉️ 電郵」／「📋 複製」轉交。',
+        'Tip: After posting, use "📮 Submit to Admin", "✉️ Email", or "📋 Copy" on your card to send it.'
+      );
+    }
   }
   if (submitBtn) {
-    submitBtn.textContent = isPrayer
-      ? tr('✨ 誠心投入許願池', '✨ Drop Wish into Pool')
-      : tr('📮 投下資訊許願卡', '📮 Post Admin Wish');
+    if (isPrayer) {
+      submitBtn.textContent = tr('✨ 誠心投入許願池', '✨ Drop Wish into Pool');
+    } else if (isReport) {
+      submitBtn.textContent = tr('📝 儲存真題並準備通知管理員', '📝 Save Report & Notify Admin');
+    } else {
+      submitBtn.textContent = tr('📮 投下資訊許願卡', '📮 Post Admin Wish');
+    }
   }
 }
 
@@ -447,14 +575,20 @@ function getFilteredSortedWishes() {
   const filtered = wishes.filter(wish => {
     if (activeFilter === 'prayer_school' && wish.category !== 'prayer_school') return false;
     if (activeFilter === 'admin_info' && wish.category !== 'admin_info') return false;
+    if (activeFilter === 'interview_report' && !isInterviewReport(wish)) return false;
     if (activeFilter === 'fulfilled' && wish.status !== 'fulfilled') return false;
 
     if (kw) {
+      const meta = wish.interviewMeta || {};
       const haystack = [
         wish.author,
         wish.targetSchool,
         wish.infoTopic,
-        wish.content
+        wish.content,
+        meta.interviewDate || '',
+        ...(Array.isArray(meta.formats) ? meta.formats : []),
+        ...(Array.isArray(meta.languages) ? meta.languages : []),
+        meta.tips || ''
       ].join(' ').toLowerCase();
       if (!haystack.includes(kw)) return false;
     }
@@ -505,43 +639,78 @@ function renderWishesGrid() {
 
   grid.innerHTML = list.map(wish => {
     const isPrayer = wish.category === 'prayer_school';
+    const isReport = isInterviewReport(wish);
     const isFulfilled = wish.status === 'fulfilled';
     const cardClasses = [
       'wish-card',
-      isPrayer ? 'is-prayer' : 'is-admin',
+      isPrayer ? 'is-prayer' : (isReport ? 'is-report' : 'is-admin'),
       isFulfilled ? 'is-fulfilled' : '',
       pulsingWishId === wish.id ? 'is-pulsing' : ''
     ].filter(Boolean).join(' ');
 
     const catBadge = isPrayer
       ? `<span class="badge wish-badge-prayer">${escapeHtml(tr('🙏 向天父祈禱', '🙏 Prayer'))}</span>`
-      : `<span class="badge wish-badge-admin">${escapeHtml(tr('📮 向管理員許願', '📮 Info Request'))}</span>`;
+      : (isReport
+          ? `<span class="badge wish-badge-report">${escapeHtml(tr('📝 面試真題回報', '📝 Interview Report'))}</span>`
+          : `<span class="badge wish-badge-admin">${escapeHtml(tr('📮 向管理員許願', '📮 Info Request'))}</span>`);
 
     const statusBadge = isFulfilled
-      ? `<span class="badge badge-mint">${escapeHtml(isPrayer ? tr('🎉 感恩已應允', '🎉 Answered') : tr('✅ 已加入網站資訊', '✅ Added to Hub'))}</span>`
-      : `<span class="badge wish-badge-open">${escapeHtml(isPrayer ? tr('🕊️ 祈禱交託中', '🕊️ Praying') : tr('📬 等待管理員查看', '📬 Pending Review'))}</span>`;
+      ? `<span class="badge badge-mint">${escapeHtml(
+          isPrayer
+            ? tr('🎉 感恩已應允', '🎉 Answered')
+            : (isReport ? tr('✅ 已更新至題目庫', '✅ Added to Q-Bank') : tr('✅ 已加入網站資訊', '✅ Added to Hub'))
+        )}</span>`
+      : `<span class="badge wish-badge-open">${escapeHtml(
+          isPrayer
+            ? tr('🕊️ 祈禱交託中', '🕊️ Praying')
+            : (isReport ? tr('📬 待管理員更新題庫', '📬 Pending Update') : tr('📬 等待管理員查看', '📬 Pending Review'))
+        )}</span>`;
 
-    const schoolObj = isPrayer && wish.targetSchool
+    const schoolObj = wish.targetSchool
       ? (Array.isArray(getState()?.schools) ? getState().schools.find(s => s.name === wish.targetSchool) : null)
       : null;
-    const schoolLabel = isPrayer
-      ? (wish.targetSchool
-          ? (isEnglish() ? (schoolObj?.englishName || wish.targetSchool) : tText(wish.targetSchool))
-          : tr('交託天父安排', "In God's hands"))
-      : tEnum('wishTopic', wish.infoTopic || '其他升中資訊');
+    const displaySchoolName = wish.targetSchool
+      ? (isEnglish() ? (schoolObj?.englishName || wish.targetSchool) : tText(wish.targetSchool))
+      : '';
 
     const contextPill = isPrayer
-      ? `<div class="wish-context-tag">🏫 ${escapeHtml(schoolLabel)}</div>`
-      : `<div class="wish-context-tag is-admin">🗂️ ${escapeHtml(schoolLabel)}</div>`;
+      ? `<div class="wish-context-tag">🏫 ${escapeHtml(displaySchoolName || tr('交託天父安排', "In God's hands"))}</div>`
+      : (isReport
+          ? `<div class="wish-context-tag is-report">🏫 ${escapeHtml(displaySchoolName || tr('目標中學', 'Target School'))}</div>`
+          : `<div class="wish-context-tag is-admin">🗂️ ${escapeHtml(tEnum('wishTopic', wish.infoTopic || '其他升中資訊'))}</div>`);
+
+    let reportMetaHtml = '';
+    if (isReport && wish.interviewMeta) {
+      const meta = wish.interviewMeta;
+      const pills = [];
+      if (meta.interviewDate) {
+        pills.push(`<span class="wish-report-pill is-date">🗓️ ${escapeHtml(tr(`面試日：${meta.interviewDate}`, `Date: ${meta.interviewDate}`))}</span>`);
+      }
+      (meta.formats || []).forEach(fmt => {
+        pills.push(`<span class="wish-report-pill">${escapeHtml(tEnum('interviewFormat', fmt))}</span>`);
+      });
+      (meta.languages || []).forEach(lang => {
+        pills.push(`<span class="wish-report-pill is-lang">🌐 ${escapeHtml(lang)}</span>`);
+      });
+      const pillsHtml = pills.length ? `<div class="wish-report-pills">${pills.join('')}</div>` : '';
+      const tipsHtml = meta.tips
+        ? `<div class="wish-report-tips-box"><strong>${escapeHtml(tr('💡 給師弟妹貼士：', '💡 Tips for Juniors: '))}</strong>${escapeHtml(meta.tips).replace(/\n/g, '<br>')}</div>`
+        : '';
+      reportMetaHtml = `${pillsHtml}${tipsHtml}`;
+    }
 
     const safeContent = escapeHtml(tText(wish.content)).replace(/\n/g, '<br>');
     const amenCount = Math.max(0, Math.floor(Number(wish.amenCount) || 0));
     const amenLabel = isPrayer
       ? tr(`🙏 阿們 / 一起祈禱 (${amenCount})`, `🙏 Amen / Pray (${amenCount})`)
-      : tr(`👍 同求＋1 (${amenCount})`, `👍 +1 Me Too (${amenCount})`);
+      : (isReport
+          ? tr(`🙏 謝謝分享＋1 (${amenCount})`, `🙏 Thanks +1 (${amenCount})`)
+          : tr(`👍 同求＋1 (${amenCount})`, `👍 +1 Me Too (${amenCount})`));
     const statusToggleLabel = isFulfilled
       ? tr('↩ 設回進行中', '↩ Reopen')
-      : (isPrayer ? tr('🎉 標記已應允', '🎉 Mark Answered') : tr('✅ 標記已加入', '✅ Mark Added'));
+      : (isPrayer
+          ? tr('🎉 標記已應允', '🎉 Mark Answered')
+          : (isReport ? tr('✅ 標記已更新題庫', '✅ Mark Added') : tr('✅ 標記已加入', '✅ Mark Added')));
 
     let adminActions = '';
     if (!isPrayer) {
@@ -549,11 +718,17 @@ function renderWishesGrid() {
       const isSubmitting = submittingWishIds.has(wish.id);
       let submitBtnHtml = '';
       if (submittedAt) {
-        submitBtnHtml = `<button type="button" class="btn btn-sm wish-action-btn wish-submit-admin-btn is-submitted" disabled aria-disabled="true">${escapeHtml(tr(`✅ 已提交給管理員（${submittedAt}）`, `✅ Submitted (${submittedAt})`))}</button>`;
+        const doneLabel = isReport
+          ? tr(`✅ 已通知管理員（${submittedAt}）`, `✅ Admin Notified (${submittedAt})`)
+          : tr(`✅ 已提交給管理員（${submittedAt}）`, `✅ Submitted (${submittedAt})`);
+        submitBtnHtml = `<button type="button" class="btn btn-sm wish-action-btn wish-submit-admin-btn is-submitted" disabled aria-disabled="true">${escapeHtml(doneLabel)}</button>`;
       } else if (isSubmitting) {
         submitBtnHtml = `<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" disabled aria-disabled="true">${escapeHtml(tr('⏳ 傳送中…', '⏳ Sending…'))}</button>`;
       } else {
-        submitBtnHtml = `<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" data-action="submit-admin" data-id="${escapeHtml(wish.id)}">${escapeHtml(tr('📮 提交許願單', '📮 Submit to Admin'))}</button>`;
+        const sendLabel = isReport
+          ? tr('📮 通知管理員更新題庫', '📮 Notify Admin to Update Bank')
+          : tr('📮 提交許願單', '📮 Submit to Admin');
+        submitBtnHtml = `<button type="button" class="btn btn-primary btn-sm wish-action-btn wish-submit-admin-btn" data-action="submit-admin" data-id="${escapeHtml(wish.id)}">${escapeHtml(sendLabel)}</button>`;
       }
 
       const mailtoUrl = buildMailtoUrl(wish);
@@ -561,14 +736,24 @@ function renderWishesGrid() {
         ? `<a class="btn btn-soft btn-sm wish-action-btn" href="${escapeHtml(mailtoUrl)}" data-action="email-admin">${escapeHtml(tr('✉️ 電郵給管理員', '✉️ Email Admin'))}</a>`
         : '';
 
+      const copyLabel = isReport
+        ? tr('📋 複製回報內容', '📋 Copy Report')
+        : tr('📋 複製給管理員', '📋 Copy for Admin');
+
       adminActions = `
         <div class="wish-admin-handoff">
           ${submitBtnHtml}
-          <button type="button" class="btn btn-outline btn-sm wish-action-btn" data-action="copy-admin" data-id="${escapeHtml(wish.id)}">${escapeHtml(tr('📋 複製給管理員', '📋 Copy for Admin'))}</button>
+          <button type="button" class="btn btn-outline btn-sm wish-action-btn" data-action="copy-admin" data-id="${escapeHtml(wish.id)}">${escapeHtml(copyLabel)}</button>
           ${emailLinkHtml}
         </div>
       `;
     }
+
+    const achievementBtnHtml = isReport
+      ? (wish.achievementLogged
+          ? `<button type="button" class="btn btn-sm wish-ach-btn is-logged" disabled aria-disabled="true">${escapeHtml(tr('🌟 已記進成就牆', '🌟 On Wall'))}</button>`
+          : `<button type="button" class="btn btn-accent btn-sm wish-ach-btn" data-action="log-achievement" data-id="${escapeHtml(wish.id)}">${escapeHtml(tr('🌟 記進成就牆', '🌟 Log Win'))}</button>`)
+      : '';
 
     const authorText = wish.author ? tText(wish.author) : tr('匿名同學', 'Anonymous');
     return `
@@ -582,6 +767,7 @@ function renderWishesGrid() {
         </div>
 
         ${contextPill}
+        ${reportMetaHtml}
 
         <p class="wish-card-content">${safeContent}</p>
 
@@ -593,7 +779,10 @@ function renderWishesGrid() {
         ${adminActions}
 
         <div class="wish-card-footer">
-          <button type="button" class="btn btn-sm wish-amen-btn ${isPrayer ? 'is-prayer' : 'is-admin'}" data-action="amen" data-id="${escapeHtml(wish.id)}">${escapeHtml(amenLabel)}</button>
+          <div class="wish-card-footer-left">
+            <button type="button" class="btn btn-sm wish-amen-btn ${isPrayer ? 'is-prayer' : (isReport ? 'is-report' : 'is-admin')}" data-action="amen" data-id="${escapeHtml(wish.id)}">${escapeHtml(amenLabel)}</button>
+            ${achievementBtnHtml}
+          </div>
           <button type="button" class="btn btn-ghost btn-sm wish-status-btn" data-action="toggle-status" data-id="${escapeHtml(wish.id)}">${escapeHtml(statusToggleLabel)}</button>
         </div>
       </article>
@@ -613,17 +802,26 @@ function handleFormSubmit(e) {
   const authorEl = document.getElementById('wish-author');
   const schoolSelect = document.getElementById('wish-school-select');
   const schoolCustom = document.getElementById('wish-school-custom');
+  const reportSchoolSelect = document.getElementById('wish-report-school-select');
+  const reportSchoolCustom = document.getElementById('wish-report-school-custom');
+  const reportDateEl = document.getElementById('wish-report-date');
+  const reportTipsEl = document.getElementById('wish-report-tips');
   const topicSelect = document.getElementById('wish-topic-select');
 
-  const content = (contentEl?.value || '').trim().slice(0, 300);
+  const isReportMode = activeCategory === 'admin_info' && adminSubmode === 'interview_report';
+  const content = (contentEl?.value || '').trim().slice(0, 600);
   if (content.length < 2) {
-    showToast(tr('請輸入至少 2 個字的願望內容。', 'Please enter at least 2 characters for your wish.'));
+    showToast(isReportMode
+      ? tr('請輸入至少 2 個字的面試題目內容。', 'Please enter the interview questions asked.')
+      : tr('請輸入至少 2 個字的願望內容。', 'Please enter at least 2 characters for your wish.'));
     contentEl?.focus();
     return;
   }
 
   let targetSchool = '';
   let infoTopic = '';
+  let submode = '';
+  let interviewMeta = null;
 
   if (activeCategory === 'prayer_school') {
     const val = schoolSelect?.value || '__none__';
@@ -637,6 +835,38 @@ function handleFormSubmit(e) {
     } else if (val !== '__none__') {
       targetSchool = val.slice(0, 60);
     }
+  } else if (isReportMode) {
+    const val = reportSchoolSelect?.value || '';
+    if (!val) {
+      showToast(tr('請先選擇剛完成面試的中學（或選「自行輸入其他中學」）。', 'Please select the school you interviewed at.'));
+      reportSchoolSelect?.focus();
+      return;
+    }
+    if (val === '__custom__') {
+      targetSchool = (reportSchoolCustom?.value || '').trim().slice(0, 60);
+      if (!targetSchool) {
+        showToast(tr('請輸入完成面試的中學名稱。', 'Please enter the school name.'));
+        reportSchoolCustom?.focus();
+        return;
+      }
+    } else {
+      targetSchool = val.slice(0, 60);
+    }
+    submode = 'interview_report';
+    infoTopic = REPORT_TOPIC_LABEL;
+
+    const formats = Array.from(document.querySelectorAll('#wish-report-format-group input[type="checkbox"]:checked'))
+      .map(cb => String(cb.value || '').trim())
+      .filter(Boolean)
+      .slice(0, 8);
+    const languages = Array.from(document.querySelectorAll('#wish-report-lang-group input[type="checkbox"]:checked'))
+      .map(cb => String(cb.value || '').trim())
+      .filter(Boolean)
+      .slice(0, 5);
+    const rawDate = (reportDateEl?.value || '').trim();
+    const interviewDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : getDateOffsetISO(0);
+    const tips = (reportTipsEl?.value || '').trim().slice(0, 240);
+    interviewMeta = { interviewDate, formats, languages, tips };
   } else {
     infoTopic = (topicSelect?.value || '其他升中資訊').trim().slice(0, 40);
   }
@@ -647,6 +877,7 @@ function handleFormSubmit(e) {
   const newWish = {
     id: generateWishId(),
     category: activeCategory,
+    submode,
     author,
     targetSchool,
     infoTopic,
@@ -654,7 +885,9 @@ function handleFormSubmit(e) {
     amenCount: 1,
     status: 'open',
     createdAt: getDateOffsetISO(0),
-    submittedToAdminAt: ''
+    submittedToAdminAt: '',
+    interviewMeta,
+    achievementLogged: false
   };
 
   const store = ensureWishingWellState();
@@ -663,10 +896,22 @@ function handleFormSubmit(e) {
 
   if (contentEl) contentEl.value = '';
   if (schoolCustom) schoolCustom.value = '';
+  if (reportSchoolCustom) reportSchoolCustom.value = '';
+  if (reportTipsEl) reportTipsEl.value = '';
+  if (isReportMode) {
+    document.querySelectorAll('#wish-report-format-group input[type="checkbox"]').forEach(cb => {
+      cb.checked = cb.value === '個人面試';
+    });
+    document.querySelectorAll('#wish-report-lang-group input[type="checkbox"]').forEach(cb => {
+      cb.checked = cb.value === '廣東話' || cb.value === '英語';
+    });
+  }
   updateCharCounter();
 
-  // Ensure the newly created wish is immediately visible on the wall
-  if (activeFilter !== 'all' && activeFilter !== activeCategory) {
+  // Ensure the newly created wish / report is immediately visible on the wall
+  if (isReportMode && activeFilter !== 'all' && activeFilter !== 'interview_report' && activeFilter !== 'admin_info') {
+    activeFilter = 'interview_report';
+  } else if (!isReportMode && activeFilter !== 'all' && activeFilter !== activeCategory) {
     activeFilter = activeCategory;
   }
   if (searchKeyword.trim()) {
@@ -681,6 +926,8 @@ function handleFormSubmit(e) {
 
   if (activeCategory === 'prayer_school') {
     showToast(tr('🙏 你的升中禱告已投入許願池，願天父賜你平安與力量！', '🙏 Your prayer is in the pool — may God grant you peace and strength!'));
+  } else if (isReportMode) {
+    showToast(tr('📝 真題回報已記錄！按卡片上的「📮 通知管理員更新題庫」即可直傳給管理員，亦可順手「🌟 記進成就牆」慶祝！', '📝 Interview report saved! Click "Notify Admin" on the card and celebrate on your Achievement Wall!'));
   } else {
     showToast(tr('📮 資訊許願已記錄！可點選卡片上的「提交許願單」、「✉️ 電郵」或「📋 複製」通知管理員。', '📮 Wish saved! Use Submit, Email, or Copy on the card to share with admin.'));
   }
@@ -689,6 +936,7 @@ function handleFormSubmit(e) {
 async function handleSubmitAdmin(wish) {
   if (!wish || wish.category !== 'admin_info') return;
   if (wish.submittedToAdminAt || submittingWishIds.has(wish.id)) return;
+  const isReport = isInterviewReport(wish);
 
   if (isGoogleFormDirectReady()) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -701,8 +949,8 @@ async function handleSubmitAdmin(wish) {
 
     const fd = new FormData();
     const payloadMap = {
-      infoTopic: wish.infoTopic || '其他升中資訊',
-      content: wish.content || '',
+      infoTopic: wish.infoTopic || (isReport ? REPORT_TOPIC_LABEL : '其他升中資訊'),
+      content: buildGoogleFormContent(wish),
       author: wish.author || '匿名同學',
       createdAt: wish.createdAt || getDateOffsetISO(0)
     };
@@ -722,7 +970,9 @@ async function handleSubmitAdmin(wish) {
       wish.submittedToAdminAt = getDateOffsetISO(0);
       saveState();
       pulsingWishId = wish.id;
-      showToast(tr('✅ 許願單已提交給管理員（已寫入 Google 表單並發送通知）！', '✅ Wish submitted to the admin Google Form!'));
+      showToast(isReport
+        ? tr('✅ 真題回報已通知管理員（已寫入 Google 表單），謝謝你幫助師弟妹！', '✅ Interview report sent to admin Google Form — thank you for sharing!')
+        : tr('✅ 許願單已提交給管理員（已寫入 Google 表單並發送通知）！', '✅ Wish submitted to the admin Google Form!'));
     } catch (err) {
       console.warn('Google Form background submit failed:', err);
       showToast(tr('傳送失敗，請檢查網絡連線後重試，或改用「✉️ 電郵給管理員」／「📋 複製給管理員」。', 'Submission failed — check your connection, or use Email / Copy for Admin.'));
@@ -764,14 +1014,38 @@ async function handleGridClick(e) {
     return;
   }
 
+  if (action === 'log-achievement') {
+    if (!isInterviewReport(wish) || wish.achievementLogged) return;
+    const state = getState();
+    if (!Array.isArray(state.achievements)) state.achievements = [];
+    const schoolLabel = wish.targetSchool || '目標中學';
+    state.achievements.unshift({
+      id: `ach-interview-${Date.now()}`,
+      date: wish.interviewMeta?.interviewDate || getDateOffsetISO(0),
+      tag: '克服緊張完成練習',
+      stars: '⭐⭐⭐',
+      note: `完成「${schoolLabel}」升中面試，並回報真題幫助老師更新題目庫！`
+    });
+    wish.achievementLogged = true;
+    pulsingWishId = wish.id;
+    saveState();
+    emit('achievements:changed');
+    render();
+    showToast(tr('🌟 恭喜完成面試！已貼上「我的進步成就牆」啦！', '🌟 Congrats on finishing your interview! Added to your Achievement Wall!'));
+    return;
+  }
+
   if (action === 'amen') {
     wish.amenCount = Math.max(0, Math.floor(Number(wish.amenCount) || 0)) + 1;
     pulsingWishId = wish.id;
     saveState();
     render();
+    const isReport = isInterviewReport(wish);
     showToast(wish.category === 'prayer_school'
       ? tr('🙏 阿們！已為這個升中禱告一同祈求。', '🙏 Amen! Praying along with this wish.')
-      : tr('👍 同求＋1！希望管理員快點看到這個許願。', '👍 +1 added! Hope the admin sees it soon.'));
+      : (isReport
+          ? tr('🙏 謝謝分享＋1！真題好有用。', '🙏 Thanks +1! Super helpful report.')
+          : tr('👍 同求＋1！希望管理員快點看到這個許願。', '👍 +1 added! Hope the admin sees it soon.')));
     return;
   }
 
@@ -780,10 +1054,13 @@ async function handleGridClick(e) {
     pulsingWishId = wish.id;
     saveState();
     render();
+    const isReport = isInterviewReport(wish);
     if (wish.status === 'fulfilled') {
       showToast(wish.category === 'prayer_school'
         ? tr('🎉 感謝讚美！願望已標記為已應允。', '🎉 Marked as answered!')
-        : tr('✅ 已標記為管理員已加入資訊。', '✅ Marked as added to the hub!'));
+        : (isReport
+            ? tr('✅ 已標記為已更新至題目庫！', '✅ Marked as added to Q-Bank!')
+            : tr('✅ 已標記為管理員已加入資訊。', '✅ Marked as added to the hub!')));
     } else {
       showToast(tr('↩ 已將願望設回進行中。', '↩ Wish reopened.'));
     }
@@ -794,7 +1071,9 @@ async function handleGridClick(e) {
     const text = buildAdminShareText(wish);
     const copied = await copyTextSafe(text);
     if (copied) {
-      showToast(tr('📋 已複製許願內容，可直接貼上發送給管理員！', '📋 Wish copied — ready to send to admin!'));
+      showToast(isInterviewReport(wish)
+        ? tr('📋 已複製面試真題回報，可直接貼上發送給管理員！', '📋 Report copied — ready to send to admin!')
+        : tr('📋 已複製許願內容，可直接貼上發送給管理員！', '📋 Wish copied — ready to send to admin!'));
     } else {
       showToast(tr('未能自動複製，請手動選取願望內容複製。', 'Could not copy automatically — please select and copy manually.'));
     }
@@ -825,6 +1104,9 @@ function handleTemplateClick(e) {
     textarea.value = tr(tpl.text, tpl.textEn);
     const topicSelect = document.getElementById('wish-topic-select');
     if (topicSelect && tpl.topic) topicSelect.value = tpl.topic;
+  } else if (cat === 'interview_report' && REPORT_TEMPLATES[idx]) {
+    const tpl = REPORT_TEMPLATES[idx];
+    textarea.value = tr(tpl.text, tpl.textEn);
   }
   updateCharCounter();
   textarea.focus();
@@ -846,11 +1128,20 @@ function init() {
     });
   });
 
+  document.getElementById('wish-admin-submode-bar')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-admin-submode]');
+    if (!btn) return;
+    adminSubmode = btn.dataset.adminSubmode === 'interview_report' ? 'interview_report' : 'general';
+    syncCategoryUI();
+  });
+
   document.getElementById('wish-school-select')?.addEventListener('change', syncCustomSchoolVisibility);
+  document.getElementById('wish-report-school-select')?.addEventListener('change', syncReportCustomSchoolVisibility);
   document.getElementById('wish-content')?.addEventListener('input', updateCharCounter);
 
   document.getElementById('wish-prayer-templates')?.addEventListener('click', handleTemplateClick);
   document.getElementById('wish-admin-templates')?.addEventListener('click', handleTemplateClick);
+  document.getElementById('wish-report-templates')?.addEventListener('click', handleTemplateClick);
 
   document.getElementById('wish-form')?.addEventListener('submit', handleFormSubmit);
 
@@ -879,6 +1170,7 @@ function render() {
   renderTemplates();
   renderVerse();
   populateSchoolSelect();
+  populateReportSchoolSelect();
   syncAuthorPlaceholder();
   syncCategoryUI();
   updateCharCounter();
@@ -887,8 +1179,40 @@ function render() {
   renderWishesGrid();
 }
 
-function onActivate() {
+function onActivate(params) {
+  if (params && params.category === 'admin_info') {
+    activeCategory = 'admin_info';
+  }
+  if (params && params.adminSubmode === 'interview_report') {
+    adminSubmode = 'interview_report';
+  }
   render();
+
+  if (params && typeof params.schoolName === 'string' && params.schoolName.trim()) {
+    const targetName = params.schoolName.trim();
+    const select = document.getElementById('wish-report-school-select');
+    const customInput = document.getElementById('wish-report-school-custom');
+    if (select) {
+      const exists = Array.from(select.options).some(opt => opt.value === targetName);
+      if (exists) {
+        select.value = targetName;
+        if (customInput) customInput.value = '';
+      } else {
+        select.value = '__custom__';
+        if (customInput) customInput.value = targetName;
+      }
+      syncReportCustomSchoolVisibility();
+    }
+    const dateInput = document.getElementById('wish-report-date');
+    if (dateInput && !dateInput.value) {
+      dateInput.value = getDateOffsetISO(0);
+    }
+    document.querySelector('.wish-composer-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => {
+      document.getElementById('wish-content')?.focus();
+    }, 150);
+    showToast(tr(`📝 已帶入「${targetName}」，記下面試真題通知管理員吧！`, `📝 Pre-filled "${targetName}" — share your interview questions to update the bank!`));
+  }
 }
 
 function onDeactivate() {

@@ -407,7 +407,10 @@ export function renderSchools() {
           <textarea class="textarea school-why-textarea">${escapeHtml(tText(sch.whyThisSchool || ''))}</textarea>
         </div>
         <div class="school-card-footer">
-          <button type="button" class="btn btn-primary btn-sm btn-practice-why">${escapeHtml(tr('🎙️ 練「選讀本校」', '🎙️ Practise "Why Us"'))}</button>
+          <div class="school-card-footer-left">
+            <button type="button" class="btn btn-primary btn-sm btn-practice-why">${escapeHtml(tr('🎙️ 練「選讀本校」', '🎙️ Practise "Why Us"'))}</button>
+            <button type="button" class="btn btn-soft btn-sm btn-report-interview">${escapeHtml(tr('📝 面試完回報真題', '📝 Report Questions'))}</button>
+          </div>
           <div class="school-card-footer-right">
             <button type="button" class="btn btn-outline btn-sm btn-edit-school">${escapeHtml(tr('✏️ 編輯資料', '✏️ Edit'))}</button>
             <button type="button" class="btn btn-danger-ghost btn-sm btn-delete-school">${escapeHtml(tr('刪除', 'Delete'))}</button>
@@ -429,6 +432,13 @@ export function renderSchools() {
 
       card.querySelector('.btn-toggle-compare')?.addEventListener('click', () => toggleCompareSchool(sch.id));
       card.querySelector('.btn-practice-why')?.addEventListener('click', () => launchWhySchoolPractice(sch));
+      card.querySelector('.btn-report-interview')?.addEventListener('click', () => {
+        switchTab('wishing-well', {
+          category: 'admin_info',
+          adminSubmode: 'interview_report',
+          schoolName: sch.name
+        });
+      });
 
       card.querySelector('.school-why-textarea').addEventListener('input', e => {
         const target = state.schools.find(s => s.id === sch.id);
@@ -480,6 +490,7 @@ export function renderSchools() {
           <div class="table-actions-col">
             <button type="button" class="btn btn-sm ${isCompared ? 'btn-accent' : 'btn-outline'} table-compare-btn" data-sch-id="${escapeHtml(sch.id)}">${escapeHtml(isCompared ? tr('✓ 對比', '✓ Picked') : tr('⚖️ 對比', '⚖️ Compare'))}</button>
             <button type="button" class="btn btn-soft btn-sm table-practice-btn" data-sch-id="${escapeHtml(sch.id)}">${escapeHtml(tr('🎙️ 練題', '🎙️ Practise'))}</button>
+            <button type="button" class="btn btn-soft btn-sm table-report-btn" data-sch-id="${escapeHtml(sch.id)}">${escapeHtml(tr('📝 回報真題', '📝 Report Qs'))}</button>
             <button type="button" class="btn btn-outline btn-sm table-edit-btn" data-sch-id="${escapeHtml(sch.id)}">${escapeHtml(tr('編輯', 'Edit'))}</button>
           </div>
         </td>
@@ -511,6 +522,18 @@ export function renderSchools() {
       btn.addEventListener('click', () => {
         const sch = state.schools.find(s => s.id === btn.dataset.schId);
         if (sch) launchWhySchoolPractice(sch);
+      });
+    });
+    tableContainer.querySelectorAll('.table-report-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sch = state.schools.find(s => s.id === btn.dataset.schId);
+        if (sch) {
+          switchTab('wishing-well', {
+            category: 'admin_info',
+            adminSubmode: 'interview_report',
+            schoolName: sch.name
+          });
+        }
       });
     });
     tableContainer.querySelectorAll('.table-edit-btn').forEach(btn => {

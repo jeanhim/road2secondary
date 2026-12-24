@@ -366,12 +366,15 @@ export function mergeWithDefaults(parsed, defaults) {
     const cleanWishes = [];
     parsed.wishingWell.wishes.forEach((item, idx) => {
       if (!item || typeof item !== 'object' || Array.isArray(item)) return;
-      const content = typeof item.content === 'string' ? item.content.trim().slice(0, 300) : '';
+      const content = typeof item.content === 'string' ? item.content.trim().slice(0, 600) : '';
       if (!content) return;
       const id = typeof item.id === 'string' && item.id.trim()
         ? item.id.trim()
         : `wish-migrated-${Date.now()}-${idx}`;
       const category = item.category === 'admin_info' ? 'admin_info' : 'prayer_school';
+      const submode = category === 'admin_info' && item.submode === 'interview_report'
+        ? 'interview_report'
+        : '';
       const author = typeof item.author === 'string' && item.author.trim()
         ? item.author.trim().slice(0, 24)
         : '匿名同學';
@@ -389,9 +392,26 @@ export function mergeWithDefaults(parsed, defaults) {
       const submittedToAdminAt = typeof item.submittedToAdminAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.submittedToAdminAt)
         ? item.submittedToAdminAt
         : '';
+      let interviewMeta = null;
+      if (submode === 'interview_report' && item.interviewMeta && typeof item.interviewMeta === 'object' && !Array.isArray(item.interviewMeta)) {
+        const rawMeta = item.interviewMeta;
+        const cleanStrArray = (arr, maxLen, maxItems) => (Array.isArray(arr)
+          ? [...new Set(arr.filter(v => typeof v === 'string' && v.trim()).map(v => v.trim().slice(0, maxLen)))].slice(0, maxItems)
+          : []);
+        interviewMeta = {
+          interviewDate: typeof rawMeta.interviewDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawMeta.interviewDate)
+            ? rawMeta.interviewDate
+            : '',
+          formats: cleanStrArray(rawMeta.formats, 24, 8),
+          languages: cleanStrArray(rawMeta.languages, 16, 5),
+          tips: typeof rawMeta.tips === 'string' ? rawMeta.tips.trim().slice(0, 240) : ''
+        };
+      }
+      const achievementLogged = Boolean(item.achievementLogged);
       cleanWishes.push({
         id,
         category,
+        submode,
         author,
         targetSchool,
         infoTopic,
@@ -399,7 +419,9 @@ export function mergeWithDefaults(parsed, defaults) {
         amenCount,
         status,
         createdAt,
-        submittedToAdminAt
+        submittedToAdminAt,
+        interviewMeta,
+        achievementLogged
       });
     });
     merged.wishingWell = { wishes: cleanWishes };

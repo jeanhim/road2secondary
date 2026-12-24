@@ -11,17 +11,20 @@
 
 ## Owned DOM & State Keys
 - DOM：`#tab-wishing-well`（`#wish-ripple-stage`、`#wish-verse-text`、`#btn-wish-next-verse`、`#wish-cat-prayer`、`#wish-cat-admin`、`#wish-form`、`#wish-school-select`、`#wish-school-custom-wrap`、`#wish-topic-select`、`#wish-filter-group`、`#wish-search-input`、`#wish-sort-select`、`#wishes-grid`）
-- State Key：`getState().wishingWell`（`{ wishes: [...] }`，每則含 `submittedToAdminAt` 防重複提交日期）
-- Read-only Cross-Area State：`getState().schools`（用於動態同步心儀中學下拉選單）、`getState().settings.childName`（用於預設署名提示）
+- **State Key**：`getState().wishingWell`（`{ wishes: [...] }`，每則含 `submode`、`interviewMeta`、`achievementLogged`、`submittedToAdminAt`）；點擊真題回報卡片「🌟 記進成就牆」時寫入 `getState().achievements` 並發送 `emit('achievements:changed')`
+- Read-only Cross-Area State：`getState().schools`（用於動態同步心儀中學與真題回報下拉選單）、`getState().settings.childName`（用於預設署名提示）
 - Config File：`data/wishing-well-config.json`（由 `wishingWellTab.load()` 載入：`adminEmail`、`formFallbackUrl`、`formResponseUrl`、`formPrefillUrl`、`fields.{infoTopic,content,author,createdAt}`）
 
 ## Allowed Core APIs
 - `../core/store.js`: `getState`, `saveState`
 - `../core/utils.js`: `escapeHtml`, `fetchJsonSafe`, `getDateOffsetISO`, `safeHttpUrl`
 - `../core/ui.js`: `showToast`
+- `../core/events.js`: `emit`
 
 ## Cross-Tab Contract
 - 不得直接匯入 `schools.js` 或其他任何分頁模組；心儀中學清單一律透過 `getState().schools` 於 `render()` 與 `onActivate()` 動態讀取更新。
+- 支援 `onActivate({ category: 'admin_info', adminSubmode: 'interview_report', schoolName })` 接收 Tab 4 跳轉參數並自動帶入中學。
+- 真題回報卡片寫入成就牆後透過 `emit('achievements:changed')` 通知 Tab 7 即時更新。
 - 離開 `wishing-well` 分頁時由 `wishingWellTab.onDeactivate()` 清理尚未結束的漣漪動畫計時器與 DOM 節點。
 
 ## Forbidden Actions

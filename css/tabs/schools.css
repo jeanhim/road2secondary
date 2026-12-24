@@ -133,9 +133,19 @@
 
 .school-card-footer {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
+}
+
+.school-card-footer-left,
+.school-card-footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .table-scroll-wrap {
