@@ -665,16 +665,16 @@
                   <h2 class="section-title">📖 中英文朗讀短文與理解追問（Reading Aloud）</h2>
                   <p class="section-desc">港島英中及官津面試常見考核！可切換停頓標記（/ 短停、// 句停）、跟隨語音領讀，再展開理解追問與一鍵計時練習</p>
                 </div>
-                <span class="badge badge-mint" id="reading-stats">共 8 篇 · 已練習 0 篇</span>
+                <span class="badge badge-mint" id="reading-stats">共 14 篇 · 已練習 0 篇</span>
               </div>
 
               <div class="filter-toolbar reading-toolbar">
                 <div class="filter-row">
                   <span class="filter-label">語言：</span>
                   <div class="pill-group" id="reading-lang-filter" role="group" aria-label="朗讀短文語言篩選">
-                    <button type="button" class="pill-btn active" data-reading-lang="all">全部短文 (8)</button>
-                    <button type="button" class="pill-btn" data-reading-lang="en">English (5)</button>
-                    <button type="button" class="pill-btn" data-reading-lang="zh">中文／廣東話 (3)</button>
+                    <button type="button" class="pill-btn active" data-reading-lang="all">全部短文 (14)</button>
+                    <button type="button" class="pill-btn" data-reading-lang="en">English (8)</button>
+                    <button type="button" class="pill-btn" data-reading-lang="zh">中文／廣東話 (6)</button>
                   </div>
                 </div>
 
@@ -704,16 +704,16 @@
                   <h2 class="section-title">🖼️ 看圖說故事實戰練習（Picture Description）</h2>
                   <p class="section-desc">記住四步觀察結構：<strong>「背景 Setting → 人物動作 Action → 感受情緒 Feeling → 延伸反思 Reflection」</strong>，說滿 1 分鐘自然又豐富！</p>
                 </div>
-                <span class="badge badge-sky" id="picture-stats">共 6 幅 · 已練習 0 幅</span>
+                <span class="badge badge-sky" id="picture-stats">共 10 幅 · 已練習 0 幅</span>
               </div>
 
               <div class="filter-toolbar reading-toolbar">
                 <div class="filter-row">
                   <span class="filter-label">語言：</span>
                   <div class="pill-group" id="picture-lang-filter" role="group" aria-label="看圖說話語言篩選">
-                    <button type="button" class="pill-btn active" data-picture-lang="all">全部圖畫 (6)</button>
-                    <button type="button" class="pill-btn" data-picture-lang="en">English (3)</button>
-                    <button type="button" class="pill-btn" data-picture-lang="zh">中文／廣東話 (3)</button>
+                    <button type="button" class="pill-btn active" data-picture-lang="all">全部圖畫 (10)</button>
+                    <button type="button" class="pill-btn" data-picture-lang="en">English (5)</button>
+                    <button type="button" class="pill-btn" data-picture-lang="zh">中文／廣東話 (5)</button>
                   </div>
                 </div>
               </div>
@@ -1599,6 +1599,13 @@
 
       <!-- Persistent Backup Footer -->
       <footer class="app-footer">
+        <div id="backup-reminder-pill" class="backup-reminder-pill hidden" role="status" aria-live="polite">
+          <span id="backup-reminder-text" class="backup-reminder-text">💾 已有超過 14 天未匯出個人備份，建議下載一份 JSON 檔案安心保存！</span>
+          <div class="backup-reminder-actions">
+            <button type="button" class="btn btn-primary btn-xs" id="btn-backup-reminder-export">立即匯出備份</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="btn-backup-reminder-dismiss" aria-label="關閉備份提醒">今天稍後提醒</button>
+          </div>
+        </div>
         <div class="footer-info">
           <strong>road2secondary 師生協作平台</strong> · 所有修改即時儲存於本機瀏覽器，建議定期匯出備份以跨裝置同步（PC / iPad / MacBook）。
         </div>

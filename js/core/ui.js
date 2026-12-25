@@ -84,16 +84,32 @@ export function setupGlobalEvents() {
 
   document.getElementById('topbar-countdown-pill')?.addEventListener('click', () => switchTab('dashboard'));
 
+  function closeModalAndNotify(modalId) {
+    if (!modalId || modalId === 'pin-overlay') return;
+    closeModal(modalId);
+    emit('modal:closed', modalId);
+  }
+
   document.querySelectorAll('[data-close-modal]').forEach(btn => {
-    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    btn.addEventListener('click', () => closeModalAndNotify(btn.dataset.closeModal));
   });
 
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', e => {
       if (e.target === overlay && overlay.id !== 'pin-overlay') {
-        overlay.classList.add('hidden');
+        closeModalAndNotify(overlay.id);
       }
     });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const openOverlays = [...document.querySelectorAll('.modal-overlay:not(.hidden)')]
+      .filter(el => el.id !== 'pin-overlay');
+    if (openOverlays.length === 0) return;
+    e.preventDefault();
+    const topmost = openOverlays[openOverlays.length - 1];
+    closeModalAndNotify(topmost.id);
   });
 
   document.getElementById('btn-dismiss-offline')?.addEventListener('click', () => {

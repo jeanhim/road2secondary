@@ -15,7 +15,8 @@ import { showToast } from './ui-primitives.js';
 import { initLocaleFromCache, normalizeLocale, setLocaleState, tr } from './i18n.js';
 
 export const STORAGE_KEY = 'road2secondary_state_v1';
-export const SCHOOLS_SEED_VERSION = 4;
+export const SCHOOLS_SEED_VERSION = 5;
+export const BOOKS_SEED_VERSION = 2;
 const SCHOOLS_SEED_V3_IDS = new Set(['sch-bps', 'sch-ccsc', 'sch-css', 'sch-lws', 'sch-cchk']);
 
 let seedData = null;
@@ -33,12 +34,16 @@ export function createDefaultState(loadedSeed) {
   return {
     version: 1,
     schoolsSeedVersion: SCHOOLS_SEED_VERSION,
+    booksSeedVersion: BOOKS_SEED_VERSION,
     settings: {
       pinEnabled: false, // Unlocked by default on first open per confirmed user plan
       pin: '2026',
       childName: '',
       primarySchool: '',
-      locale: 'zh-Hant'
+      locale: 'zh-Hant',
+      lastBackupAt: '',
+      firstActivityAt: '',
+      backupReminderDismissedAt: ''
     },
     dashboard: {
       targetEvent: '下一場模擬 / 正式升中面試',
@@ -138,6 +143,11 @@ export function mergeWithDefaults(parsed, defaults) {
     if (typeof parsed.settings.locale === 'string') {
       merged.settings.locale = normalizeLocale(parsed.settings.locale);
     }
+    ['lastBackupAt', 'firstActivityAt', 'backupReminderDismissedAt'].forEach(key => {
+      if (typeof parsed.settings[key] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.settings[key].trim())) {
+        merged.settings[key] = parsed.settings[key].trim();
+      }
+    });
   }
 
   if (parsed.dashboard && typeof parsed.dashboard === 'object') {
@@ -248,7 +258,7 @@ export function mergeWithDefaults(parsed, defaults) {
   const prevSeedVersion = Number.isInteger(parsed.schoolsSeedVersion) ? parsed.schoolsSeedVersion : 1;
   if (Array.isArray(parsed.schools)) {
     merged.schools = parsed.schools;
-    if (prevSeedVersion < SCHOOLS_SEED_VERSION && Array.isArray(defaults.schools)) {
+    if (prevSeedVersion < 3 && Array.isArray(defaults.schools)) {
       const existingIds = new Set(merged.schools.map(s => String(s?.id || '').trim()).filter(Boolean));
       const existingNames = new Set(merged.schools.map(s => String(s?.name || '').trim()).filter(Boolean));
       const candidates = prevSeedVersion < 2
@@ -279,6 +289,16 @@ export function mergeWithDefaults(parsed, defaults) {
         const next = { ...s };
         next.priority = validPriorities.has(next.priority) ? next.priority : '';
         if (seedMatch) {
+          if (prevSeedVersion < 5) {
+            ['websiteUrl', 'admissionWeights', 'tuitionNote'].forEach(key => {
+              if (typeof seedMatch[key] === 'string' && seedMatch[key].trim()) {
+                next[key] = seedMatch[key];
+              }
+            });
+            if (seedMatch.id === 'sch-qc' && typeof next.interviewNotes === 'string' && next.interviewNotes.includes('面試表現佔45%')) {
+              next.interviewNotes = seedMatch.interviewNotes;
+            }
+          }
           ['websiteUrl', 'transport', 'admissionWeights', 'tuitionNote'].forEach(key => {
             if (typeof next[key] !== 'string' || !next[key].trim()) {
               next[key] = typeof seedMatch[key] === 'string' ? seedMatch[key] : '';
@@ -297,6 +317,7 @@ export function mergeWithDefaults(parsed, defaults) {
     merged.schoolsSeedVersion = SCHOOLS_SEED_VERSION;
   }
 
+  const prevBooksSeedVersion = Number.isInteger(parsed.booksSeedVersion) ? parsed.booksSeedVersion : 1;
   if (parsed.prep && typeof parsed.prep === 'object') {
     if (Array.isArray(parsed.prep.readNewsIds)) {
       merged.prep.readNewsIds = parsed.prep.readNewsIds;
@@ -309,6 +330,19 @@ export function mergeWithDefaults(parsed, defaults) {
     }
     if (Array.isArray(parsed.prep.books)) {
       merged.prep.books = parsed.prep.books;
+      if (prevBooksSeedVersion < BOOKS_SEED_VERSION && Array.isArray(defaults.prep?.books)) {
+        const existingBookIds = new Set(merged.prep.books.map(b => String(b?.id || '').trim()).filter(Boolean));
+        const existingBookTitles = new Set(merged.prep.books.map(b => String(b?.title || '').trim()).filter(Boolean));
+        defaults.prep.books.forEach(seedBook => {
+          const seedId = String(seedBook?.id || '').trim();
+          const seedTitle = String(seedBook?.title || '').trim();
+          if ((!seedId || !existingBookIds.has(seedId)) && (!seedTitle || !existingBookTitles.has(seedTitle))) {
+            merged.prep.books.push(structuredClone(seedBook));
+            if (seedId) existingBookIds.add(seedId);
+            if (seedTitle) existingBookTitles.add(seedTitle);
+          }
+        });
+      }
     }
     if (parsed.prep.readingProfile && typeof parsed.prep.readingProfile === 'object') {
       if (typeof parsed.prep.readingProfile.favoriteTypes === 'string') {
@@ -319,6 +353,7 @@ export function mergeWithDefaults(parsed, defaults) {
       }
     }
   }
+  merged.booksSeedVersion = Math.max(prevBooksSeedVersion, BOOKS_SEED_VERSION);
 
   if (Array.isArray(parsed.customQuotes)) {
     merged.customQuotes = parsed.customQuotes;
@@ -539,7 +574,17 @@ export function loadStateFromStorage() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
-    return mergeWithDefaults(parsed, defaults);
+    const merged = mergeWithDefaults(parsed, defaults);
+    const prevSchoolsVer = Number.isInteger(parsed?.schoolsSeedVersion) ? parsed.schoolsSeedVersion : 1;
+    const prevBooksVer = Number.isInteger(parsed?.booksSeedVersion) ? parsed.booksSeedVersion : 1;
+    if (prevSchoolsVer < SCHOOLS_SEED_VERSION || prevBooksVer < BOOKS_SEED_VERSION) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      } catch (writeErr) {
+        console.warn('Could not persist migrated state:', writeErr);
+      }
+    }
+    return merged;
   } catch (err) {
     console.warn('Could not parse localStorage state, falling back to defaults:', err);
     return defaults;

@@ -5,7 +5,8 @@
 import { loadInitialCoreData, getState } from './core/store.js';
 import { registerTabs, renderAllViews, setupGlobalEvents } from './core/ui.js';
 import { setupPinAndSettings, showPinOverlay } from './core/pin-settings.js';
-import { setupBackupFooter } from './core/backup.js';
+import { setupBackupFooter, renderBackupReminder } from './core/backup.js';
+import { on } from './core/events.js';
 import { setupPassport } from './core/passport.js';
 import { setupPwa } from './core/pwa.js';
 import { initLocaleFromCache, applyDomI18n } from './core/i18n.js';
@@ -44,6 +45,8 @@ async function bootstrap() {
   setupPwa();
   TAB_MODULES.forEach(tab => tab.init?.());
   setupBackupFooter();
+  on('views:rendered', renderBackupReminder);
+  on('passport:changed', renderBackupReminder);
   renderAllViews();
 
   if (getState().settings.pinEnabled) {

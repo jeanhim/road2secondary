@@ -1699,6 +1699,212 @@ function buildPictureSceneSvg(sceneKey) {
         <circle cx="180" cy="183" r="6" fill="#F97316"/>
         <ellipse cx="222" cy="174" rx="20" ry="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
         <circle cx="222" cy="173" r="5" fill="#EAB308"/>
+      </svg>`,
+    'wet-market-elder': `
+      <svg viewBox="0 0 360 220" role="img" aria-hidden="true">
+        <rect width="360" height="220" fill="#FFF7ED"/>
+        <!-- Market awning & fruit stall backdrop -->
+        <rect x="0" y="156" width="360" height="64" fill="#E2E8F0"/>
+        <line x1="0" y1="156" x2="360" y2="156" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="18" y="64" width="150" height="92" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+        <path d="M12 64 L174 64 L164 42 L22 42 Z" fill="#EF4444"/>
+        <path d="M44 42 L38 64 M78 42 L74 64 M112 42 L110 64 M144 42 L144 64" stroke="#FFFFFF" stroke-width="6"/>
+        <rect x="30" y="106" width="126" height="44" rx="4" fill="#D97706"/>
+        <!-- Stall fruit crates -->
+        <circle cx="52" cy="100" r="8" fill="#F97316"/>
+        <circle cx="66" cy="98" r="8" fill="#FB923C"/>
+        <circle cx="80" cy="100" r="8" fill="#F97316"/>
+        <circle cx="110" cy="100" r="8" fill="#DC2626"/>
+        <circle cx="124" cy="98" r="8" fill="#EF4444"/>
+        <circle cx="138" cy="100" r="8" fill="#DC2626"/>
+        <!-- Signboard -->
+        <rect x="200" y="24" width="136" height="32" rx="6" fill="#0F766E"/>
+        <text x="268" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">FRESH MARKET</text>
+        <!-- Elderly grandma -->
+        <circle cx="198" cy="92" r="16" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M182 90 Q198 70 214 90" fill="#CBD5E1"/>
+        <circle cx="193" cy="92" r="2" fill="#1E293B"/>
+        <circle cx="203" cy="92" r="2" fill="#1E293B"/>
+        <path d="M193 99 Q198 103 203 99" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="180" y="108" width="36" height="58" rx="12" fill="#A78BFA"/>
+        <rect x="186" y="164" width="9" height="28" rx="4" fill="#475569"/>
+        <rect x="201" y="164" width="9" height="28" rx="4" fill="#475569"/>
+        <!-- Torn plastic bag & rolling fruits -->
+        <path d="M164 138 L178 134 L182 152 L166 154 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <circle cx="164" cy="186" r="8" fill="#EF4444"/>
+        <circle cx="182" cy="194" r="7" fill="#F97316"/>
+        <circle cx="232" cy="192" r="8" fill="#EF4444"/>
+        <!-- Helping student 1 crouching with cloth tote -->
+        <circle cx="256" cy="118" r="14" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M242 115 Q256 99 270 115" fill="#1E293B"/>
+        <circle cx="251" cy="118" r="1.8" fill="#1E293B"/>
+        <circle cx="261" cy="118" r="1.8" fill="#1E293B"/>
+        <path d="M251 124 Q256 128 261 124" fill="none" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="241" y="132" width="30" height="42" rx="10" fill="#2563EB"/>
+        <rect x="242" y="172" width="12" height="22" rx="4" fill="#1E3A8A"/>
+        <rect x="258" y="172" width="12" height="22" rx="4" fill="#1E3A8A"/>
+        <rect x="218" y="142" width="24" height="26" rx="4" fill="#10B981" stroke="#047857" stroke-width="1.5"/>
+        <path d="M222 142 Q230 130 238 142" fill="none" stroke="#047857" stroke-width="2.5"/>
+        <!-- Helping student 2 -->
+        <circle cx="308" cy="108" r="14" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M294 106 Q308 88 322 106" fill="#334155"/>
+        <circle cx="303" cy="108" r="1.8" fill="#1E293B"/>
+        <circle cx="313" cy="108" r="1.8" fill="#1E293B"/>
+        <path d="M303 114 Q308 118 313 114" fill="none" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="293" y="122" width="30" height="48" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+        <rect x="296" y="168" width="9" height="26" rx="4" fill="#334155"/>
+        <rect x="311" y="168" width="9" height="26" rx="4" fill="#334155"/>
+        <circle cx="286" cy="150" r="7" fill="#F97316"/>
+      </svg>`,
+    'school-garden-stem': `
+      <svg viewBox="0 0 360 220" role="img" aria-hidden="true">
+        <rect width="360" height="220" fill="#ECFEFF"/>
+        <!-- Sun & clouds -->
+        <circle cx="312" cy="42" r="22" fill="#FDE047"/>
+        <path d="M40 50 Q52 34 72 42 Q88 30 104 46 Q118 46 116 58 L38 58 Z" fill="#FFFFFF"/>
+        <!-- Rooftop garden rail & planter bench -->
+        <rect x="0" y="152" width="360" height="68" fill="#DCFCE7"/>
+        <line x1="0" y1="152" x2="360" y2="152" stroke="#86EFAC" stroke-width="3"/>
+        <rect x="74" y="124" width="212" height="58" rx="8" fill="#B45309"/>
+        <rect x="82" y="114" width="196" height="16" rx="4" fill="#78350F"/>
+        <!-- Potted green seedlings -->
+        <rect x="98" y="88" width="40" height="30" rx="4" fill="#EA580C"/>
+        <path d="M118 88 L118 64 M118 76 Q104 68 106 58 Q116 62 118 76 M118 72 Q132 64 130 54 Q120 58 118 72" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+        <rect x="160" y="88" width="40" height="30" rx="4" fill="#EA580C"/>
+        <path d="M180 88 L180 60 M180 74 Q166 64 168 54 Q178 58 180 74 M180 68 Q194 60 192 50 Q182 54 180 68" fill="#16A34A" stroke="#15803D" stroke-width="2"/>
+        <!-- Smart moisture sensor & micro:bit board -->
+        <rect x="218" y="72" width="42" height="36" rx="6" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/>
+        <circle cx="231" cy="84" r="2.2" fill="#FDE047"/>
+        <circle cx="239" cy="84" r="2.2" fill="#FDE047"/>
+        <circle cx="247" cy="84" r="2.2" fill="#FDE047"/>
+        <circle cx="235" cy="94" r="2.2" fill="#4ADE80"/>
+        <circle cx="243" cy="94" r="2.2" fill="#4ADE80"/>
+        <path d="M218 92 Q204 102 194 94" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+        <rect x="190" y="88" width="4" height="20" fill="#64748B"/>
+        <!-- Water drop signal -->
+        <path d="M239 50 Q231 62 239 66 Q247 62 239 50 Z" fill="#38BDF8"/>
+        <!-- Left student with watering can -->
+        <circle cx="52" cy="100" r="14" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M38 98 Q52 80 66 98" fill="#1E293B"/>
+        <circle cx="48" cy="100" r="1.8" fill="#1E293B"/>
+        <circle cx="57" cy="100" r="1.8" fill="#1E293B"/>
+        <path d="M48 106 Q52 110 57 106" fill="none" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="37" y="114" width="30" height="50" rx="10" fill="#0EA5E9"/>
+        <rect x="40" y="162" width="9" height="28" rx="4" fill="#334155"/>
+        <rect x="55" y="162" width="9" height="28" rx="4" fill="#334155"/>
+        <rect x="66" y="128" width="22" height="16" rx="4" fill="#06B6D4"/>
+        <line x1="88" y1="132" x2="100" y2="122" stroke="#0891B2" stroke-width="3"/>
+        <!-- Right student with clipboard -->
+        <circle cx="308" cy="100" r="14" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M294 98 Q308 82 322 98" fill="#334155"/>
+        <circle cx="303" cy="100" r="1.8" fill="#1E293B"/>
+        <circle cx="313" cy="100" r="1.8" fill="#1E293B"/>
+        <path d="M303 106 Q308 110 313 106" fill="none" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="293" y="114" width="30" height="50" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+        <rect x="296" y="162" width="9" height="28" rx="4" fill="#475569"/>
+        <rect x="311" y="162" width="9" height="28" rx="4" fill="#475569"/>
+        <rect x="274" y="126" width="20" height="26" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="278" y1="134" x2="290" y2="134" stroke="#94A3B8" stroke-width="1.8"/>
+        <line x1="278" y1="140" x2="288" y2="140" stroke="#94A3B8" stroke-width="1.8"/>
+        <line x1="278" y1="146" x2="290" y2="146" stroke="#22C55E" stroke-width="2"/>
+      </svg>`,
+    'flag-day-volunteer': `
+      <svg viewBox="0 0 360 220" role="img" aria-hidden="true">
+        <rect width="360" height="220" fill="#FEFCE8"/>
+        <circle cx="52" cy="40" r="22" fill="#FDE047"/>
+        <rect x="0" y="164" width="360" height="56" fill="#E2E8F0"/>
+        <!-- MTR entrance backdrop -->
+        <rect x="18" y="88" width="114" height="76" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+        <rect x="24" y="94" width="102" height="22" rx="3" fill="#B91C1C"/>
+        <text x="75" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">MTR EXIT</text>
+        <rect x="36" y="122" width="78" height="42" fill="#475569"/>
+        <!-- Smiling P6 volunteer with flag bag -->
+        <circle cx="176" cy="96" r="15" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M161 94 Q176 76 191 94" fill="#1E293B"/>
+        <circle cx="171" cy="96" r="1.8" fill="#1E293B"/>
+        <circle cx="181" cy="96" r="1.8" fill="#1E293B"/>
+        <path d="M171 102 Q176 107 181 102" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="160" y="111" width="32" height="52" rx="10" fill="#2563EB"/>
+        <rect x="164" y="161" width="9" height="30" rx="4" fill="#1E3A8A"/>
+        <rect x="179" y="161" width="9" height="30" rx="4" fill="#1E3A8A"/>
+        <!-- Flag bag -->
+        <rect x="158" y="130" width="36" height="28" rx="6" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+        <text x="176" y="148" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">FLAG</text>
+        <!-- Sticker sheet -->
+        <rect x="196" y="118" width="22" height="28" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <circle cx="203" cy="126" r="3" fill="#EF4444"/>
+        <circle cx="211" cy="126" r="3" fill="#10B981"/>
+        <circle cx="203" cy="136" r="3" fill="#3B82F6"/>
+        <circle cx="211" cy="136" r="3" fill="#F59E0B"/>
+        <!-- Passerby donating coin -->
+        <circle cx="268" cy="90" r="16" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M252 88 Q268 70 284 88" fill="#475569"/>
+        <circle cx="263" cy="90" r="2" fill="#1E293B"/>
+        <circle cx="273" cy="90" r="2" fill="#1E293B"/>
+        <path d="M263 97 Q268 102 273 97" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="250" y="106" width="36" height="58" rx="12" fill="#10B981"/>
+        <rect x="256" y="162" width="10" height="30" rx="4" fill="#334155"/>
+        <rect x="272" y="162" width="10" height="30" rx="4" fill="#334155"/>
+        <circle cx="260" cy="124" r="5" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.2"/>
+        <!-- Coin & sparkles -->
+        <circle cx="218" cy="108" r="5" fill="#FACC15" stroke="#B45309" stroke-width="1.2"/>
+        <text x="318" y="68" font-size="18" fill="#F59E0B">♥</text>
+        <text x="142" y="68" font-size="14" fill="#38BDF8">✨</text>
+      </svg>`,
+    'music-practice-stage': `
+      <svg viewBox="0 0 360 220" role="img" aria-hidden="true">
+        <rect width="360" height="220" fill="#1E1B4B"/>
+        <!-- Auditorium backstage curtains & stage light beam -->
+        <polygon points="240,0 360,0 360,220 190,220" fill="#312E81"/>
+        <polygon points="265,0 330,0 355,195 235,195" fill="rgba(253,224,71,0.22)"/>
+        <path d="M0 0 L76 0 L68 190 Q38 175 0 190 Z" fill="#991B1B"/>
+        <path d="M360 0 L318 0 L322 190 Q342 180 360 190 Z" fill="#991B1B"/>
+        <rect x="0" y="172" width="360" height="48" fill="#78350F"/>
+        <line x1="0" y1="172" x2="360" y2="172" stroke="#D97706" stroke-width="3"/>
+        <!-- Floating musical notes -->
+        <text x="278" y="54" font-size="20" fill="#FDE047">♪</text>
+        <text x="304" y="84" font-size="16" fill="#93C5FD">♫</text>
+        <text x="128" y="54" font-size="18" fill="#FBCFE8">♪</text>
+        <!-- Teammate 1 encouraging -->
+        <circle cx="96" cy="106" r="14" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M82 104 Q96 86 110 104" fill="#0F172A"/>
+        <circle cx="91" cy="106" r="1.8" fill="#1E293B"/>
+        <circle cx="101" cy="106" r="1.8" fill="#1E293B"/>
+        <path d="M91 112 Q96 117 101 112" fill="none" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="81" y="120" width="30" height="46" rx="10" fill="#3B82F6"/>
+        <rect x="84" y="164" width="9" height="24" rx="4" fill="#1E293B"/>
+        <rect x="99" y="164" width="9" height="24" rx="4" fill="#1E293B"/>
+        <!-- Teammate 2 encouraging -->
+        <circle cx="146" cy="108" r="14" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M132 106 Q146 88 160 106" fill="#334155"/>
+        <circle cx="141" cy="108" r="1.8" fill="#1E293B"/>
+        <circle cx="151" cy="108" r="1.8" fill="#1E293B"/>
+        <path d="M141 114 Q146 119 151 114" fill="none" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="131" y="122" width="30" height="44" rx="10" fill="#10B981"/>
+        <rect x="134" y="164" width="9" height="24" rx="4" fill="#334155"/>
+        <rect x="149" y="164" width="9" height="24" rx="4" fill="#334155"/>
+        <!-- Speech bubble -->
+        <rect x="86" y="64" width="92" height="26" rx="10" fill="#FFFFFF"/>
+        <text x="132" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">加油！你可以！</text>
+        <!-- Student holding flute/recorder taking deep breath -->
+        <circle cx="230" cy="100" r="15" fill="#FDE68A" stroke="#78350F" stroke-width="1.5"/>
+        <path d="M215 98 Q230 80 245 98" fill="#1E293B"/>
+        <circle cx="225" cy="100" r="1.8" fill="#1E293B"/>
+        <circle cx="235" cy="100" r="1.8" fill="#1E293B"/>
+        <path d="M225 106 Q230 111 235 106" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="214" y="115" width="32" height="51" rx="10" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+        <rect x="218" y="164" width="9" height="24" rx="4" fill="#1E3A8A"/>
+        <rect x="233" y="164" width="9" height="24" rx="4" fill="#1E3A8A"/>
+        <!-- Recorder / Flute -->
+        <rect x="236" y="128" width="44" height="6" rx="3" fill="#F59E0B" transform="rotate(-18 236 128)"/>
+        <circle cx="250" cy="127" r="1.3" fill="#78350F"/>
+        <circle cx="257" cy="125" r="1.3" fill="#78350F"/>
+        <circle cx="264" cy="123" r="1.3" fill="#78350F"/>
+        <!-- Music stand -->
+        <line x1="294" y1="126" x2="294" y2="180" stroke="#94A3B8" stroke-width="3"/>
+        <rect x="278" y="110" width="32" height="20" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="283" y1="116" x2="305" y2="116" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="283" y1="122" x2="305" y2="122" stroke="#94A3B8" stroke-width="1.2"/>
       </svg>`
   };
   return scenes[sceneKey] || scenes['mtr-seat'];
