@@ -202,9 +202,9 @@ export const EN_DOM_TEXT = {
   '📖 中英文朗讀短文與理解追問（Reading Aloud）': '📖 Reading Aloud & Comprehension (ZH / EN)',
   '港島英中及官津面試常見考核！可切換停頓標記（/ 短停、// 句停）、跟隨語音領讀，再展開理解追問與一鍵計時練習':
     'Popular in HK interviews! Toggle pause marks (/ short, // sentence), follow audio, expand Q&A, and practise with a timer.',
-  '共 8 篇 · 已練習 0 篇': '8 Passages · Practised 0',
-  '全部短文 (8)': 'All Passages (8)',
-  '中文／廣東話 (3)': 'Chinese (3)',
+  '共 14 篇 · 已練習 0 篇': '14 Passages · Practised 0',
+  '全部短文 (14)': 'All Passages (14)',
+  '中文／廣東話 (6)': 'Chinese (6)',
   '顯示停頓標記（': 'Show pause marks (',
   '短停': 'short',
   '句停）': 'sentence)',
@@ -213,8 +213,9 @@ export const EN_DOM_TEXT = {
   '「背景 Setting → 人物動作 Action → 感受情緒 Feeling → 延伸反思 Reflection」':
     '"Setting → Action → Feeling → Reflection"',
   '，說滿 1 分鐘自然又豐富！': ' to speak fluently for 1 full minute!',
-  '共 6 幅 · 已練習 0 幅': '6 Pictures · Practised 0',
-  '全部圖畫 (6)': 'All Pictures (6)',
+  '共 10 幅 · 已練習 0 幅': '10 Pictures · Practised 0',
+  '全部圖畫 (10)': 'All Pictures (10)',
+  '中文／廣東話 (5)': 'Chinese (5)',
 
   // Tab 3: Profile & Self-Intro
   '🧭 完美一分鐘：自我介紹四大模塊': '🧭 Perfect 1-Minute Intro: 4 Core Modules',
@@ -726,7 +727,48 @@ export const EN_DOM_TEXT = {
   '展開查看 ▾': 'Open ▾',
   '收合 ▴': 'Hide ▴',
   '已完成 0 / 6 階段': '0 / 6 Done',
-  '已完成 0 / 8 項': '0 / 8 Done'
+  '已完成 0 / 8 項': '0 / 8 Done',
+
+  // Wave 1 Complete Static DOM i18n Audit & Backup Reminder
+  '小六冒險家': 'P6 Explorer',
+  '🌱 Lv.1 探索小芽': '🌱 Lv.1 Sprout Explorer',
+  '📲 加到手機主畫面，像 App 一樣點開即用，面試場外離線也能查閱小抄！':
+    '📲 Add to your Home Screen like an app — review your cheat sheet offline outside the interview hall!',
+  '班主任／輔導老師': 'Class / Guidance Teacher',
+  '「每天進步一點點，用微笑迎接新挑戰！」':
+    '“Grow a little every day, and greet new challenges with a smile!”',
+  '0 天': '0d',
+  '2 / 2 張': '2 / 2',
+  '已選對比學校': 'Selected comparison schools',
+  '目標中學並排對比': 'Side-by-side target school comparison',
+  '全真模擬階段': 'Full mock interview stages',
+  '💾 已有超過 14 天未匯出個人備份，建議下載一份 JSON 檔案安心保存！':
+    '💾 It has been over 14 days since your last backup — download a JSON file to keep your notes safe!',
+  '立即匯出備份': 'Export Backup Now',
+  '今天稍後提醒': 'Remind Later Today',
+  '關閉備份提醒': 'Dismiss backup reminder',
+
+  // Wishing Well interview report keys (from PR #16)
+  '期盼加入升中資訊，或面試完回報某中學真題更新題庫':
+    'Request new S1 info, or report real interview questions after your interview to update the Q-bank',
+  '📮 一般升中資訊許願': '📮 General S1 Info Request',
+  '📝 面試完回報某中學真題': '📝 Report Real Interview Questions',
+  '完成面試的中學 *（已同步目標中學清單）': 'Interviewed School * (synced with Target Schools)',
+  '請選擇剛完成面試的中學…': 'Select the school you interviewed at…',
+  '面試日期': 'Interview Date',
+  '輸入中學名稱 *': 'Enter School Name *',
+  '英文／中文朗讀': 'EN / ZH Reading Aloud',
+  '面試語言（可複選）': 'Interview Language(s)',
+  '廣東話': 'Cantonese',
+  '英語': 'English',
+  '普通話': 'Putonghua',
+  '真題格式範本（點擊帶入）：': 'Prompt template (click to insert):',
+  '給師弟妹的貼士或臨場感受（選填）': 'Tips or feelings for younger students (optional)',
+  '📝 面試真題回報': '📝 Real Interview Reports',
+  '向管理員通知類型': 'Admin notification type',
+  '例如：某目標中學名稱': 'e.g. Target school name',
+  '例如：考官好親切，會追問課外活動細節；記得早 15 分鐘到達！':
+    'e.g. The examiners were kind and asked follow-ups on activities; arrive 15 minutes early!'
 };
 
 export const EN_ENUMS = {
@@ -914,6 +956,34 @@ export const EN_SEED_TEXT = {
     'I suggest schools or the government could… to help everyone adapt.',
   '作為小學生，我亦可以從日常生活做起，例如……。':
     'As a primary student, I can start in daily life by…',
+
+  // Tab 5 starter books (Chinese titles & summaries)
+  '小王子': 'The Little Prince',
+  '安東尼·聖修伯里 (Antoine de Saint-Exupéry)': 'Antoine de Saint-Exupéry',
+  '（可填寫自己所讀版本之出版社）': '(Add your edition’s publisher)',
+  '小王子在地球上遇見狐狸，狐狸告訴他：「真正重要的東西，用眼睛是看不見的，只有用心才能看得清楚。」並讓他明白他之所以愛那朵玫瑰，是因為他為玫瑰花費了時間和心血。':
+    'On Earth, the Little Prince meets a fox who teaches him that “what is essential is invisible to the eye” and that his rose is special because of the time and care he gave her.',
+  '這本書文字溫柔但充滿哲理，提醒我們在追求學業分數之外，更要珍惜家人、朋友之間真誠的陪伴和責任感，讓我學會用心對待身邊每一個人和每一件事。':
+    'Gentle yet thoughtful, this classic reminds us that beyond grades, sincere companionship and responsibility for family and friends matter most.',
+  '愛與友誼需要時間與責任去建立；平日我要多主動關心家人和同學的感受。':
+    'Love and friendship take time and care — I want to check in more warmly on family and classmates.',
+  '城南舊事': 'Memories of Peking: South Side Stories',
+  '林海音': 'Lin Hai-yin',
+  '小時候的英子在北京城南遇見許多不同經歷的大人和孩子，她以純真友善的眼睛看待別人的傷心與離別，最後在畢業時聽著驪歌慢慢學會長大。':
+    'Young Ying-zi meets people from all walks of life in southern Beijing, observing their joys and partings with kindness before learning to grow up at graduation.',
+  '作者的文字細膩溫暖，讓我明白不要急著用外表去判斷一個人，要多用同理心去聆聽他人的故事，也學會珍惜與家人和朋友相處的時光。':
+    'Its warm storytelling taught me not to judge by appearances, to listen with empathy, and to treasure time with loved ones.',
+  '懷著善良與同理心觀察世界，每次道別也是邁向成熟成長的禮物。':
+    'See the world with kindness and empathy; every farewell is also a step toward growing up.',
+  '十萬個為甚麼（新世紀少年版）': '100,000 Whys (Youth Edition)',
+  '少年兒童出版社編輯部': 'Juvenile & Children’s Publishing House',
+  '少年兒童出版社': 'Juvenile & Children’s Publishing House',
+  '書裡用淺白有趣的問題解答日常科學奧秘，例如「為甚麼天空是藍色的？」「飛機那麼重為甚麼能飛起來？」，每次翻閱都有新發現。':
+    'This book answers everyday science mysteries in simple, engaging ways — like why the sky is blue and how heavy planes stay in the air.',
+  '這本書讓我愛上發問和觀察生活，很多科學題目和香港小學科學科及 STEM 專題息息相關，面試被問到興趣時也很有話題！':
+    'It sparked my habit of asking questions about daily life — great for Primary Science, STEM projects, and talking about curiosity in interviews!',
+  '保持好奇心、敢於問「為甚麼」，就是探索科學與世界的第一步。':
+    'Staying curious and asking “why” is the very first step to exploring science and the world.',
 
   // Tab 7: 4 relax tips
   '3-3-3 感官落地法': '3-3-3 Grounding Technique',

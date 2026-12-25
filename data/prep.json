@@ -108,6 +108,46 @@
       "memorablePlot": "Auggie, a boy born with a facial difference, enters mainstream school for the first time in fifth grade. Despite facing unkind stares, he stays brave and gradually wins true friendship through kindness and humour.",
       "recommendReason": "I would recommend Wonder because its famous quote 'When given the choice between being right or being kind, choose kind' teaches us empathy and inclusion—especially important as we enter a new secondary school community.",
       "keyTakeaway": "True courage comes from staying kind and welcoming classmates who may feel different or shy."
+    },
+    {
+      "id": "book-3",
+      "title": "城南舊事",
+      "author": "林海音",
+      "publisher": "（可填寫自己所讀版本之出版社）",
+      "lang": "中文",
+      "memorablePlot": "小時候的英子在北京城南遇見許多不同經歷的大人和孩子，她以純真友善的眼睛看待別人的傷心與離別，最後在畢業時聽著驪歌慢慢學會長大。",
+      "recommendReason": "作者的文字細膩溫暖，讓我明白不要急著用外表去判斷一個人，要多用同理心去聆聽他人的故事，也學會珍惜與家人和朋友相處的時光。",
+      "keyTakeaway": "懷著善良與同理心觀察世界，每次道別也是邁向成熟成長的禮物。"
+    },
+    {
+      "id": "book-4",
+      "title": "十萬個為甚麼（新世紀少年版）",
+      "author": "少年兒童出版社編輯部",
+      "publisher": "少年兒童出版社",
+      "lang": "中文",
+      "memorablePlot": "書裡用淺白有趣的問題解答日常科學奧秘，例如「為甚麼天空是藍色的？」「飛機那麼重為甚麼能飛起來？」，每次翻閱都有新發現。",
+      "recommendReason": "這本書讓我愛上發問和觀察生活，很多科學題目和香港小學科學科及 STEM 專題息息相關，面試被問到興趣時也很有話題！",
+      "keyTakeaway": "保持好奇心、敢於問「為甚麼」，就是探索科學與世界的第一步。"
+    },
+    {
+      "id": "book-5",
+      "title": "Charlotte's Web",
+      "author": "E.B. White",
+      "publisher": "HarperCollins",
+      "lang": "English",
+      "memorablePlot": "When Wilbur the pig discovers he may be turned into food, his clever friend Charlotte, a tiny spider, weaves words like \"Some Pig\" and \"Humble\" into her web to save his life.",
+      "recommendReason": "I would recommend this classic because it shows that even someone very small can make a huge difference through loyalty, intelligence, and selfless friendship.",
+      "keyTakeaway": "True friendship means standing by your friends and using your strengths to help others."
+    },
+    {
+      "id": "book-6",
+      "title": "The Boy Who Harnessed the Wind (Young Readers Edition)",
+      "author": "William Kamkwamba & Bryan Mealer",
+      "publisher": "Dial Books",
+      "lang": "English",
+      "memorablePlot": "Facing a severe drought in his village in Malawi, young William could not afford school fees. He kept reading library science books and built a working windmill from scrap bicycle parts to bring water and light home.",
+      "recommendReason": "This true story is deeply inspiring because it proves that curiosity, perseverance, and STEM problem-solving can change lives even with very limited resources.",
+      "keyTakeaway": "Never underestimate curiosity and grit—keep learning and turning ideas into helpful action."
     }
   ]
 }

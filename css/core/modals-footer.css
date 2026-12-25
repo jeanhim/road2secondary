@@ -26,6 +26,39 @@
   flex-wrap: wrap;
 }
 
+.backup-reminder-pill {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--bg-peach);
+  border: 1px solid #F7C98B;
+  border-radius: var(--radius-sm);
+  color: var(--forest);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.backup-reminder-text {
+  line-height: 1.45;
+}
+
+.backup-reminder-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-xs {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  border-radius: var(--radius-sm);
+}
+
 /* ==========================================================================
    Modals, PIN Overlay & Toast
    ========================================================================== */

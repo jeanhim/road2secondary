@@ -828,6 +828,13 @@ export function setupPassport() {
     }
   });
 
+  on('modal:closed', modalId => {
+    if (modalId === 'passport-modal') {
+      passportEditOpen = false;
+      const curSj = ensureJourneyState(getState());
+      if (curSj) applyTheme(curSj.theme);
+    }
+  });
   on('views:rendered', renderPassportChrome);
   on('passport:changed', renderPassportChrome);
   renderPassportChrome();

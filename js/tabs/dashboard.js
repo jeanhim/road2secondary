@@ -730,7 +730,7 @@ function computeReadinessDimensions(state) {
       icon: '📖',
       title: tr('朗讀與看圖說話', 'Reading & Picture'),
       pct: Math.round(readingRatio * 100),
-      detail: tr(`${Math.min(readingCount, 14)} / 14 篇完成`, `${Math.min(readingCount, 14)} / 14 done`),
+      detail: tr(`${Math.min(readingCount, 14)} / 14 篇目標`, `${Math.min(readingCount, 14)} / 14 target`),
       advice: tr('朗讀中英文短文留意停頓標記，再練 1 題看圖說話訓練即時組織力！', 'Practise pause marks on reading passages and 1 picture-description prompt!'),
       action: () => switchTab('skills', { subtab: 'reading-picture' })
     },
