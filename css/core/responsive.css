@@ -126,6 +126,16 @@
     height: 58px;
   }
 
+  .card-title-with-mascot {
+    gap: 10px;
+    flex-basis: 100%;
+  }
+
+  .section-mascot-img {
+    height: 50px;
+    max-width: 66px;
+  }
+
   .etiquette-grid,
   .etiquette-beats,
   .etiquette-compare-grid,

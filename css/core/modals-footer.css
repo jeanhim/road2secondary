@@ -229,6 +229,16 @@
   margin-bottom: 6px;
 }
 
+.pin-mascot-img {
+  height: 84px;
+  width: auto;
+  max-width: 100px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 6px 12px rgba(29, 59, 139, 0.16));
+}
+
 .pin-dots {
   display: flex;
   justify-content: center;
