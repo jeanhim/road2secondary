@@ -9,8 +9,9 @@
 }
 
 .relax-mascot-img {
-  height: 76px;
+  height: 78px;
   width: auto;
+  max-width: 96px;
   flex-shrink: 0;
   display: block;
   object-fit: contain;

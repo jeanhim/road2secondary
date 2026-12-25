@@ -2,8 +2,8 @@
    road2secondary — Service Worker (Offline App Shell + Fresh Network-First)
    ========================================================================== */
 
-const CACHE_NAME = 'road2secondary-shell-v2';
-const RUNTIME_CACHE = 'road2secondary-runtime-v2';
+const CACHE_NAME = 'road2secondary-shell-v3';
+const RUNTIME_CACHE = 'road2secondary-runtime-v3';
 
 const PRECACHE_URLS = [
   './',
@@ -47,10 +47,28 @@ const PRECACHE_URLS = [
   './js/tabs/skills.js',
   './js/tabs/wishing-well.js',
   './assets/icons/icon-192.png',
-  './assets/mascots/mascot-boy-wave.png',
-  './assets/mascots/mascot-girl-jump.png',
-  './assets/mascots/mascot-girl-wave.png',
-  './assets/mascots/mascot-pair.png',
+  './assets/mascots/pe-boy-basketball.webp',
+  './assets/mascots/pe-boy-fistpump.webp',
+  './assets/mascots/pe-boy-peace.webp',
+  './assets/mascots/pe-boy-sprint.webp',
+  './assets/mascots/pe-boy-trophy.webp',
+  './assets/mascots/pe-girl-cheer-cute.webp',
+  './assets/mascots/pe-girl-jump.webp',
+  './assets/mascots/pe-girl-pompom.webp',
+  './assets/mascots/pe-girl-run.webp',
+  './assets/mascots/pe-pair-hug.webp',
+  './assets/mascots/uniform-boy-book.webp',
+  './assets/mascots/uniform-boy-carousel.webp',
+  './assets/mascots/uniform-boy-magic.webp',
+  './assets/mascots/uniform-boy-mic.webp',
+  './assets/mascots/uniform-boy-palette.webp',
+  './assets/mascots/uniform-girl-ballet.webp',
+  './assets/mascots/uniform-girl-coaster.webp',
+  './assets/mascots/uniform-girl-harmonica-walk.webp',
+  './assets/mascots/uniform-girl-harmonica.webp',
+  './assets/mascots/uniform-girl-pencil.webp',
+  './assets/mascots/uniform-girl-pray.webp',
+  './assets/mascots/uniform-student-interview.webp',
   './data/questions.json',
   './data/schools.json',
   './data/reading-picture.json',

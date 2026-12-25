@@ -11,27 +11,51 @@ import { emit, on } from './events.js';
 export const MASCOTS = [
   {
     id: 'pair',
-    src: './assets/mascots/mascot-pair.png',
+    src: './assets/mascots/pe-pair-hug.webp',
     labelZh: '雙人好拍檔',
     labelEn: 'Buddy Pair'
   },
   {
     id: 'boy-wave',
-    src: './assets/mascots/mascot-boy-wave.png',
+    src: './assets/mascots/pe-boy-peace.webp',
     labelZh: '微笑男同學',
-    labelEn: 'Waving Boy'
+    labelEn: 'Cheerful Boy'
   },
   {
     id: 'girl-wave',
-    src: './assets/mascots/mascot-girl-wave.png',
-    labelZh: '開朗女同學',
-    labelEn: 'Waving Girl'
+    src: './assets/mascots/pe-girl-pompom.webp',
+    labelZh: '啦啦打氣妹',
+    labelEn: 'Cheer Girl'
   },
   {
     id: 'girl-jump',
-    src: './assets/mascots/mascot-girl-jump.png',
+    src: './assets/mascots/pe-girl-jump.webp',
     labelZh: '活力小跳躍',
-    labelEn: 'Cheerful Jumper'
+    labelEn: 'Happy Jumper'
+  },
+  {
+    id: 'boy-book',
+    src: './assets/mascots/uniform-boy-book.webp',
+    labelZh: '閱讀小書迷',
+    labelEn: 'Bookworm Boy'
+  },
+  {
+    id: 'girl-pencil',
+    src: './assets/mascots/uniform-girl-pencil.webp',
+    labelZh: '創意小畫家',
+    labelEn: 'Creative Girl'
+  },
+  {
+    id: 'boy-mic',
+    src: './assets/mascots/uniform-boy-mic.webp',
+    labelZh: '自信演說家',
+    labelEn: 'Speaker Boy'
+  },
+  {
+    id: 'girl-pray',
+    src: './assets/mascots/uniform-girl-pray.webp',
+    labelZh: '平安小祈禱',
+    labelEn: 'Peaceful Prayer'
   }
 ];
 

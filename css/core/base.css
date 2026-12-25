@@ -524,6 +524,34 @@ body {
   flex-wrap: wrap;
 }
 
+.card-title-with-mascot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.card-title-with-mascot > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.section-mascot-img {
+  height: 64px;
+  width: auto;
+  max-width: 82px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(29, 59, 139, 0.14));
+  transition: transform var(--transition);
+}
+
+.card-title-with-mascot:hover .section-mascot-img {
+  transform: translateY(-2px) scale(1.04);
+}
+
 .section-title {
   margin: 0;
   font-size: 1.2rem;
