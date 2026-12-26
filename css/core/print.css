@@ -24,6 +24,8 @@
   }
 
   .app-shell,
+  .mobile-bottom-nav,
+  .mobile-sheet-overlay,
   .modal-overlay,
   .toast-container,
   #pin-lock-overlay {

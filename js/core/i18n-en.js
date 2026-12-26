@@ -29,7 +29,7 @@ export const EN_DOM_TEXT = {
   '師生鼓勵與放鬆區': 'Boost & Relax',
   '許願池': 'Wishing Pool',
 
-  // Mobile nav
+  // Mobile nav & App launcher
   '🏠 總覽日程': '🏠 Overview',
   '🎯 技巧題庫': '🎯 Skills',
   '👤 個人檔案': '👤 Profile',
@@ -38,6 +38,25 @@ export const EN_DOM_TEXT = {
   '🎙️ 實戰練習': '🎙️ Practice',
   '🌟 鼓勵放鬆': '🌟 Relax',
   '⛲ 許願池': '⛲ Wishes',
+  '總覽日程': 'Overview',
+  '技巧題庫': 'Skills',
+  '個人檔案': 'Profile',
+  '時事好書': 'Prep',
+  '實戰練習': 'Practice',
+  '鼓勵放鬆': 'Relax',
+  '總覽': 'Home',
+  '題庫': 'Skills',
+  '練習': 'Practice',
+  '時事': 'Prep',
+  '更多': 'More',
+  '全部主要功能': 'All Features',
+  '點擊圖示快速進入': 'Tap an icon to jump in',
+  '手機底部導覽列': 'Mobile Bottom Navigation',
+  '更多功能與快捷工具': 'More & Quick Tools',
+  '其他主要項目': 'More Features',
+  '快捷工具': 'Quick Tools',
+  '🌐 介面語言': '🌐 Language',
+  '系統設定': 'Settings',
 
   // Sidebar summary
   '今日學習足跡': 'Learning Progress',

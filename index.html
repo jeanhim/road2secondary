@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>升中面試師生協作平台 | road2secondary</title>
   <meta name="description" content="專為香港小六學生與老師設計的升中面試師生協作平台，集結中英文題庫、目標中學對比、自我介紹計時計算、模擬面試計時錄音與師生鼓勵放鬆區。">
   <meta name="theme-color" content="#1D3B8B">
@@ -125,6 +125,19 @@
     <!-- Main Content Column -->
     <div class="main-wrapper">
       <header class="topbar">
+        <div class="mobile-topbar-brand">
+          <span class="mobile-topbar-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="30" height="30" fill="none">
+              <rect width="48" height="48" rx="12" fill="#EEF6FF"/>
+              <path d="M10.5 9.5 H37.5 V23.5 C37.5 32.8 31 38.2 24 40.8 C17 38.2 10.5 32.8 10.5 23.5 Z" fill="#D92638" stroke="#1D3B8B" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M10.5 9.5 H37.5 V18.5 H10.5 Z" fill="#1D3B8B"/>
+              <rect x="21.5" y="21" width="5" height="15" rx="0.8" fill="#FFFFFF"/>
+              <rect x="16.5" y="25.5" width="15" height="4.6" rx="0.8" fill="#FFFFFF"/>
+              <path d="M8 35.8 Q24 41.2 40 35.8 L38.5 39.8 Q24 44.8 9.5 39.8 Z" fill="#FFFFFF" stroke="#1D3B8B" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="mobile-topbar-title" id="mobile-topbar-title">總覽與日程</span>
+        </div>
         <div class="topbar-title-group">
           <h1 class="app-title">升中面試師生協作平台</h1>
           <p class="app-subtitle" id="greeting-subtitle">陪伴小六每一步成長，用微笑與自信迎接中學新旅程</p>
@@ -148,22 +161,10 @@
           </button>
           <button type="button" class="btn btn-soft btn-sm" id="btn-open-settings" aria-label="開啟設定">
             <span aria-hidden="true">⚙️</span>
-            <span>設定</span>
+            <span class="settings-btn-label">設定</span>
           </button>
         </div>
       </header>
-
-      <!-- Mobile / iPad Horizontal Tab Bar -->
-      <nav class="mobile-tabs" role="tablist" aria-label="行動裝置功能分頁">
-        <button type="button" class="nav-btn active" role="tab" aria-selected="true" data-tab="dashboard">🏠 總覽日程</button>
-        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="skills">🎯 技巧題庫</button>
-        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="profile">👤 個人檔案</button>
-        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="schools">🏫 目標中學</button>
-        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="prep">📰 時事好書</button>
-        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="practice">🎙️ 實戰練習</button>
-        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="relax">🌟 鼓勵放鬆</button>
-        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="wishing-well">⛲ 許願池</button>
-      </nav>
 
       <!-- Offline file:// fallback notice -->
       <div id="offline-fallback-banner" class="info-banner hidden" role="status">
@@ -183,6 +184,47 @@
       <main class="content-area">
         <!-- ================= TAB 1: DASHBOARD & TIMELINE ================= -->
         <section id="tab-dashboard" class="tab-panel active" role="tabpanel" aria-label="總覽與日程">
+          <!-- Mobile / Tablet App Home 4x2 Feature Launcher -->
+          <div id="mobile-app-launcher" class="mobile-app-launcher card" aria-label="全部主要功能">
+            <div class="mobile-launcher-header">
+              <span class="mobile-launcher-title">全部主要功能</span>
+              <span class="mobile-launcher-hint">點擊圖示快速進入</span>
+            </div>
+            <div class="mobile-launcher-grid">
+              <button type="button" class="mobile-app-tile active" data-tab="dashboard">
+                <span class="mobile-tile-icon tile-blue" aria-hidden="true">🏠</span>
+                <span class="mobile-tile-label">總覽日程</span>
+              </button>
+              <button type="button" class="mobile-app-tile" data-tab="skills">
+                <span class="mobile-tile-icon tile-indigo" aria-hidden="true">🎯</span>
+                <span class="mobile-tile-label">技巧題庫</span>
+              </button>
+              <button type="button" class="mobile-app-tile" data-tab="profile">
+                <span class="mobile-tile-icon tile-teal" aria-hidden="true">👤</span>
+                <span class="mobile-tile-label">個人檔案</span>
+              </button>
+              <button type="button" class="mobile-app-tile" data-tab="schools">
+                <span class="mobile-tile-icon tile-amber" aria-hidden="true">🏫</span>
+                <span class="mobile-tile-label">目標中學</span>
+              </button>
+              <button type="button" class="mobile-app-tile" data-tab="prep">
+                <span class="mobile-tile-icon tile-sky" aria-hidden="true">📰</span>
+                <span class="mobile-tile-label">時事好書</span>
+              </button>
+              <button type="button" class="mobile-app-tile" data-tab="practice">
+                <span class="mobile-tile-icon tile-rose" aria-hidden="true">🎙️</span>
+                <span class="mobile-tile-label">實戰練習</span>
+              </button>
+              <button type="button" class="mobile-app-tile" data-tab="relax">
+                <span class="mobile-tile-icon tile-emerald" aria-hidden="true">🌟</span>
+                <span class="mobile-tile-label">鼓勵放鬆</span>
+              </button>
+              <button type="button" class="mobile-app-tile" data-tab="wishing-well">
+                <span class="mobile-tile-icon tile-violet" aria-hidden="true">⛲</span>
+                <span class="mobile-tile-label">許願池</span>
+              </button>
+            </div>
+          </div>
           <div class="card belonging-hub-card" id="belonging-hub-card"></div>
           <div class="dashboard-hero card">
             <div class="hero-main">
@@ -1673,6 +1715,89 @@
           <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-all-data">🔄 重設本機資料</button>
         </div>
       </footer>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE / TABLET APP BOTTOM NAVIGATION ================= -->
+  <nav class="mobile-bottom-nav" role="tablist" aria-label="手機底部導覽列">
+    <button type="button" class="nav-btn mobile-bottom-btn active" role="tab" aria-selected="true" data-tab="dashboard">
+      <span class="mobile-bottom-icon" aria-hidden="true">🏠</span>
+      <span class="mobile-bottom-label">總覽</span>
+    </button>
+    <button type="button" class="nav-btn mobile-bottom-btn" role="tab" aria-selected="false" data-tab="skills">
+      <span class="mobile-bottom-icon" aria-hidden="true">🎯</span>
+      <span class="mobile-bottom-label">題庫</span>
+    </button>
+    <button type="button" class="nav-btn mobile-bottom-btn" role="tab" aria-selected="false" data-tab="practice">
+      <span class="mobile-bottom-icon" aria-hidden="true">🎙️</span>
+      <span class="mobile-bottom-label">練習</span>
+    </button>
+    <button type="button" class="nav-btn mobile-bottom-btn" role="tab" aria-selected="false" data-tab="prep">
+      <span class="mobile-bottom-icon" aria-hidden="true">📰</span>
+      <span class="mobile-bottom-label">時事</span>
+    </button>
+    <button type="button" class="mobile-bottom-btn mobile-more-btn" id="btn-mobile-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-more-sheet">
+      <span class="mobile-bottom-icon" aria-hidden="true">☰</span>
+      <span class="mobile-bottom-label">更多</span>
+      <span class="mobile-more-dot" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <!-- ================= MOBILE "MORE" BOTTOM SHEET DRAWER ================= -->
+  <div id="mobile-more-sheet" class="mobile-sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
+    <div class="mobile-sheet-panel">
+      <div class="mobile-sheet-handle" aria-hidden="true"></div>
+      <div class="mobile-sheet-header">
+        <h2 id="mobile-more-title" class="mobile-sheet-title">更多功能與快捷工具</h2>
+        <button type="button" class="btn-icon-close" id="btn-close-mobile-more" aria-label="關閉">✕</button>
+      </div>
+      <div class="mobile-sheet-body">
+        <div class="mobile-sheet-section-label">其他主要項目</div>
+        <div class="mobile-sheet-grid">
+          <button type="button" class="mobile-app-tile" data-tab="profile">
+            <span class="mobile-tile-icon tile-teal" aria-hidden="true">👤</span>
+            <span class="mobile-tile-label">個人檔案</span>
+          </button>
+          <button type="button" class="mobile-app-tile" data-tab="schools">
+            <span class="mobile-tile-icon tile-amber" aria-hidden="true">🏫</span>
+            <span class="mobile-tile-label">目標中學</span>
+          </button>
+          <button type="button" class="mobile-app-tile" data-tab="relax">
+            <span class="mobile-tile-icon tile-emerald" aria-hidden="true">🌟</span>
+            <span class="mobile-tile-label">鼓勵放鬆</span>
+          </button>
+          <button type="button" class="mobile-app-tile" data-tab="wishing-well">
+            <span class="mobile-tile-icon tile-violet" aria-hidden="true">⛲</span>
+            <span class="mobile-tile-label">許願池</span>
+          </button>
+        </div>
+
+        <div class="mobile-sheet-section-label">快捷工具</div>
+        <div class="mobile-sheet-tools">
+          <div class="mobile-sheet-tool-row">
+            <span class="mobile-sheet-tool-label">🌐 介面語言</span>
+            <div class="lang-switcher" role="group" aria-label="語言切換">
+              <button type="button" class="lang-btn active" data-locale="zh-Hant" aria-pressed="true">繁</button>
+              <button type="button" class="lang-btn" data-locale="zh-Hans" aria-pressed="false">簡</button>
+              <button type="button" class="lang-btn" data-locale="en" aria-pressed="false">ENG</button>
+            </div>
+          </div>
+          <div class="mobile-sheet-action-grid">
+            <button type="button" class="mobile-sheet-action-btn is-countdown" id="btn-mobile-drawer-countdown">
+              <span aria-hidden="true">📅</span>
+              <span id="mobile-drawer-countdown-text">距離面試 30 天</span>
+            </button>
+            <button type="button" class="mobile-sheet-action-btn" id="btn-mobile-drawer-lock">
+              <span aria-hidden="true">🔒</span>
+              <span>鎖定頁面</span>
+            </button>
+            <button type="button" class="mobile-sheet-action-btn" id="btn-mobile-drawer-settings">
+              <span aria-hidden="true">⚙️</span>
+              <span>系統設定</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
