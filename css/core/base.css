@@ -171,6 +171,51 @@ body {
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.22s ease;
+}
+
+.sidebar-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-rail-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--stm-navy);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition), transform 0.14s ease;
+}
+
+.sidebar-rail-toggle:hover {
+  background: var(--bg-mint-soft);
+}
+
+.sidebar-rail-toggle:active {
+  transform: scale(0.93);
+}
+
+.ipad-rail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(24, 43, 77, 0.34);
+  backdrop-filter: blur(3px);
+  animation: sheetOverlayFade 0.18s ease;
 }
 
 .brand-box {
@@ -178,6 +223,13 @@ body {
   align-items: center;
   gap: 10px;
   padding: 4px 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-text {
+  min-width: 0;
+  flex: 1;
 }
 
 .brand-logo {
@@ -245,6 +297,10 @@ body {
 .nav-icon {
   font-size: 1.15rem;
   line-height: 1;
+}
+
+.nav-rail-label {
+  display: none;
 }
 
 .sidebar-summary-card {

@@ -88,6 +88,56 @@ export function closeMobileMoreSheet() {
   document.body.classList.remove('mobile-sheet-open');
 }
 
+function updateIpadRailToggleUi() {
+  const btn = document.getElementById('btn-sidebar-rail-toggle');
+  if (!btn || typeof window === 'undefined') return;
+  const w = window.innerWidth;
+  const iconEl = btn.querySelector('.rail-toggle-icon');
+  if (w >= 641 && w <= 1023) {
+    const expanded = document.body.classList.contains('ipad-rail-expanded');
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    if (iconEl) iconEl.textContent = expanded ? '«' : '»';
+  } else if (w >= 1024 && w <= 1194) {
+    const collapsed = document.body.classList.contains('ipad-rail-collapsed');
+    btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    if (iconEl) iconEl.textContent = collapsed ? '»' : '«';
+  }
+}
+
+export function closeIpadRailOverlay() {
+  if (!document.body.classList.contains('ipad-rail-expanded')) return;
+  document.body.classList.remove('ipad-rail-expanded');
+  document.getElementById('ipad-rail-backdrop')?.classList.add('hidden');
+  updateIpadRailToggleUi();
+}
+
+export function toggleIpadRail() {
+  if (typeof window === 'undefined') return;
+  const w = window.innerWidth;
+  const backdrop = document.getElementById('ipad-rail-backdrop');
+  if (w >= 641 && w <= 1023) {
+    const next = !document.body.classList.contains('ipad-rail-expanded');
+    document.body.classList.toggle('ipad-rail-expanded', next);
+    backdrop?.classList.toggle('hidden', !next);
+  } else if (w >= 1024 && w <= 1194) {
+    document.body.classList.toggle('ipad-rail-collapsed');
+  }
+  updateIpadRailToggleUi();
+}
+
+function syncIpadRailForViewport() {
+  if (typeof window === 'undefined') return;
+  const w = window.innerWidth;
+  if (w < 641 || w > 1023) {
+    document.body.classList.remove('ipad-rail-expanded');
+    document.getElementById('ipad-rail-backdrop')?.classList.add('hidden');
+  }
+  if (w < 1024 || w > 1194) {
+    document.body.classList.remove('ipad-rail-collapsed');
+  }
+  updateIpadRailToggleUi();
+}
+
 export function changeLocale(locale) {
   const next = normalizeLocale(locale);
   const state = getState();
@@ -103,6 +153,7 @@ export function changeLocale(locale) {
 export function switchTab(tabName, params) {
   if (!tabName) return;
   closeMobileMoreSheet();
+  closeIpadRailOverlay();
 
   if (activeTab && activeTab !== tabName) {
     tabRegistry.get(activeTab)?.onDeactivate?.();
@@ -160,6 +211,11 @@ export function setupGlobalEvents() {
 
   document.getElementById('topbar-countdown-pill')?.addEventListener('click', () => switchTab('dashboard'));
 
+  document.getElementById('btn-sidebar-rail-toggle')?.addEventListener('click', toggleIpadRail);
+  document.getElementById('ipad-rail-backdrop')?.addEventListener('click', closeIpadRailOverlay);
+  window.addEventListener('resize', syncIpadRailForViewport);
+  syncIpadRailForViewport();
+
   document.getElementById('btn-mobile-more')?.addEventListener('click', () => {
     const sheet = document.getElementById('mobile-more-sheet');
     if (sheet && !sheet.classList.contains('hidden')) {
@@ -213,6 +269,11 @@ export function setupGlobalEvents() {
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
+    if (document.body.classList.contains('ipad-rail-expanded')) {
+      e.preventDefault();
+      closeIpadRailOverlay();
+      return;
+    }
     const sheet = document.getElementById('mobile-more-sheet');
     if (sheet && !sheet.classList.contains('hidden')) {
       e.preventDefault();

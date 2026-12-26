@@ -31,61 +31,74 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Desktop Sidebar Navigation -->
-    <aside class="sidebar" aria-label="主導覽列">
-      <div class="brand-box">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
-            <rect width="48" height="48" rx="12" fill="#EEF6FF"/>
-            <rect x="1" y="1" width="46" height="46" rx="11" stroke="#4A86F0" stroke-opacity="0.35" stroke-width="1.5"/>
-            <path d="M10.5 9.5 H37.5 V23.5 C37.5 32.8 31 38.2 24 40.8 C17 38.2 10.5 32.8 10.5 23.5 Z" fill="#D92638" stroke="#1D3B8B" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M10.5 9.5 H37.5 V18.5 H10.5 Z" fill="#1D3B8B"/>
-            <circle cx="17" cy="14" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
-            <circle cx="24" cy="14" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
-            <circle cx="31" cy="14" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
-            <rect x="21.5" y="21" width="5" height="15" rx="0.8" fill="#FFFFFF"/>
-            <rect x="16.5" y="25.5" width="15" height="4.6" rx="0.8" fill="#FFFFFF"/>
-            <path d="M8 35.8 Q24 41.2 40 35.8 L38.5 39.8 Q24 44.8 9.5 39.8 Z" fill="#FFFFFF" stroke="#1D3B8B" stroke-width="1.4" stroke-linejoin="round"/>
-          </svg>
+    <!-- Desktop Sidebar & iPadOS Collapsible Navigation Rail -->
+    <aside class="sidebar" id="app-sidebar" aria-label="主導覽列">
+      <div class="sidebar-top-row">
+        <div class="brand-box">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+              <rect width="48" height="48" rx="12" fill="#EEF6FF"/>
+              <rect x="1" y="1" width="46" height="46" rx="11" stroke="#4A86F0" stroke-opacity="0.35" stroke-width="1.5"/>
+              <path d="M10.5 9.5 H37.5 V23.5 C37.5 32.8 31 38.2 24 40.8 C17 38.2 10.5 32.8 10.5 23.5 Z" fill="#D92638" stroke="#1D3B8B" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M10.5 9.5 H37.5 V18.5 H10.5 Z" fill="#1D3B8B"/>
+              <circle cx="17" cy="14" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
+              <circle cx="24" cy="14" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
+              <circle cx="31" cy="14" r="1.4" fill="#FFFFFF" fill-opacity="0.9"/>
+              <rect x="21.5" y="21" width="5" height="15" rx="0.8" fill="#FFFFFF"/>
+              <rect x="16.5" y="25.5" width="15" height="4.6" rx="0.8" fill="#FFFFFF"/>
+              <path d="M8 35.8 Q24 41.2 40 35.8 L38.5 39.8 Q24 44.8 9.5 39.8 Z" fill="#FFFFFF" stroke="#1D3B8B" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">road2secondary</div>
+            <div class="brand-tag">聖公會聖馬太小學・升中協作平台</div>
+          </div>
         </div>
-        <div>
-          <div class="brand-name">road2secondary</div>
-          <div class="brand-tag">聖公會聖馬太小學・升中協作平台</div>
-        </div>
+        <button type="button" class="sidebar-rail-toggle" id="btn-sidebar-rail-toggle" aria-label="展開或收合側邊選單" aria-expanded="false" title="展開／收合側邊選單">
+          <span class="rail-toggle-icon" aria-hidden="true">»</span>
+        </button>
       </div>
 
       <nav class="sidebar-nav" role="tablist" aria-label="功能模組選單">
         <button type="button" class="nav-btn active" role="tab" aria-selected="true" data-tab="dashboard">
           <span class="nav-icon" aria-hidden="true">🏠</span>
           <span class="nav-label">總覽與日程</span>
+          <span class="nav-rail-label">總覽</span>
         </button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="skills">
           <span class="nav-icon" aria-hidden="true">🎯</span>
           <span class="nav-label">面試技巧與題庫</span>
+          <span class="nav-rail-label">題庫</span>
         </button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="profile">
           <span class="nav-icon" aria-hidden="true">👤</span>
           <span class="nav-label">我的個人檔案</span>
+          <span class="nav-rail-label">檔案</span>
         </button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="schools">
           <span class="nav-icon" aria-hidden="true">🏫</span>
           <span class="nav-label">目標中學資訊區</span>
+          <span class="nav-rail-label">中學</span>
         </button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="prep">
           <span class="nav-icon" aria-hidden="true">📰</span>
           <span class="nav-label">預備區：時事與好書</span>
+          <span class="nav-rail-label">時事</span>
         </button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="practice">
           <span class="nav-icon" aria-hidden="true">🎙️</span>
           <span class="nav-label">實戰練習中心</span>
+          <span class="nav-rail-label">練習</span>
         </button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="relax">
           <span class="nav-icon" aria-hidden="true">🌟</span>
           <span class="nav-label">師生鼓勵與放鬆區</span>
+          <span class="nav-rail-label">放鬆</span>
         </button>
         <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="wishing-well">
           <span class="nav-icon" aria-hidden="true">⛲</span>
           <span class="nav-label">許願池</span>
+          <span class="nav-rail-label">許願</span>
         </button>
       </nav>
 
@@ -121,6 +134,7 @@
         <button type="button" class="btn btn-soft btn-sm sidebar-passport-btn" id="btn-open-passport-sidebar">🏅 查看我的升中護照</button>
       </div>
     </aside>
+    <div id="ipad-rail-backdrop" class="ipad-rail-backdrop hidden" aria-hidden="true"></div>
 
     <!-- Main Content Column -->
     <div class="main-wrapper">
