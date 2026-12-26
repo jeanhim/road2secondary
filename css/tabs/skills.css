@@ -1394,10 +1394,20 @@
   background: #FFFFFF;
 }
 
-.picture-svg-stage svg {
+.picture-svg-stage svg,
+.picture-svg-stage .picture-scene-img {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.picture-svg-stage .picture-scene-img {
+  object-fit: cover;
+  transition: transform 0.28s ease;
+}
+
+.picture-card:hover .picture-scene-img {
+  transform: scale(1.025);
 }
 
 .picture-prompt-text {
