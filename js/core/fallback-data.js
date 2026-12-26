@@ -32,11 +32,11 @@ export const DEFAULT_HIGHLIGHTS = [
 
 export const DEFAULT_MILESTONES = [
   { id: 'ms-1', title: '目標中學開放日與簡介會', date: '每年10月 – 翌年1月', desc: '留意港島心儀官津及直資目標中學的開放日、升中簡介會及申請資訊。', done: false },
-  { id: 'ms-2', title: '中一自行分配學位交表', date: '每年1月上旬', desc: '可報讀最多兩間參加派位的中學（例如從目標港島中學中選出兩間），準備成績表及文件。', done: false },
+  { id: 'ms-2', title: '中一自行分配學位交表', date: '2027年1月4日 – 18日', desc: '可報讀最多兩間參加派位的中學（例如從目標港島中學中選出兩間），準備成績表及文件。', done: false },
   { id: 'ms-3', title: '資助中學自行分配學位面試高峰期', date: '每年2月 – 3月', desc: '大部分官津中學集中於週末面試，保持充足睡眠與良好狀態！', done: false },
-  { id: 'ms-4', title: '自行分配學位「正取生」及直資取錄通知', date: '每年3月下旬 – 4月', desc: '如獲正取通知，學校會以書面及電話通知家長；取錄直資需按期確認學位。', done: false },
+  { id: 'ms-4', title: '自行分配學位「正取生」及直資取錄通知', date: '2027年3月31日 – 4月', desc: '如獲正取通知，學校會以書面及電話通知家長；取錄直資需按期確認學位。', done: false },
   { id: 'ms-5', title: '統一派位（大抽獎）選校交表', date: '每年4月 – 5月初', desc: '根據小朋友性向與區內網位慎重排序志願表。', done: false },
-  { id: 'ms-6', title: '升中派位放榜日及註冊', date: '每年7月上旬', desc: '迎接新里程碑！無論派往哪間學校，都值得大大慶祝努力的自己。', done: false }
+  { id: 'ms-6', title: '升中派位放榜日及註冊', date: '2027年7月6日（放榜）', desc: '迎接新里程碑！無論派往哪間學校，都值得大大慶祝努力的自己。', done: false }
 ];
 
 export const DEFAULT_CHECKLIST = [
