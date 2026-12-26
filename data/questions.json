@@ -1520,6 +1520,272 @@
         "Mention what you hope to learn through serving"
       ],
       "tip": "把「幫助別人」與「自身成長」結合，展現真誠而成熟的價值觀。"
+    },
+    {
+      "id": "q109",
+      "lang": "zh",
+      "category": "數理常識",
+      "subtopic": "時間與路程估算",
+      "question": "假設中學面試在上午 9:30 開始，由屋企步行去港鐵站要 8 分鐘，搭港鐵要 18 分鐘，出站再行去中學要 9 分鐘。如果你想提早 15 分鐘到達，最遲幾點鐘要出門口？請講出你的計法。",
+      "suggestedAnswer": "我會先把所有交通時間加起來：8 加 18 等於 26 分鐘，再加 9 分鐘，總交通時間是 35 分鐘。加上我想提早 15 分鐘到達預留緩衝，一共需要 50 分鐘。從 9:30 向前減 50 分鐘，先減 30 分鐘是 9:00，再減 20 分鐘就是 8:40。所以我最遲上午 8:40 就要出門口，如果遇上假日班次較疏，我還會再早 5 分鐘出發。",
+      "framework": [
+        "分段把所有交通時間相加（8 + 18 + 9 = 35 分鐘）",
+        "加上提早到達的緩衝時間（35 + 15 = 50 分鐘）",
+        "由 9:30 倒推並補充一點現實生活應變（如等車時間）"
+      ],
+      "tip": "口頭答數學題最重要是「邊講步驟邊算」，即使速度不快，只要思路清晰一樣拿高分！"
+    },
+    {
+      "id": "q110",
+      "lang": "zh",
+      "category": "數理常識",
+      "subtopic": "生活物理原理",
+      "question": "冬天在同一個課室裡，為甚麼用手摸金屬桌腳會覺得比摸木頭桌面冰冷得多？它們的溫度其實一樣嗎？",
+      "suggestedAnswer": "其實在同一個課室放久了，金屬桌腳和木頭桌面的溫度是一樣的，都等於室溫！我們覺得金屬特別冰冷，是因為金屬是良好的導熱體，當溫暖的手摸上去時，金屬會很快把我們手上的熱量傳走，令皮膚感到寒冷；相反木頭是熱的不良導體，熱量流失較慢，所以摸起來比較暖和。",
+      "framework": [
+        "先破除直覺誤區：兩者溫度其實相同（均為室溫）",
+        "用淺白字眼解釋「導熱性」差異（良導體 vs 不良導體）",
+        "可順帶舉一個生活例子（如金屬煲身配木質或膠手柄）"
+      ],
+      "tip": "這類直資及英中常見生活科學題，考的是你能否用簡單清晰的語言講清原理。"
+    },
+    {
+      "id": "q111",
+      "lang": "zh",
+      "category": "數理常識",
+      "subtopic": "心算與邏輯拆解",
+      "question": "學校禮堂有 12 排座位，每排有 15 張椅子。如果今天來了 168 位家長參加升中簡介會，禮堂還剩下多少張空椅子？",
+      "suggestedAnswer": "首先我會計算禮堂的總座位數：12 乘以 15。我可以拆開來算，10 乘以 15 是 150，2 乘以 15 是 30，加起來總共有 180 張椅子。現在來了 168 位家長，用 180 減去 168，就剩下 12 張空椅子。",
+      "framework": [
+        "善用拆數法口算乘法（12×15 = 10×15 + 2×15 = 180）",
+        "再做減法（180 - 168 = 12）",
+        "清楚說出單位與最終答案（剩下 12 張空椅子）"
+      ],
+      "tip": "面試沒有紙筆時，把乘法拆成「10 倍＋2 倍」講出來，考官會很欣賞你的數感！"
+    },
+    {
+      "id": "q112",
+      "lang": "en",
+      "category": "數理常識",
+      "subtopic": "Everyday Science",
+      "question": "Why can a huge, heavy steel ship float on the sea, while a tiny metal coin sinks straight to the bottom?",
+      "suggestedAnswer": "Whether an object floats depends on its overall density, not just its total weight. A tiny coin is solid metal, so it is much denser than water and sinks immediately. However, a steel ship is built with a large hollow space filled with air inside its hull. Because of all that air, the ship’s average density is lower than seawater, so the water pushes it up and helps it float.",
+      "framework": [
+        "Point out the key concept: overall density (not weight alone)",
+        "Contrast the solid coin with the hollow, air-filled ship hull",
+        "Keep explanations clear and free of overly complicated jargon"
+      ],
+      "tip": "記住關鍵詞 density（密度）和 hollow space filled with air（中空充滿空氣），英文解釋立即精準！"
+    },
+    {
+      "id": "q113",
+      "lang": "en",
+      "category": "數理常識",
+      "subtopic": "Mental Maths",
+      "question": "A bakery sells pineapple buns in packs of 4 for HK$22. If you need 12 buns for a class picnic, how much will you pay? Please explain your steps.",
+      "suggestedAnswer": "First, I divide 12 buns by 4 buns per pack, which tells me I need 3 packs in total. Since each pack costs 22 Hong Kong dollars, I multiply 22 by 3. Twenty times 3 is 60, and 2 times 3 is 6, so 60 plus 6 equals 66. Therefore, I will pay 66 Hong Kong dollars altogether.",
+      "framework": [
+        "Find how many packs are needed (12 ÷ 4 = 3 packs)",
+        "Multiply price per pack by number of packs (22 × 3 = 66)",
+        "State the final answer clearly with currency (HK$66)"
+      ],
+      "tip": "用英文講算式時，熟練使用 divide by（除以）、multiply by / times（乘以）和 equals（等於）。"
+    },
+    {
+      "id": "q114",
+      "lang": "en",
+      "category": "數理常識",
+      "subtopic": "STEM & Data Thinking",
+      "question": "If your school starts a new plastic-bottle recycling campaign, how would you check whether it is actually working?",
+      "suggestedAnswer": "To measure if the campaign works, I would collect simple data before and after it starts. First, we could count the number of clean bottles placed in the recycling bins each week for one month. Second, we could check whether fewer plastic bottles appear in regular rubbish bins. Finally, we could run a short student survey to see if classmates have started bringing reusable water bottles instead.",
+      "framework": [
+        "Compare data before and after the campaign (fair test)",
+        "Use countable indicators (bottles recycled vs. bottles in rubbish)",
+        "Add a behaviour check (survey on bringing reusable bottles)"
+      ],
+      "tip": "直資及英中很喜歡考「如何設計簡單驗證」，提及 before and after comparison 非常加分！"
+    },
+    {
+      "id": "q115",
+      "lang": "en",
+      "category": "數理常識",
+      "subtopic": "Nature & Physics",
+      "question": "During a summer thunderstorm in Hong Kong, why do we always see the flash of lightning before we hear the thunder?",
+      "suggestedAnswer": "Lightning and thunder actually happen at the exact same moment in the storm cloud. We see the flash first because light travels much faster than sound—about 300,000 kilometres per second, while sound only travels around 340 metres per second through air. That is why the light reaches our eyes almost instantly, whereas the booming thunder takes a few seconds to reach our ears.",
+      "framework": [
+        "Clarify both happen at the same time",
+        "Compare the speed of light vs. the speed of sound",
+        "Link back to what our eyes and ears experience"
+      ],
+      "tip": "即使忘記精確數字也沒關係，清楚說出 \"light travels much faster than sound\" 就已答中核心！"
+    },
+    {
+      "id": "q116",
+      "lang": "zh",
+      "category": "品德價值觀",
+      "subtopic": "數碼素養與同理心",
+      "question": "如果你在班級的即時通訊群組裡，看見有同學被其他人改難聽的外號並不斷取笑，你會怎樣處理？",
+      "suggestedAnswer": "我一定不會跟著發笑臉或轉發，因為這會加深對方的傷害。首先，我會私下發訊息關心那位被取笑的同學，讓他知道有人支持他、不用獨自承受。其次，如果情況合適，我會在群組裡冷靜禮貌地提醒大家互相尊重，或者轉移話題停止起哄。如果取笑持續甚至變成網絡欺凌，我會截圖並立即通知班主任或社工介入處理。",
+      "framework": [
+        "表明底線：不附和、不轉發（不做冷漠旁觀者）",
+        "主動關懷受害同學，並禮貌制止／降溫",
+        "必要時保留證據並尋求老師或家長協助"
+      ],
+      "tip": "展現「同理心＋道德勇氣＋懂得尋求成年人協助」三者兼備，最受中學老師欣賞。"
+    },
+    {
+      "id": "q117",
+      "lang": "zh",
+      "category": "品德價值觀",
+      "subtopic": "抗逆與成長思維",
+      "question": "當你非常努力準備了一場比賽或考試，結果卻沒有獲獎或未如理想，你會怎樣看待這次「失敗」？",
+      "suggestedAnswer": "坦白說，我當下一定會覺得失落，甚至有點不甘心，但我會容許自己難過一會兒，然後冷靜回顧整個過程。失敗其實像一面鏡子，能幫我找出平時沒察覺的弱點，例如是時間分配不好還是太緊張。只要我把這次經驗變成下次改進的清單，其實我已經比比賽前的自己更進步、更有韌性了。",
+      "framework": [
+        "誠實接納失落情緒（不裝作毫不在乎）",
+        "把失敗視為檢視弱點的「鏡子」或學習機會",
+        "講出具體下一步行動，展現成長型思維（Growth Mindset）"
+      ],
+      "tip": "考官喜歡真誠面對挫敗的孩子，先承認會失落，再講如何站起來，聽起來特別真實動人！"
+    },
+    {
+      "id": "q118",
+      "lang": "zh",
+      "category": "品德價值觀",
+      "subtopic": "誠信與自律",
+      "question": "如果在學校走廊或港鐵站撿到一張沒有寫名字的八達通，或者一張五十元紙幣，當時四周沒有人看見，你會怎樣做？",
+      "suggestedAnswer": "我會立刻交給學校校務處老師，或者港鐵客務中心職員處理。雖然四周沒有人看見，但失主發現不見了八達通或零用錢時一定非常焦急，甚至連回家的車費都成問題。對我來說，誠信不是因為有人監察才守規矩，而是對得起自己的良心；拾遺不昧之後心安理得，比得到五十元開心多了。",
+      "framework": [
+        "直接說出正確行動（交給校務處／客務中心）",
+        "從失主角度出發展現同理心",
+        "點出「慎獨」精神：無人看見時依然守住誠信原則"
+      ],
+      "tip": "結合香港生活情景（八達通／客務中心），並自然帶出「心安理得」的真實感受。"
+    },
+    {
+      "id": "q119",
+      "lang": "en",
+      "category": "品德價值觀",
+      "subtopic": "Respect & Courtesy",
+      "question": "What does \"respect\" mean to you? Please share one example of how you show respect at home or at school.",
+      "suggestedAnswer": "To me, respect means valuing other people’s feelings, efforts, and differences—no matter their age or job. At school, I always greet our janitors and security guards warmly every morning and thank them for keeping our campus clean and safe. At home, I show respect by putting down my tablet and listening attentively when my parents or grandparents are speaking to me.",
+      "framework": [
+        "Define respect simply in your own words",
+        "Give a concrete, humble daily example (janitors, elders, classmates)",
+        "Connect respect to actions rather than just polite words"
+      ],
+      "tip": "提到尊重校工姐姐、保安叔叔或長輩等日常細節，遠比空泛口號更有溫度與說服力！"
+    },
+    {
+      "id": "q120",
+      "lang": "en",
+      "category": "品德價值觀",
+      "subtopic": "Integrity & Friendship",
+      "question": "Suppose your best friend asks to copy your homework before class because they stayed up late playing video games. What would you do?",
+      "suggestedAnswer": "I would gently say no to letting them copy my work, because real friendship does not mean helping a friend be dishonest. However, I would not scold them either. Instead, I would offer to spend ten minutes explaining the trickiest questions so they can try writing their own answers, and encourage them to be honest with the teacher if they cannot finish on time.",
+      "framework": [
+        "Refuse copying politely and firmly (uphold honesty)",
+        "Stay kind and supportive rather than lecturing your friend",
+        "Offer genuine help (explaining concepts) and encourage responsibility"
+      ],
+      "tip": "這題同時考誠信與友誼平衡：記住「拒絕抄襲＋主動教路」是最佳黃金回應！"
+    },
+    {
+      "id": "q121",
+      "lang": "en",
+      "category": "品德價值觀",
+      "subtopic": "Role Model & Values",
+      "question": "Who is a role model in your life, and which quality of theirs inspires you the most?",
+      "suggestedAnswer": "My biggest role model is my grandmother. Even though she did not have the chance to attend university when she was young, she has never stopped learning—she recently learned how to use a smartphone to share recipes and video-call relatives. Her curiosity, patience, and warm kindness to neighbours inspire me to stay humble and keep learning throughout my life.",
+      "framework": [
+        "Choose someone genuine (a family member, teacher, or athlete you truly admire)",
+        "Highlight 1–2 specific qualities backed by a real mini-story",
+        "Explain how their example shapes your own habits"
+      ],
+      "tip": "榜樣不一定要是名人！分享家人或老師的真實小故事，考官追問細節時你能答得更自然流暢。"
+    },
+    {
+      "id": "q122",
+      "lang": "en",
+      "category": "品德價值觀",
+      "subtopic": "Patience & Maturity",
+      "question": "In a fast-paced city like Hong Kong, why do you think patience is an important virtue for students?",
+      "suggestedAnswer": "In Hong Kong, everything moves quickly—from fast MTR trains to instant online search results. Because of that, it is easy to get frustrated when something takes time. Patience helps us stay calm while solving tough maths problems, practise an instrument steadily without giving up, and listen thoughtfully to classmates during group work. Good things and real growth always need time.",
+      "framework": [
+        "Connect to Hong Kong’s fast-paced everyday life",
+        "Give 2 concrete student situations where patience helps (learning & relationships)",
+        "End with a memorable closing line about steady growth"
+      ],
+      "tip": "先連結香港生活節奏，再回到學習與待人處事，層次非常成熟！"
+    },
+    {
+      "id": "q123",
+      "lang": "zh",
+      "category": "小組討論",
+      "subtopic": "校園環保政策",
+      "question": "學校計劃下學期全面推行「自備環保餐盒及水樽，午膳不提供即棄餐具」，你們小組同意這個做法嗎？請討論並提出執行建議。",
+      "suggestedAnswer": "（開場與立場）多謝各位同學，我整體同意學校推行環保午膳，因為每日全校減少數百套即棄餐具，對減廢非常有幫助。（回應不同意見）我明白剛才有同學擔心忘記帶餐具或清洗不便，這的確是很現實的困難。（建議與共識）不如我們建議學校設立一個月過渡期，並在校務處提供少量可重用不銹鋼餐具作緊急借用，同時在班房設提醒小標語，這樣既環保又體貼同學需要。",
+      "framework": [
+        "先禮貌開場並表明支持減廢大方向",
+        "主動回應同學的實際擔憂（忘記帶、清洗、書包重量）",
+        "提出折衷配套方案（過渡期＋借用機制）促成小組共識"
+      ],
+      "tip": "小組討論遇到反對意見時，切忌硬碰硬！先說「我明白你擔心……」，再補上解決方案，最能展現領袖風度。"
+    },
+    {
+      "id": "q124",
+      "lang": "zh",
+      "category": "小組討論",
+      "subtopic": "校園共融與協作",
+      "question": "如果班上來了一位剛轉校、性格比較害羞的新同學，你們小組會合力設計哪兩項活動幫助他盡快融入校園？",
+      "suggestedAnswer": "（傾聽與補充）我很欣賞剛才同學提議的「校園導賞團」，能幫新同學快點認清課室和圖書館位置。在此基礎上，我想建議加入「午飯同行小夥伴」制度，頭兩星期每天由兩位性格開朗的同學輪流陪他一起吃飯和認識大家。因為剛轉校時最容易感到孤單的就是小息和午膳時間，這樣一動一靜兩項安排配合起來，他一定會感到很溫暖。",
+      "framework": [
+        "先肯定並承接上一位組員的好主意（展現傾聽）",
+        "補上第二個互補方案並解釋為何切中痛點（小息／午飯孤單感）",
+        "最後邀請尚未發言的組員補充想法（如：「你覺得呢？」）"
+      ],
+      "tip": "合作設計題考的是「互補加分」而非各講各的，多用「承接剛才同學的提議……」能即時突圍！"
+    },
+    {
+      "id": "q125",
+      "lang": "en",
+      "category": "小組討論",
+      "subtopic": "AI & Academic Integrity",
+      "question": "Should students be allowed to use AI tools when writing school essays or project reports? Discuss with your group and reach a balanced conclusion.",
+      "suggestedAnswer": "(Polite opener & stance) Good morning everyone. Thank you for sharing your views. I believe students can use AI as a learning coach, but never to write essays for us. (Building on others) I agree with my classmate’s point that AI is helpful for brainstorming ideas and checking grammar mistakes. However, if we copy AI paragraphs directly, we lose our own thinking and honesty. (Consensus) Perhaps our group could agree on a clear rule: think and draft first, then use AI only for feedback and cite it honestly. What do you think?",
+      "framework": [
+        "Open politely & build on a teammate (\"I agree with your point that… / Building on that…\")",
+        "Weigh both sides: learning aid vs. losing independent thinking & honesty",
+        "Propose a clear middle-ground guideline & invite a quieter teammate to speak"
+      ],
+      "tip": "實用英文接話句：\"I see your point, and I’d like to add…\" / \"What do you think about…?\" 既自然又禮貌！"
+    },
+    {
+      "id": "q126",
+      "lang": "en",
+      "category": "小組討論",
+      "subtopic": "Collaborative Planning",
+      "question": "Your group is organising a \"Mental Wellness Day\" for Primary 6 students before secondary school interviews. Which two activities would you choose and why?",
+      "suggestedAnswer": "(Collaborative opener) Hello everyone! Since Primary Six students often feel stressed before interviews, I think our Wellness Day should combine relaxation and encouragement. First, I suggest a \"Gratitude & Encouragement Wall\" where classmates write uplifting sticky notes to one another. Second, building on the idea of staying active, we could hold a fun 20-minute team stretching or outdoor relay game to release tension. Would anyone like to add another idea or help decide which two fit best?",
+      "framework": [
+        "Identify the shared goal first (reducing P6 interview stress)",
+        "Suggest 2 complementary activities (emotional support + physical release)",
+        "Actively check with groupmates to narrow down to 2 final choices together"
+      ],
+      "tip": "遇上「選出兩項活動」類題目，最後 1 分鐘記得主動幫小組做簡短總結（\"So to summarise our two choices…\"）！"
+    },
+    {
+      "id": "q127",
+      "lang": "en",
+      "category": "小組討論",
+      "subtopic": "Whole-Person Growth",
+      "question": "Is it better for secondary students to join many different extra-curricular clubs, or focus deeply on just one or two hobbies? Discuss with your group.",
+      "suggestedAnswer": "(Balanced response) Thank you for that interesting opinion! I see the benefit of trying many clubs in Secondary One, because exploring helps us discover hidden talents and make diverse friends. On the other hand, as studies get busier in higher forms, focusing deeply on one or two activities allows us to develop real skill, teamwork, and leadership without burning out. So maybe the best approach is \"explore widely at first, then focus deeply later.\" Does everyone agree with that balance?",
+      "framework": [
+        "Acknowledge the strengths of exploring broadly (discovering talents)",
+        "Highlight the value of deep focus (mastery, time management, avoiding burnout)",
+        "Bridge both sides with a stage-by-stage conclusion (\"explore in S1, focus later\")"
+      ],
+      "tip": "把二選一題目昇華為「按階段平衡」，既展現批判思考，又容易凝聚全組共識！"
     }
   ]
 }

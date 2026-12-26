@@ -165,7 +165,7 @@ export const EN_DOM_TEXT = {
   '先自己構思答案，再按「顯示建議答案與答題思路」參考範例，並點擊「🔊 朗讀」以適中語速跟讀練習！':
     'Think through your answer first, then reveal the sample & framework, and tap 🔊 to read along!',
   '顯示 82 / 82 題': 'Showing 82 / 82',
-  '顯示 108 / 108 題': 'Showing 108 / 108',
+  '顯示 127 / 127 題': 'Showing 127 / 127',
   '🆘 臨場救場句庫': '🆘 Rescue Phrases',
   '語言：': 'Language:',
   '全部語言': 'All Languages',
@@ -870,6 +870,7 @@ export const EN_SEED_TEXT = {
     'Watch for open days, briefings, and application info at your target HK Island schools.',
   '中一自行分配學位交表': 'S1 Discretionary Places Application',
   '每年1月上旬': 'Early Jan yearly',
+  '2027年1月4日 – 18日': '4–18 Jan 2027',
   '可報讀最多兩間參加派位的中學（例如從目標港島中學中選出兩間），準備成績表及文件。':
     'Apply to up to 2 participating schools and prepare report cards and supporting documents.',
   '資助中學自行分配學位面試高峰期': 'Aided Schools Discretionary Interview Peak',
@@ -878,6 +879,7 @@ export const EN_SEED_TEXT = {
     'Most government/aided interviews fall on weekends — sleep well and stay refreshed!',
   '自行分配學位「正取生」及直資取錄通知': 'Successful DP & DSS Offer Notifications',
   '每年3月下旬 – 4月': 'Late Mar – Apr yearly',
+  '2027年3月31日 – 4月': '31 Mar – Apr 2027',
   '如獲正取通知，學校會以書面及電話通知家長；取錄直資需按期確認學位。':
     'Schools notify successful applicants by letter and phone; confirm DSS offers before the deadline.',
   '統一派位（大抽獎）選校交表': 'Central Allocation School Choice Submission',
@@ -886,6 +888,7 @@ export const EN_SEED_TEXT = {
     'Order school choices carefully based on student strengths and school net.',
   '升中派位放榜日及註冊': 'S1 Allocation Results & Registration',
   '每年7月上旬': 'Early Jul yearly',
+  '2027年7月6日（放榜）': '6 Jul 2027 (Results)',
   '迎接新里程碑！無論派往哪間學校，都值得大大慶祝努力的自己。':
     'A new milestone! Celebrate all your hard work no matter which school you join.',
 
