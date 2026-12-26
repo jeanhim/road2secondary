@@ -649,7 +649,8 @@
       ],
       "modelAnswer": "This picture takes place inside a busy MTR carriage during the day. In the centre, a Primary Six student wearing her neat school uniform has just stood up from her seat. She is smiling warmly and inviting an elderly grandfather who is holding a walking stick and a shopping bag to sit down. The grandfather looks very thankful and touched by her kindness, and another passenger beside them is watching with a gentle smile. I think the girl did the right thing because elderly passengers can easily lose their balance when the train stops suddenly. If I were there, I would also offer my seat happily and help make sure he sits down safely. A small action like this can make our city much warmer.",
       "followupQ": "Have you ever offered help to a stranger in public? How did it make you feel?",
-      "followupTip": "用 1 個真實生活小經歷（如讓座、扶門、拾回八達通）回答，最後講出自己的正面感受。"
+      "followupTip": "用 1 個真實生活小經歷（如讓座、扶門、拾回八達通）回答，最後講出自己的正面感受。",
+      "image": "assets/picture-prompts/pic-en-01.webp"
     },
     {
       "id": "pic-en-02",
@@ -675,7 +676,8 @@
       ],
       "modelAnswer": "In this picture, school has just ended on a rainy afternoon outside the school gate. Dark clouds fill the sky, raindrops are falling, and there are small puddles on the ground. A classmate standing near the gate looks a little worried because he forgot to bring his umbrella. Seeing this, his friend immediately smiles and tilts his large blue umbrella over both of them so they can walk home together. Although his own shoulder might get a little wet, he looks very glad to help. This picture reminds me that kindness and friendship are shown in small, thoughtful moments. When we look out for each other, even a gloomy rainy day becomes bright and warm.",
       "followupQ": "What qualities do you think make a good friend at secondary school?",
-      "followupTip": "點出 2 個關鍵特質（如 trustworthy、supportive、good listener），並各配一句短例子。"
+      "followupTip": "點出 2 個關鍵特質（如 trustworthy、supportive、good listener），並各配一句短例子。",
+      "image": "assets/picture-prompts/pic-en-02.webp"
     },
     {
       "id": "pic-en-03",
@@ -701,7 +703,8 @@
       ],
       "modelAnswer": "The picture shows three Primary Six students working together on a project inside a bright school library. Behind them are neat rows of bookshelves filled with storybooks and reference books. Around the table, each student has a clear role: the girl on the left is reading a reference book carefully, the boy in the middle is jotting down key points on a poster, and the girl on the right is checking extra facts on a tablet. Everyone looks focused and happy because they are listening to each other and sharing the workload fairly. I think combining books with technology and dividing tasks wisely are the secrets to successful teamwork.",
       "followupQ": "What role do you usually play when you work in a group? Why?",
-      "followupTip": "誠實分享自己常擔當的角色（如資料整理、鼓勵組員、或匯報），並解釋你如何跟其他角色配合。"
+      "followupTip": "誠實分享自己常擔當的角色（如資料整理、鼓勵組員、或匯報），並解釋你如何跟其他角色配合。",
+      "image": "assets/picture-prompts/pic-en-03.webp"
     },
     {
       "id": "pic-zh-01",
@@ -727,7 +730,8 @@
       ],
       "modelAnswer": "這幅圖畫描繪了一個陽光明媚的週末早上，三位充滿熱心的小學生在社區公園裡進行清潔活動。公園裡有翠綠的大樹和寬闊的草地，但地上卻散落了一些被人隨手丟棄的膠樽和廢紙。同學們戴上環保手套，有的負責拾起膠樽，有的拿著回收袋，再細心把它們放進藍、黃、啡三色分類回收箱。雖然做義工有點辛苦，但他們看起來非常開心和有滿足感。這幅畫提醒我，美好的社區環境需要大家共同守護，除了不亂拋垃圾外，我們平日也應該自備水樽，身體力行支持環保。",
       "followupQ": "如果看見朋友在公園隨手丟下紙巾，你會怎樣提醒他？",
-      "followupTip": "強調「有禮提醒＋不責罵＋提出方法」（例如微笑說不如一起找垃圾桶丟好）。"
+      "followupTip": "強調「有禮提醒＋不責罵＋提出方法」（例如微笑說不如一起找垃圾桶丟好）。",
+      "image": "assets/picture-prompts/pic-zh-01.webp"
     },
     {
       "id": "pic-zh-02",
@@ -753,7 +757,8 @@
       ],
       "modelAnswer": "圖畫的場景是在學校的小食部或飯堂裡。小息時，一位男同學可能因為起身太急，不小心把桌上的水杯打翻了，清水流到桌子和地板上，令他頓時顯得有點尷尬和緊張。幸運的是，坐在旁邊的兩位同學不但沒有取笑或責怪他，還立刻拿來紙巾和毛巾，主動幫他把桌面抹乾，又提醒他先檢查有沒有弄濕衣服。看見朋友的幫忙，男同學也安心地露出感謝的笑容。這幅圖教導我，每個人都有不小心出錯的時候；如果我們願意用同理心去體諒和幫助別人，就能化解尷尬，讓校園變得更有愛。",
       "followupQ": "如果你自己也曾在學校遇到尷尬的小意外，你最希望同學怎樣對你？",
-      "followupTip": "先連結自己真實感受，再反推自己以後也要這樣善待其他同學。"
+      "followupTip": "先連結自己真實感受，再反推自己以後也要這樣善待其他同學。",
+      "image": "assets/picture-prompts/pic-zh-02.webp"
     },
     {
       "id": "pic-zh-03",
@@ -779,7 +784,8 @@
       ],
       "modelAnswer": "這幅圖畫描繪了一個非常溫馨的家庭晚餐情景。晚上，爸爸、媽媽和兩位小朋友圍坐在圓桌旁，桌上有熱騰騰的家常菜，大家正開心地說說笑笑，分享今天在學校和工作上遇到的趣事。最令我留意到的小細節，是在餐桌旁邊有一個小籃子，裡面整齊地放著幾部調至靜音的智能手機，大家吃飯時都沒有當「低頭族」。正因為大家專注於彼此，餐桌上的氣氛顯得特別融洽幸福。這提醒了我，每天晚飯時間非常寶貴，放下電子產品、用心傾聽家人的聲音，就是最簡單又溫暖的感恩表現。",
       "followupQ": "你平日會怎樣跟家人分配使用電子產品和傾偈的時間？",
-      "followupTip": "提出具體家庭小約定（如飯桌無手機、睡前半小時陪父母傾偈或散步）。"
+      "followupTip": "提出具體家庭小約定（如飯桌無手機、睡前半小時陪父母傾偈或散步）。",
+      "image": "assets/picture-prompts/pic-zh-03.webp"
     },
     {
       "id": "pic-en-04",
@@ -805,7 +811,8 @@
       ],
       "modelAnswer": "This picture takes place outside a colourful fruit stall at a Hong Kong wet market. An elderly grandmother has just had a small accident—her thin plastic bag tore open, and bright red apples and oranges rolled onto the pavement. Immediately, two helpful students stop to assist her. One boy crouches down carefully to gather the fruit and hands her a strong green reusable cloth tote bag, while his classmate collects another orange with a friendly smile. The grandmother looks deeply relieved and thankful for their quick help. This scene reminds me of two important lessons: first, caring for elderly neighbours makes our community much warmer; second, bringing sturdy cloth bags is both safer and kinder to the environment.",
       "followupQ": "Have you ever helped an elderly neighbour or relative with shopping or heavy bags?",
-      "followupTip": "簡單交代時間、地點、你怎樣幫忙，最後講一句對方反應與自己的開心感受。"
+      "followupTip": "簡單交代時間、地點、你怎樣幫忙，最後講一句對方反應與自己的開心感受。",
+      "image": "assets/picture-prompts/pic-en-04.webp"
     },
     {
       "id": "pic-en-05",
@@ -831,7 +838,8 @@
       ],
       "modelAnswer": "The picture shows two enthusiastic students working on a STEM project in a sunny school rooftop garden. On the wooden planter bench sit two healthy green seedlings linked to a blue moisture sensor board. A small water-drop icon indicates that the sensor checks whether the soil is dry or damp. On the left, one student holds a watering can ready to give the plants just the right amount of water, while the classmate on the right carefully writes down the readings on a clipboard. They both look focused and excited about their experiment. I really like this idea because technology does not push us away from nature—it actually helps us save water and look after plants more wisely.",
       "followupQ": "If you could invent one simple gadget to make your school greener, what would it be?",
-      "followupTip": "提出一個貼地又具體的點子（如自動關燈感應器、膠樽回收計數機），解釋它如何幫到學校。"
+      "followupTip": "提出一個貼地又具體的點子（如自動關燈感應器、膠樽回收計數機），解釋它如何幫到學校。",
+      "image": "assets/picture-prompts/pic-en-05.webp"
     },
     {
       "id": "pic-zh-04",
@@ -857,7 +865,8 @@
       ],
       "modelAnswer": "這幅圖畫描繪了一個陽光明媚的星期六早上，地點就在港鐵站出口外。一位身穿整齊服裝的小學生正擔任賣旗小義工，胸前掛著寫有 FLAG 的賣旗袋，手上拿著一排色彩繽紛的貼紙。一位友善的市民剛剛把硬幣投進袋中，小義工便開心地把一張金色貼紙貼在對方衣服上並道謝，兩人都露出溫暖的笑容。我覺得這幅畫很有意義，因為它提醒我們「聚沙成塔」的道理——即使只是一點點時間或幾個硬幣，只要大家願意主動關心社會、付出愛心，就能匯聚成幫助弱勢社群的大力量。",
       "followupQ": "如果你邀請一位害羞的同學一起去賣旗，你會怎樣鼓勵他跨出第一步？",
-      "followupTip": "可提議「由我先示範一句『早晨，請買旗做善事』→ 一起拍檔說 → 完成後肯定對方的勇氣」。"
+      "followupTip": "可提議「由我先示範一句『早晨，請買旗做善事』→ 一起拍檔說 → 完成後肯定對方的勇氣」。",
+      "image": "assets/picture-prompts/pic-zh-04.webp"
     },
     {
       "id": "pic-zh-05",

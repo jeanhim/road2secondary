@@ -2242,8 +2242,10 @@ function renderPicturePrompts() {
 
       <h3 class="picture-card-title">${escapeHtml(item.lang === 'en' ? item.title : tText(item.title))}</h3>
 
-      <div class="picture-svg-stage" role="img" aria-label="${escapeHtml(item.sceneAlt || item.title)}">
-        ${buildPictureSceneSvg(item.sceneKey)}
+      <div class="picture-svg-stage"${item.image ? '' : ` role="img" aria-label="${escapeHtml(item.sceneAlt || item.title)}"`}>
+        ${item.image
+          ? `<img class="picture-scene-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.sceneAlt || item.title)}" loading="lazy" decoding="async">`
+          : buildPictureSceneSvg(item.sceneKey)}
       </div>
 
       <p class="picture-prompt-text">${escapeHtml(item.lang === 'en' ? item.prompt : tText(item.prompt))}</p>
