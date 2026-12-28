@@ -388,7 +388,7 @@ export function renderDailyTeacherQA() {
 
   if (dateBadge) {
     dateBadge.textContent = dailyQaOffset === 0
-      ? tr(`📅 ${todayHK} 每日一提`, `📅 ${todayHK} Daily Q&A`)
+      ? tr(`📅 ${todayHK} 每日一題`, `📅 ${todayHK} Daily Q&A`)
       : tr(`🔀 額外練習題 #${dailyQaOffset}`, `🔀 Bonus Prompt #${dailyQaOffset}`);
   }
 
@@ -396,7 +396,7 @@ export function renderDailyTeacherQA() {
     progressBadge.textContent = todayDoneCount >= 1
       ? (todayDoneCount > 1
           ? tr(`✓ 今日已完成 ${todayDoneCount} 題`, `✓ Completed ${todayDoneCount} Today`)
-          : tr('✓ 今日一提已完成', '✓ Daily Q&A Done'))
+          : tr('✓ 今日一題已完成', '✓ Daily Q&A Done'))
       : tr('今日進度 0 / 1', "Today's Progress 0 / 1");
   }
 
@@ -419,12 +419,12 @@ export function renderDailyTeacherQA() {
   if (footerNote) {
     if (todayDoneCount >= 1 && hasLoggedToday) {
       footerNote.textContent = tr(
-        '太棒了！今日一提已完成並貼上成就牆，明天香港時間 00:00 自動換上新題目！',
+        '太棒了！今日一題已完成並貼上成就牆，明天香港時間 00:00 自動換上新題目！',
         'Awesome! Today’s prompt is logged to your Win Wall. A new one refreshes at 00:00 HKT!'
       );
     } else if (todayDoneCount >= 1) {
       footerNote.textContent = tr(
-        '做得好！今日中英雙語一提已完成，按右邊按鈕記錄到成就牆吧！',
+        '做得好！今日中英雙語一題已完成，按右邊按鈕記錄到成就牆吧！',
         'Well done! Tap the button on the right to log today’s bilingual practice!'
       );
     } else {
@@ -540,7 +540,7 @@ export function renderDailyTeacherQA() {
     }
 
     if (justCompletedFirst) {
-      showToast(tr('🎉 今日一提已完成，可以把成果貼上成就牆啦！', '🎉 Daily Q&A done! Log it to your Win Wall!'));
+      showToast(tr('🎉 今日一題已完成，可以把成果貼上成就牆啦！', '🎉 Daily Q&A done! Log it to your Win Wall!'));
     } else if (existingIdx < 0) {
       showToast(tr('✓ 已標記這題練習完成！', '✓ Marked as practised!'));
     }
@@ -1049,7 +1049,7 @@ export function setupDashboard() {
     expandedDailyQaIds.clear();
     dailyQaOffset = 0;
     renderDailyTeacherQA();
-    showToast(tr('📅 已回到今日一提！', "📅 Back to today's prompt!"));
+    showToast(tr('📅 已回到今日一題！', "📅 Back to today's prompt!"));
   });
 
   document.getElementById('btn-daily-qa-log-win')?.addEventListener('click', () => {
@@ -1058,11 +1058,11 @@ export function setupDashboard() {
     const todayHK = getHKDateISO();
     const doneToday = Array.isArray(dailyQa.completedByDate[todayHK]) ? dailyQa.completedByDate[todayHK] : [];
     if (doneToday.length < 1) {
-      showToast(tr('先完成今日一提練習再記錄成就吧！', "Complete today's prompt before logging!"));
+      showToast(tr('先完成今日一題練習再記錄成就吧！', "Complete today's prompt before logging!"));
       return;
     }
     if (dailyQa.loggedAchievementDates.includes(todayHK)) {
-      showToast(tr('今日一提練習已經記錄至成就牆啦！', "Today's practice is already on your Win Wall!"));
+      showToast(tr('今日一題練習已經記錄至成就牆啦！', "Today's practice is already on your Win Wall!"));
       return;
     }
 
@@ -1071,14 +1071,14 @@ export function setupDashboard() {
       date: todayHK,
       tag: '克服緊張完成練習',
       stars: '⭐⭐⭐',
-      note: `完成首頁「每日一提」中英對照面試練習（${todayHK}）！`
+      note: `完成首頁「每日一題」中英對照面試練習（${todayHK}）！`
     });
     dailyQa.loggedAchievementDates.push(todayHK);
     pruneDailyQaRecords(dailyQa, todayHK);
     saveState();
     emit('achievements:changed');
     renderDailyTeacherQA();
-    showToast(tr('🌟 已把今日一提練習貼到「成就牆」啦！', "🌟 Today's prompt logged to your Win Wall!"));
+    showToast(tr('🌟 已把今日一題練習貼到「成就牆」啦！', "🌟 Today's prompt logged to your Win Wall!"));
   });
 
   const editForm = document.getElementById('countdown-edit-form');
