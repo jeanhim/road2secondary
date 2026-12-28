@@ -88,17 +88,17 @@ export const EN_DOM_TEXT = {
   '目標日期': 'Target Date',
   '儲存日期': 'Save Date',
   '取消': 'Cancel',
-  '📅 每日一提': '📅 Daily Q&A',
+  '📅 每日一題': '📅 Daily Q&A',
   '今日進度 0 / 1': "Today's Progress 0 / 1",
   '🔥 連續 0 天': '🔥 0-day Streak',
-  '👩‍🏫 每日一提：中學教師提問及建議應對（中英對照）':
+  '👩‍🏫 每日一題：中學教師提問及建議應對（中英對照）':
     '👩‍🏫 Daily Prompt: Teacher Question & Suggested Answer (Bilingual)',
   '每日香港時間 00:00 更新 1 題（時事或入學高頻題），中英對照，可按 🔊 朗讀題目和建議回答。':
     '1 bilingual question refreshes daily at 00:00 HKT (current affairs or common admission prompts). Tap 🔊 to listen.',
   '🐢 慢速': '🐢 Slow',
   '🎯 適中': '🎯 Medium',
   '🔀 換一題練習': '🔀 Shuffle Question',
-  '📅 回到今日一提': '📅 Back to Today',
+  '📅 回到今日一題': '📅 Back to Today',
   '建議每日花 5 分鐘：先聽題自己試答，再用中英文各講一次建議回答，完成即可記錄成就！':
     'Tip: Spend 5 minutes daily — listen, try answering yourself, read both languages aloud, then log your win!',
   '🌟 記錄今日練習到成就牆': '🌟 Log Today to Win Wall',

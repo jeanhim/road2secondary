@@ -175,9 +175,9 @@ export const BADGES = [
   {
     id: 'daily-qa-fan',
     icon: '👩‍🏫',
-    titleZh: '每日一提達人',
+    titleZh: '每日一題達人',
     titleEn: 'Daily Q&A Fan',
-    descZh: '完成至少 3 次「每日一提」練習',
+    descZh: '完成至少 3 次「每日一題」練習',
     descEn: 'Complete at least 3 Daily Teacher Q&A prompts',
     check: (s) => {
       const map = s.dashboard?.dailyQa?.completedByDate || {};
@@ -459,7 +459,7 @@ export function getDailyMissions(state = getState(), todayHK = getHKDateISO()) {
       icon: '🗣️',
       titleZh: '開口小熱身',
       titleEn: 'Quick Speaking Warm-Up',
-      descZh: '完成「每日一提」、1 題題庫或 1 篇朗讀／看圖練習',
+      descZh: '完成「每日一題」、1 題題庫或 1 篇朗讀／看圖練習',
       descEn: 'Complete Daily Q&A, 1 Q-bank item, or 1 reading/picture prompt',
       targetTab: 'skills',
       targetScroll: 'daily-teacher-qa-card',
