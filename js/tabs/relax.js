@@ -18,10 +18,10 @@ const DEFAULT_WELCOME_MESSAGE = '按下面的按鈕，抽出老師為你準備�
 
 const ILLUSTRATION_ALT_MAP = {
   'assets/encouragements/gacha-cover.webp': '藍白金色校園能量扭蛋機與開心的小六學生',
-  'assets/encouragements/enc-01.webp': '小六學生真誠自信地說話並散發金色星光，老師微笑聆聽點頭',
+  'assets/encouragements/enc-01.webp': '小六男生真誠自信地說話並散發金色星光，郭老師微笑聆聽點頭',
   'assets/encouragements/enc-02.webp': '學生沿著彩虹階梯一步步長高，將發光的勇氣星幣投入笑臉存錢筒',
   'assets/encouragements/enc-03.webp': '精神飽滿的小六女生推門進入面試室，燦爛微笑向兩位老師打招呼',
-  'assets/encouragements/enc-04.webp': '冷靜有禮的學生輕托下巴微笑思考，頭頂亮起靈感燈泡',
+  'assets/encouragements/enc-04.webp': '冷靜有禮的小六男生輕托下巴微笑思考並亮起靈感燈泡，王老師在旁耐心微笑鼓勵',
   'assets/encouragements/enc-05.webp': '學生坐姿端正，真誠望著老師並微笑回應，彼此之間閃耀溫暖星光',
   'assets/encouragements/enc-06.webp': '小六女生開心地抱著故事書、畫筆與足球，眼中閃耀純真光芒與愛心星星',
   'assets/encouragements/enc-07.webp': '寧靜月夜下，床邊放著一杯暖水，學生安心熟睡並充飽元氣能量',
@@ -41,7 +41,7 @@ const ILLUSTRATION_ALT_MAP = {
   'assets/encouragements/enc-21.webp': '小六女生專注微笑望向眼前發光的金色題目卡，背後小灰雲漸漸飄散',
   'assets/encouragements/enc-22.webp': '小六女生抬頭挺胸踏上閃耀星光的金色步道與舞台，迎接屬於自己的高光時刻',
   'assets/encouragements/enc-23.webp': '背著書包的小六男生站在陽光山坡遠眺中學大道，手捧散發金色星光的成長寶箱',
-  'assets/encouragements/enc-24.webp': '親切的校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球'
+  'assets/encouragements/enc-24.webp': '親切的錢校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球'
 };
 
 let currentQuoteId = null;

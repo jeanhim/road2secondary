@@ -857,9 +857,9 @@ export const FALLBACK_DATA = {
   },
   encouragements: {
     quotes: [
-      { id: 'enc-01', author: '郭老師', message: '面試不是要找最完美的學生，而是讓中學老師認識真誠又閃閃發光的你！慢慢講，做回最自然的自己就已經很好。', tag: '真實最動人', illustration: 'assets/encouragements/enc-01.webp', illustrationAlt: '小六學生真誠自信地說話並散發金色星光，老師微笑聆聽點頭' },
+      { id: 'enc-01', author: '郭老師', message: '面試不是要找最完美的學生，而是讓中學老師認識真誠又閃閃發光的你！慢慢講，做回最自然的自己就已經很好。', tag: '真實最動人', illustration: 'assets/encouragements/enc-01.webp', illustrationAlt: '小六男生真誠自信地說話並散發金色星光，郭老師微笑聆聽點頭' },
       { id: 'enc-16', author: 'Mr. Savoi', message: 'You\'ve got this! Don\'t worry about being perfect—speak clearly, smile brightly, and let your personality shine. If you forget a word, just use simpler English to share your ideas. I\'m so proud of you!（放膽開口，用微笑與自信展現最好的自己！）', tag: 'Speak with Confidence', illustration: 'assets/encouragements/enc-16.webp', illustrationAlt: '親切的外籍老師豎起大拇指鼓勵，小六男生開朗自信地開口講英文並飄起音符' },
-      { id: 'enc-24', author: '錢校長', message: '親愛的小六同學，聖公會聖馬太小學以你們為榮！願你們懷著感恩、謙卑與自信的心迎接每一次面試，記得母校所有師長永遠是你們最堅強的後盾，加油！', tag: '校長的祝福', illustration: 'assets/encouragements/enc-24.webp', illustrationAlt: '親切的校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球' }
+      { id: 'enc-24', author: '錢校長', message: '親愛的小六同學，聖公會聖馬太小學以你們為榮！願你們懷著感恩、謙卑與自信的心迎接每一次面試，記得母校所有師長永遠是你們最堅強的後盾，加油！', tag: '校長的祝福', illustration: 'assets/encouragements/enc-24.webp', illustrationAlt: '親切的錢校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球' }
     ],
     relaxTips: [
       { id: 'tip-1', title: '3-3-3 感官落地法', detail: '看看四周 3 樣綠色物件、聽 3 種聲音、踩實地面，馬上平靜下來。' },

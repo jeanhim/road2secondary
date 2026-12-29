@@ -6,7 +6,7 @@
       "message": "面試不是要找最完美的學生，而是讓中學老師認識真誠又閃閃發光的你！慢慢講，做回最自然的自己就已經很好。",
       "tag": "真實最動人",
       "illustration": "assets/encouragements/enc-01.webp",
-      "illustrationAlt": "小六學生真誠自信地說話並散發金色星光，老師微笑聆聽點頭"
+      "illustrationAlt": "小六男生真誠自信地說話並散發金色星光，郭老師微笑聆聽點頭"
     },
     {
       "id": "enc-02",
@@ -30,7 +30,7 @@
       "message": "遇到一時想不到的題目千萬別慌，大方說一聲「請老師讓我思考幾秒」，理清頭緒再答，反而最顯得你冷靜有禮。",
       "tag": "從容思考",
       "illustration": "assets/encouragements/enc-04.webp",
-      "illustrationAlt": "冷靜有禮的學生輕托下巴微笑思考，頭頂亮起靈感燈泡"
+      "illustrationAlt": "冷靜有禮的小六男生輕托下巴微笑思考並亮起靈感燈泡，王老師在旁耐心微笑鼓勵"
     },
     {
       "id": "enc-05",
@@ -190,7 +190,7 @@
       "message": "親愛的小六同學，聖公會聖馬太小學以你們為榮！願你們懷著感恩、謙卑與自信的心迎接每一次面試，記得母校所有師長永遠是你們最堅強的後盾，加油！",
       "tag": "校長的祝福",
       "illustration": "assets/encouragements/enc-24.webp",
-      "illustrationAlt": "親切的校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球"
+      "illustrationAlt": "親切的錢校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球"
     }
   ],
   "relaxTips": [
