@@ -48,6 +48,12 @@ const ILLUSTRATION_ALT_MAP = {
 
 let currentQuoteId = null;
 let collectionView = 'favorites';
+const decodedImageUrls = new Set();
+const preloadPromises = new Map();
+let preloadStarted = false;
+let stageRenderSeq = 0;
+let confettiTimerId = null;
+let seenGridRafId = null;
 
 // Breathing variables
 let breathRunning = false;
@@ -130,9 +136,84 @@ function setIllustrationImage(imgEl, src, alt) {
   imgEl.alt = alt || DEFAULT_GACHA_ALT;
 }
 
+function preloadIllustration(relativeOrPath) {
+  const safeSrc = toImgSrc(relativeOrPath);
+  if (decodedImageUrls.has(safeSrc)) {
+    return Promise.resolve(true);
+  }
+  const existing = preloadPromises.get(safeSrc);
+  if (existing) return existing;
+
+  const promise = new Promise(resolve => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      const done = () => {
+        decodedImageUrls.add(safeSrc);
+        preloadPromises.delete(safeSrc);
+        resolve(true);
+      };
+      if (typeof img.decode === 'function') {
+        img.decode().then(done, done);
+      } else {
+        done();
+      }
+    };
+    img.onerror = () => {
+      preloadPromises.delete(safeSrc);
+      resolve(false);
+    };
+    img.src = safeSrc;
+  });
+
+  preloadPromises.set(safeSrc, promise);
+  return promise;
+}
+
+function scheduleIdle(fn) {
+  if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(fn, { timeout: 600 });
+  } else {
+    setTimeout(fn, 80);
+  }
+}
+
+export function warmPreloadEncouragements() {
+  if (preloadStarted) return;
+  preloadStarted = true;
+
+  const seen = new Set();
+  const queue = [];
+  for (const src of [DEFAULT_GACHA_ILLUSTRATION, ...getAllQuotes().map(q => q?.illustration)]) {
+    const safeSrc = toImgSrc(src);
+    if (!seen.has(safeSrc) && !decodedImageUrls.has(safeSrc)) {
+      seen.add(safeSrc);
+      queue.push(safeSrc);
+    }
+  }
+
+  let idx = 0;
+  const BATCH_SIZE = 3;
+  const pumpNext = () => {
+    if (idx >= queue.length) return;
+    const batch = queue.slice(idx, idx + BATCH_SIZE);
+    idx += BATCH_SIZE;
+    Promise.all(batch.map(preloadIllustration)).then(() => {
+      if (idx < queue.length) {
+        scheduleIdle(pumpNext);
+      }
+    });
+  };
+  scheduleIdle(pumpNext);
+}
+
 function triggerConfetti() {
   const layer = document.getElementById('confetti-layer');
   if (!layer) return;
+  if (confettiTimerId) {
+    clearTimeout(confettiTimerId);
+    confettiTimerId = null;
+  }
   layer.innerHTML = '';
   const colors = ['#4A86F0', '#1D3B8B', '#D92638', '#F59E0B', '#16A37F'];
   for (let i = 0; i < 24; i++) {
@@ -145,7 +226,10 @@ function triggerConfetti() {
     piece.style.setProperty('--ty', `${Math.round((Math.random() - 0.65) * 180)}px`);
     layer.appendChild(piece);
   }
-  setTimeout(() => { layer.innerHTML = ''; }, 1250);
+  confettiTimerId = setTimeout(() => {
+    layer.innerHTML = '';
+    confettiTimerId = null;
+  }, 1250);
 }
 
 function recordSeenQuote(quote) {
@@ -177,7 +261,9 @@ export function updateFavoriteButtonState() {
 }
 
 export function resetStageToWelcome() {
+  stageRenderSeq += 1;
   currentQuoteId = null;
+  document.querySelector('.gacha-comic-frame')?.classList.remove('is-loading');
   setIllustrationImage(
     document.getElementById('gacha-illustration'),
     DEFAULT_GACHA_ILLUSTRATION,
@@ -194,38 +280,65 @@ export function resetStageToWelcome() {
 
 export function displayQuoteInStage(quote, { animate = true, confetti = false, recordSeen = true } = {}) {
   if (!quote) return;
+  const seq = ++stageRenderSeq;
   const snap = makeQuoteSnapshot(quote);
   currentQuoteId = snap.id;
 
-  setIllustrationImage(
-    document.getElementById('gacha-illustration'),
-    snap.illustration,
-    tText(snap.illustrationAlt)
-  );
-  const tagEl = document.getElementById('gacha-tag');
-  const authorEl = document.getElementById('gacha-author');
-  const msgEl = document.getElementById('gacha-message');
-  if (tagEl) tagEl.textContent = tText(snap.tag);
-  if (authorEl) authorEl.textContent = tr(`來自：${tText(snap.author)}`, `From: ${tText(snap.author)}`);
-  if (msgEl) msgEl.textContent = tText(snap.message);
+  const targetSrc = toImgSrc(snap.illustration);
+  const frameEl = document.querySelector('.gacha-comic-frame');
 
-  const card = document.getElementById('gacha-card-display');
-  if (card && animate) {
-    card.classList.remove('pop-in');
-    void card.offsetWidth;
-    card.classList.add('pop-in');
+  const commitStage = (resolvedSrc, resolvedAlt) => {
+    if (seq !== stageRenderSeq) return;
+    frameEl?.classList.remove('is-loading');
+    setIllustrationImage(
+      document.getElementById('gacha-illustration'),
+      resolvedSrc,
+      resolvedAlt
+    );
+    const tagEl = document.getElementById('gacha-tag');
+    const authorEl = document.getElementById('gacha-author');
+    const msgEl = document.getElementById('gacha-message');
+    if (tagEl) tagEl.textContent = tText(snap.tag);
+    if (authorEl) authorEl.textContent = tr(`來自：${tText(snap.author)}`, `From: ${tText(snap.author)}`);
+    if (msgEl) msgEl.textContent = tText(snap.message);
+
+    const card = document.getElementById('gacha-card-display');
+    if (card && animate) {
+      card.classList.remove('pop-in');
+      void card.offsetWidth;
+      card.classList.add('pop-in');
+    }
+
+    if (confetti) {
+      triggerConfetti();
+    }
+
+    updateFavoriteButtonState();
+  };
+
+  const afterRecordSeen = () => {
+    if (recordSeen) {
+      recordSeenQuote(snap);
+    }
+    renderQuoteCollection({ countsOnlyIfFavGridUnchanged: true, deferSeenGrid: animate });
+  };
+
+  if (!animate || decodedImageUrls.has(targetSrc)) {
+    commitStage(snap.illustration, tText(snap.illustrationAlt));
+    afterRecordSeen();
+    return;
   }
 
-  if (confetti) {
-    triggerConfetti();
-  }
-
-  if (recordSeen) {
-    recordSeenQuote(snap);
-  }
-
-  updateFavoriteButtonState();
-  renderQuoteCollection();
+  frameEl?.classList.add('is-loading');
+  Promise.race([
+    preloadIllustration(snap.illustration),
+    new Promise(resolve => setTimeout(() => resolve('timeout'), 900))
+  ]).then(result => {
+    if (seq !== stageRenderSeq) return;
+    const finalSrc = result === false ? DEFAULT_GACHA_ILLUSTRATION : snap.illustration;
+    commitStage(finalSrc, tText(snap.illustrationAlt));
+    afterRecordSeen();
+  });
 }
 
 export function drawEncouragementCard() {
@@ -276,7 +389,7 @@ function setCollectionView(nextView) {
   renderQuoteCollection();
 }
 
-export function renderQuoteCollection() {
+export function renderQuoteCollection({ countsOnlyIfFavGridUnchanged = false, deferSeenGrid = false } = {}) {
   const state = getState();
   const col = ensureCollection(state);
   const seedQuotes = getSeedQuotes();
@@ -312,6 +425,29 @@ export function renderQuoteCollection() {
   }
 
   if (!gridEl) return;
+
+  if (
+    countsOnlyIfFavGridUnchanged &&
+    collectionView === 'favorites' &&
+    validFavItems.length > 0 &&
+    gridEl.querySelector('.saved-quote-card')
+  ) {
+    return;
+  }
+
+  if (seenGridRafId) {
+    cancelAnimationFrame(seenGridRafId);
+    seenGridRafId = null;
+  }
+
+  if (deferSeenGrid && collectionView === 'seen') {
+    seenGridRafId = requestAnimationFrame(() => {
+      seenGridRafId = null;
+      renderQuoteCollection({ countsOnlyIfFavGridUnchanged: false, deferSeenGrid: false });
+    });
+    return;
+  }
+
   gridEl.innerHTML = '';
 
   const items = collectionView === 'seen' ? validSeenItems : validFavItems;
@@ -664,7 +800,10 @@ export function setupRelaxZone() {
 
 export const relaxTab = {
   id: 'relax',
-  init: setupRelaxZone,
+  init() {
+    setupRelaxZone();
+    preloadIllustration(DEFAULT_GACHA_ILLUSTRATION);
+  },
   render() {
     const active = currentQuoteId ? resolveQuoteById(currentQuoteId) : null;
     if (!active) {
@@ -686,6 +825,9 @@ export const relaxTab = {
     renderQuoteCollection();
     renderRelaxTips();
     renderAchievements();
+  },
+  onActivate() {
+    warmPreloadEncouragements();
   },
   onDeactivate() {
     if (breathRunning) {
