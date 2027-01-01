@@ -2,8 +2,8 @@
    road2secondary — Service Worker (Offline App Shell + Fresh Network-First)
    ========================================================================== */
 
-const CACHE_NAME = 'road2secondary-shell-v7';
-const RUNTIME_CACHE = 'road2secondary-runtime-v7';
+const CACHE_NAME = 'road2secondary-shell-v8';
+const RUNTIME_CACHE = 'road2secondary-runtime-v8';
 
 const PRECACHE_URLS = [
   './',

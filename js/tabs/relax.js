@@ -19,10 +19,10 @@ const DEFAULT_WELCOME_MESSAGE = '按下面的按鈕，抽出老師為你準備�
 const ILLUSTRATION_ALT_MAP = {
   'assets/encouragements/gacha-cover.webp': '藍白金色校園能量扭蛋機與開心的小六學生',
   'assets/encouragements/enc-01.webp': '小六男生真誠自信地說話並散發金色星光，郭老師微笑聆聽點頭',
-  'assets/encouragements/enc-02.webp': '學生沿著彩虹階梯一步步長高，將發光的勇氣星幣投入笑臉存錢筒',
-  'assets/encouragements/enc-03.webp': '精神飽滿的小六女生推門進入面試室，燦爛微笑向兩位老師打招呼',
+  'assets/encouragements/enc-02.webp': '小六男生沿著彩虹階梯投入發光勇氣星幣進笑臉存錢筒，林老師在旁微笑揮手加油',
+  'assets/encouragements/enc-03.webp': '精神飽滿的小六女生推門進入面試室燦爛微笑，陳老師在桌前溫柔伸手歡迎',
   'assets/encouragements/enc-04.webp': '冷靜有禮的小六男生輕托下巴微笑思考並亮起靈感燈泡，王老師在旁耐心微笑鼓勵',
-  'assets/encouragements/enc-05.webp': '學生坐姿端正，真誠望著老師並微笑回應，彼此之間閃耀溫暖星光',
+  'assets/encouragements/enc-05.webp': '小六男生坐姿端正真誠望著何老師並微笑回應，彼此之間閃耀溫暖星光',
   'assets/encouragements/enc-06.webp': '小六女生開心地抱著故事書、畫筆與足球，眼中閃耀純真光芒與愛心星星',
   'assets/encouragements/enc-07.webp': '寧靜月夜下，床邊放著一杯暖水，學生安心熟睡並充飽元氣能量',
   'assets/encouragements/enc-08.webp': '女生開心地用另一塊彩色拼圖補上彩虹橋空缺，展現靈活表達能力',
@@ -32,16 +32,18 @@ const ILLUSTRATION_ALT_MAP = {
   'assets/encouragements/enc-12.webp': '小六女生真誠分享故事，身後浮現立體故事書展現助人、閱讀與攀登小場景',
   'assets/encouragements/enc-13.webp': '小六女生坐在面試室門外候場椅閉眼微笑深呼吸，清風與葉子撫平緊張心跳',
   'assets/encouragements/enc-14.webp': '雙眼發亮的小六女生手持放大鏡探索地球儀，四周飄著星球、綠葉、書本與小機械人',
-  'assets/encouragements/enc-15.webp': '小六女生笑著把皺巴巴的紙團化成閃亮笑臉星星，老師微笑鼓掌鼓勵',
-  'assets/encouragements/enc-16.webp': '親切的外籍老師豎起大拇指鼓勵，小六男生開朗自信地開口講英文並飄起音符',
-  'assets/encouragements/enc-17.webp': '整齊準備好藍色文件夾與水樽的小六男生，微笑踏入晨光中的中學校門',
-  'assets/encouragements/enc-18.webp': '有禮貌的小六男生雙手遞交文件夾給微笑老師，旁邊推好的木椅閃耀金光',
-  'assets/encouragements/enc-19.webp': '小六男生開心地在雙手之間將紫色小烏雲轉化為燦爛微笑的金色太陽',
-  'assets/encouragements/enc-20.webp': '小六男生站上溫暖聚光燈舞台，身旁環繞書本、音符、調色盤、足球與助人愛心',
-  'assets/encouragements/enc-21.webp': '小六女生專注微笑望向眼前發光的金色題目卡，背後小灰雲漸漸飄散',
+  'assets/encouragements/enc-15.webp': '小六女生笑著把皺紙團化成閃亮笑臉星星，鄧老師在桌旁微笑鼓掌鼓勵',
+  'assets/encouragements/enc-16.webp': '親切的 Mr. Savoi 豎起大拇指鼓勵，小六男生開朗自信地開口講英文並飄起音符',
+  'assets/encouragements/enc-17.webp': '整齊準備好藍色文件夾與水樽的小六男生站在晨光中學校門前，羅主任微笑檢視鼓勵',
+  'assets/encouragements/enc-18.webp': '有禮貌的小六男生雙手遞交文件夾給微笑的陳主任，旁邊推好的木椅閃耀金光',
+  'assets/encouragements/enc-19.webp': '小六男生在雙手間將紫色小烏雲轉化為燦爛微笑太陽，黃主任在旁開心拍手鼓勵',
+  'assets/encouragements/enc-20.webp': '小六男生站上溫暖聚光燈舞台環繞書本音符調色盤與足球，伍主任在旁微笑鼓掌',
+  'assets/encouragements/enc-21.webp': '小六女生專注微笑望向發光金色題目卡並驅散小灰雲，黃主任在旁微笑引導鼓勵',
   'assets/encouragements/enc-22.webp': '小六女生抬頭挺胸踏上閃耀星光的金色步道與舞台，迎接屬於自己的高光時刻',
-  'assets/encouragements/enc-23.webp': '背著書包的小六男生站在陽光山坡遠眺中學大道，手捧散發金色星光的成長寶箱',
-  'assets/encouragements/enc-24.webp': '親切的錢校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球'
+  'assets/encouragements/enc-23.webp': '背著書包手捧發光成長寶箱的小六男生站在陽光山坡，石副校長在旁微笑指向中學大道',
+  'assets/encouragements/enc-24.webp': '親切的錢校長與師長們在溫暖校門前揮手送祝福，兩位小六同學開心迎接藍天與彩帶氣球',
+  'assets/encouragements/enc-25.webp': '親切的社工譚先生微笑豎起大拇指暖心傾聽，陪伴放鬆微笑的小六同學在陽光輔導角加油打氣',
+  'assets/encouragements/enc-26.webp': '慈祥的梁校監在陽光校園中微笑祝福，兩位自信開心的小六同學懷著平安與盼望昂首前行'
 };
 
 let currentQuoteId = null;
