@@ -420,6 +420,8 @@ export const EN_DOM_TEXT = {
   '🚀 閃耀星光高光路': '🚀 Starry Highlight Path',
   '💎 成長寶箱遠眺未來': '💎 Treasure of Growth',
   '🏫 師長揮手送祝福': '🏫 Teachers Cheering On',
+  '💬 社工暖心傾聽同行': '💬 Social Worker Warm Support',
+  '✝️ 校監祝福平安前行': '✝️ Supervisor Blessing & Peace',
   '鼓勵話語': 'Encouragement Message',
   '放入扭蛋機': 'Add to Capsule',
   '查看老師新增的打氣卡（': 'View Teacher Custom Cards (',
@@ -433,7 +435,7 @@ export const EN_DOM_TEXT = {
   '⭐ 我的打氣卡收藏簿': '⭐ My Boost Card Collection',
   '收藏曾經抽到又最打動你的老師打氣卡，面試前隨時拿出來重溫漫畫與打氣話語！':
     'Keep your favourite teacher cards here to revisit their illustrations and kind words anytime!',
-  '已收藏 0 張 · 曾經遇見 0 / 24 張': 'Saved 0 · Discovered 0 / 24',
+  '已收藏 0 張 · 曾經遇見 0 / 26 張': 'Saved 0 · Discovered 0 / 26',
   '⭐ 我的收藏（': '⭐ Favourites (',
   '🕒 曾經顯示（': '🕒 Seen (',
   '🏆 我的進步成就牆': '🏆 My Progress Win Wall',
@@ -1043,6 +1045,8 @@ export const EN_SEED_TEXT = {
   '區主任': 'Director Au',
   '石副校長': 'Vice Principal Shek',
   '錢校長': 'Principal Chin',
+  '社工譚先生': 'Mr. Tam (Social Worker)',
+  '梁校監': 'Supervisor Rev. Leung',
   '老師': 'Teacher',
   '老師的打氣': "Teacher's Boost",
 
@@ -1069,6 +1073,8 @@ export const EN_SEED_TEXT = {
   '全力以赴': 'Give Your Best',
   '長遠視野': 'Big Picture',
   '校長的祝福': "Principal's Blessing",
+  '暖心同行': 'Warm Support',
+  '主愛同行': 'Walk in Grace',
 
   '面試不是要找最完美的學生，而是讓中學老師認識真誠又閃閃發光的你！慢慢講，做回最自然的自己就已經很好。':
     'Interviews aren’t looking for perfection — teachers want to meet the sincere, shining you! Speak slowly and just be your natural self.',
@@ -1117,7 +1123,11 @@ export const EN_SEED_TEXT = {
   '升中是成長旅途上一個精彩的新起點。無論結果如何，你在這段日子練就的自信、自律與表達能力，都會成為陪伴你一生的寶藏。':
     'Entering secondary school is an exciting new start. Whatever the result, the confidence, discipline, and voice you built are lifelong treasures.',
   '親愛的小六同學，聖公會聖馬太小學以你們為榮！願你們懷著感恩、謙卑與自信的心迎接每一次面試，記得母校所有師長永遠是你們最堅強的後盾，加油！':
-    "Dear P6 students, S.K.H. St. Matthew's is so proud of you! Meet every interview with gratitude, humility, and confidence — your teachers are always behind you!"
+    "Dear P6 students, S.K.H. St. Matthew's is so proud of you! Meet every interview with gratitude, humility, and confidence — your teachers are always behind you!",
+  '準備升中面試難免會有緊張或擔心的時候，記得你並不是一個人在面對！有任何心事都隨時可以找老師和社工傾訴，深呼吸一步一步來，我們一直都在你身邊支持你！':
+    "Feeling nervous or worried before S1 interviews is completely normal — remember you never face it alone! Share what's on your mind with your teachers or social worker anytime, take a deep breath, and go step by step. We're always right beside you!",
+  '親愛的聖馬太同學，願天父賜你平安、智慧與剛強壯膽的心！面對升中面試，懷著感恩與信靠微笑前行，記住上主的愛與全校師長的祝福永遠伴你同行，加油！':
+    "Dear St. Matthew's students, may our Heavenly Father grant you peace, wisdom, and courage! Step forward with gratitude, trust, and a warm smile — God's love and the blessings of every teacher walk with you always!"
 };
 
 const SCHOOL_TYPE_TOKENS = [
