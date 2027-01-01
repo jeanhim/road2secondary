@@ -2,8 +2,8 @@
    road2secondary — Service Worker (Offline App Shell + Fresh Network-First)
    ========================================================================== */
 
-const CACHE_NAME = 'road2secondary-shell-v8';
-const RUNTIME_CACHE = 'road2secondary-runtime-v8';
+const CACHE_NAME = 'road2secondary-shell-v9';
+const RUNTIME_CACHE = 'road2secondary-runtime-v9';
 
 const PRECACHE_URLS = [
   './',
@@ -152,7 +152,26 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Cache-First with background refresh for images & static JSON datasets
+  // Pure Cache-First for static media assets (versioned via CACHE_NAME bump)
+  if (url.pathname.includes('/assets/')) {
+    event.respondWith(
+      caches.match(request).then(cached => {
+        if (cached) return cached;
+        return fetch(request)
+          .then(res => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(RUNTIME_CACHE).then(cache => cache.put(request, copy));
+            }
+            return res;
+          })
+          .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
+      })
+    );
+    return;
+  }
+
+  // Cache-First with background refresh for static JSON datasets
   event.respondWith(
     caches.match(request).then(cached => {
       const networkFetch = fetch(request)

@@ -573,14 +573,23 @@ export function recordDailyActivity(activityType) {
   const todayHK = getHKDateISO();
   const entry = ensureDayEntry(sj, todayHK);
 
-  if (!entry.activities.includes(activityType)) {
+  const alreadyRecorded = entry.activities.includes(activityType);
+  if (!alreadyRecorded) {
     entry.activities.push(activityType);
   }
   const rewards = reconcileMissionRewards(state, todayHK);
+  const hasRewardChange =
+    rewards.xpGained > 0 ||
+    rewards.bonusJustEarned ||
+    rewards.newlyUnlocked.length > 0 ||
+    rewards.leveledUp;
+  if (alreadyRecorded && !hasRewardChange) {
+    return rewards;
+  }
   saveState();
   emit('passport:changed', { trigger: 'activity', activityType, ...rewards });
 
-  if (rewards.xpGained > 0 || rewards.bonusJustEarned || rewards.newlyUnlocked.length > 0 || rewards.leveledUp) {
+  if (hasRewardChange) {
     const parts = [];
     if (rewards.bonusJustEarned) {
       parts.push(tr(`🎊 今日 3 件微任務全達成！（+${rewards.xpGained} XP）`, `🎊 All 3 daily missions complete! (+${rewards.xpGained} XP)`));

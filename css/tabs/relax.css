@@ -79,6 +79,7 @@
 }
 
 .gacha-comic-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 3 / 2;
   max-height: 220px;
@@ -96,6 +97,37 @@
   object-fit: cover;
   object-position: center;
   display: block;
+  transition: opacity 0.18s ease;
+}
+
+.gacha-comic-frame.is-loading .gacha-comic-img {
+  opacity: 0.42;
+}
+
+.gacha-comic-frame.is-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  background-size: 200% 100%;
+  animation: gachaShimmer 0.85s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gachaShimmer {
+  0% { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gacha-comic-frame.is-loading::after {
+    animation: none;
+  }
 }
 
 .gacha-card-meta {
