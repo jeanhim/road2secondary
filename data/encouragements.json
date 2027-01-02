@@ -46,7 +46,7 @@
       "message": "你只是十一、二歲的小六生，沒人要求你什麼都懂！真誠分享你喜歡的事物和真實想法，比背誦標準答案動人得多。",
       "tag": "保持初心",
       "illustration": "assets/encouragements/enc-06.webp",
-      "illustrationAlt": "小六女生開心地抱著故事書、畫筆與足球，眼中閃耀純真光芒與愛心星星"
+      "illustrationAlt": "小六女生開心地抱著故事書、畫筆與足球閃耀純真光芒，楊老師在旁微笑鼓勵"
     },
     {
       "id": "enc-07",
@@ -54,7 +54,7 @@
       "message": "努力練習之餘，今晚記得早點休息、喝杯暖水。睡得好、精神足，明天上場面試思考自然特別清晰敏捷！",
       "tag": "照顧身心",
       "illustration": "assets/encouragements/enc-07.webp",
-      "illustrationAlt": "寧靜月夜下，床邊放著一杯暖水，學生安心熟睡並充飽元氣能量"
+      "illustrationAlt": "黃昏星夜窗前的校園走廊裡，蕭老師微笑叮嚀手拿暖水樽的小六同學早點休息充飽元氣"
     },
     {
       "id": "enc-08",
@@ -62,7 +62,7 @@
       "message": "萬一忘記了預先準備的某個詞語不用緊張，用你平日最順口、最明白的句子換個方式說出來，一樣精彩！",
       "tag": "靈活表達",
       "illustration": "assets/encouragements/enc-08.webp",
-      "illustrationAlt": "女生開心地用另一塊彩色拼圖補上彩虹橋空缺，展現靈活表達能力"
+      "illustrationAlt": "小六女生開心地用彩色拼圖補上彩虹橋空缺，方老師在旁微笑鼓掌讚賞"
     },
     {
       "id": "enc-09",
@@ -70,7 +70,7 @@
       "message": "作答時可以試著用「第一、第二、最後」幫自己分段，不但考官聽得舒服，你自己也不容易說到一半忘記重點喔！",
       "tag": "條理清晰",
       "illustration": "assets/encouragements/enc-09.webp",
-      "illustrationAlt": "自信的女生手勢清楚地介紹藍、綠、金三個順序排列的星星雲朵重點"
+      "illustrationAlt": "自信的小六女生手勢清楚地介紹藍綠金三朵星星雲朵重點，黃老師拿著筆記本在旁微笑點頭"
     },
     {
       "id": "enc-10",
@@ -78,7 +78,7 @@
       "message": "每次錄音重聽，只要發現自己比昨天流暢一點點、勇敢一點點，就值得給自己一個大大的讚！你每天都在進步！",
       "tag": "肯定進步",
       "illustration": "assets/encouragements/enc-10.webp",
-      "illustrationAlt": "學生戴著耳機手握咪高峰重聽錄音，開心地比出大拇指稱讚自己進步"
+      "illustrationAlt": "小六同學戴著耳機手握咪高峰重聽錄音，張老師在旁微笑豎起大拇指稱讚進步"
     },
     {
       "id": "enc-11",
@@ -86,7 +86,7 @@
       "message": "小組討論時，懂得專心聆聽同學發言、適時點頭補充並邀請未發言的隊友，這份風度比搶著說話更令考官欣賞。",
       "tag": "團隊風度",
       "illustration": "assets/encouragements/enc-11.webp",
-      "illustrationAlt": "四位小六同學圍坐討論桌，女生專心聆聽並微笑邀請害羞同學發言"
+      "illustrationAlt": "四位小六同學圍坐討論桌專心聆聽並邀請害羞同學發言，何老師在後方微笑點頭讚許"
     },
     {
       "id": "enc-12",
@@ -94,7 +94,7 @@
       "message": "記得多講自己的真實小故事——一次服務經驗、一本好書或一次克服困難的經歷，有畫面、有感受的答案最難忘！",
       "tag": "故事魅力",
       "illustration": "assets/encouragements/enc-12.webp",
-      "illustrationAlt": "小六女生真誠分享故事，身後浮現立體故事書展現助人、閱讀與攀登小場景"
+      "illustrationAlt": "小六女生真誠分享故事並浮現立體故事書場景，劉老師在旁燦爛微笑鼓掌聆聽"
     },
     {
       "id": "enc-13",
@@ -102,7 +102,7 @@
       "message": "等候叫名時如果心跳加快，試著用鼻慢慢吸氣、再用口緩緩呼氣，告訴自己「我已經準備好了」，心很快就會定下來。",
       "tag": "深呼吸法",
       "illustration": "assets/encouragements/enc-13.webp",
-      "illustrationAlt": "小六女生坐在面試室門外候場椅閉眼微笑深呼吸，清風與葉子撫平緊張心跳"
+      "illustrationAlt": "小六女生在面試室門外候場椅閉眼微笑深呼吸，周老師在身旁溫柔陪伴安撫"
     },
     {
       "id": "enc-14",
@@ -110,7 +110,7 @@
       "message": "面試官最喜歡看到對世界充滿好奇的眼睛。談談你最近留意的時事或新學到的小知識，展現你樂於學習的一面吧！",
       "tag": "好奇閃光",
       "illustration": "assets/encouragements/enc-14.webp",
-      "illustrationAlt": "雙眼發亮的小六女生手持放大鏡探索地球儀，四周飄著星球、綠葉、書本與小機械人"
+      "illustrationAlt": "雙眼發亮的小六女生手持放大鏡探索地球儀與星球書本小機械人，余老師在旁熱情指著地球儀分享"
     },
     {
       "id": "enc-15",
@@ -174,7 +174,7 @@
       "message": "這段時間大家為升中付出了許多汗水，現在就是展現實力的舞台！抬頭挺胸走進去，盡情享受屬於你的高光時刻！",
       "tag": "全力以赴",
       "illustration": "assets/encouragements/enc-22.webp",
-      "illustrationAlt": "小六女生抬頭挺胸踏上閃耀星光的金色步道與舞台，迎接屬於自己的高光時刻"
+      "illustrationAlt": "小六女生抬頭挺胸踏上閃耀星光的金色步道舞台，區主任在旁微笑伸手歡呼喝采"
     },
     {
       "id": "enc-23",
